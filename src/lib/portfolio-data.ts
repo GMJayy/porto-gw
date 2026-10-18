@@ -1,0 +1,368 @@
+/**
+ * ============================================================
+ *  DATA PORTOFOLIO — Jayyid Jiddan As Sidiq (@gm.jayy)
+ * ============================================================
+ *  Semua teks, sertifikasi, hall of fame, dan writeup yang
+ *  tampil di website diambil dari file ini. Edit nilai di
+ *  sini tanpa perlu menyentuh kode komponen.
+ */
+
+export type CertCategory = "VDP" | "Sertifikasi" | "Course";
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  year: string;
+  credentialId: string;
+  category: CertCategory;
+  verified: boolean;
+  /** Kosongkan atau isi "#" jika tidak ada tautan verifikasi publik */
+  verifyUrl: string;
+  description: string;
+  /** Path gambar dokumen (WebP) di /public/certs untuk fitur "Lihat Sertifikat" */
+  imageUrl?: string;
+}
+
+export interface HallOfFameEntry {
+  org: string;
+  detail: string;
+  country: string;
+  year: string;
+  url: string;
+  description: string;
+  featured?: boolean;
+}
+
+export interface Writeup {
+  title: string;
+  platform: string;
+  difficulty: "Easy" | "Medium" | "Hard" | "Insane";
+  date: string;
+  readTime: string;
+  excerpt: string;
+  tags: string[];
+  mediumUrl: string;
+}
+
+export interface SocialLink {
+  label: string;
+  handle: string;
+  url: string;
+  /** "svg" memakai path brand di komponen, "lucide" memakai ikon Mail */
+  icon: "svg" | "lucide";
+  svgPath?: string;
+}
+
+export interface SkillGroup {
+  title: string;
+  skills: string[];
+}
+
+/* ---------- PROFIL ---------- */
+
+export const profile = {
+  name: "Jayyid Jiddan As Sidiq",
+  handle: "gm.jayy",
+  roles: [
+    "Security Researcher",
+    "Web Application Security",
+    "VDP Hunter",
+    "Bug Reporter",
+  ],
+  tagline:
+    "Berusia 15 tahun, saya melakukan riset independen pada program Vulnerability Disclosure pemerintah dan internasional — membantu menutup celah keamanan sebelum dieksploitasi oleh pihak yang tidak bertanggung jawab.",
+  location: "Indonesia",
+  email: "jayy.whitehat@gmail.com",
+  bio: [
+    "Hi! Saya Jayyid Jiddan As Sidiq, 15 tahun — security researcher yang fokus pada Web Application Security dan Basic Network Penetration Testing.",
+    "Saat ini saya melakukan riset independen di program VDP pemerintah dan internasional melalui Bugcrown maupun program self-hosted. Karya saya mendapat apresiasi dari Pemkab Jombang, Pemkot Balikpapan, Pemprov DKI Jakarta, serta pengakuan resmi dari SBA.gov (U.S. Small Business Administration).",
+    "Saya percaya belajar tidak mengenal batasan usia — dan saya terbuka untuk diskusi maupun kolaborasi. Jangan ragu untuk terhubung!",
+  ],
+  stats: [
+    { value: "9", label: "Sertifikat & Apresiasi" },
+    { value: "1", label: "Writeup Publik" },
+    { value: "4", label: "Pengakuan Resmi" },
+    { value: "15", label: "Tahun Usia Peneliti" },
+  ],
+};
+
+/* ---------- KEAHLIAN ---------- */
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: "Web Application Security",
+    skills: [
+      "OWASP Top 10",
+      "SQL Injection",
+      "Authorization Bypass",
+      "IDOR",
+      "Burp Suite",
+      "Manual Testing",
+    ],
+  },
+  {
+    title: "Network Pentesting (Basic)",
+    skills: [
+      "Nmap",
+      "Service Enumeration",
+      "Vulnerability Scanning",
+      "Linux",
+      "Basic Exploitation",
+      "Reporting",
+    ],
+  },
+  {
+    title: "OSINT & Reconnaissance",
+    skills: [
+      "Google Dorking",
+      "Subdomain Enumeration",
+      "Wayback Machine",
+      "Shodan",
+      "OSINT Framework",
+      "Footprinting",
+    ],
+  },
+  {
+    title: "Tools & Dokumentasi",
+    skills: [
+      "sqlmap",
+      "ffuf",
+      "dirsearch",
+      "Postman",
+      "Python (Dasar)",
+      "Report Writing",
+    ],
+  },
+];
+
+/* ---------- SERTIFIKAT & APRESIASI ---------- */
+
+export const certifications: Certification[] = [
+  {
+    name: "Sertifikat Apresiasi VDP",
+    issuer: "Diskominfo Kab. Jombang",
+    year: "2026",
+    credentialId: "000.6/480/415.23/2026",
+    category: "VDP",
+    verified: true,
+    verifyUrl: "#",
+    description:
+      "Apresiasi resmi atas pelaporan celah keamanan (security bug) pada sistem elektronik Kabupaten Jombang — ditandatangani elektronik oleh BSrE BSSN.",
+    imageUrl: "/certs/jombang.webp",
+  },
+  {
+    name: "Sertifikat Apresiasi VDP",
+    issuer: "Diskominfotik Prov. DKI Jakarta",
+    year: "2026",
+    credentialId: "95/BUG/BSSA/VII/2026",
+    category: "VDP",
+    verified: true,
+    verifyUrl: "#",
+    description:
+      "Apresiasi atas penemuan dan pelaporan kerentanan pada sistem elektronik Pemerintah Provinsi DKI Jakarta.",
+    imageUrl: "/certs/dki-jakarta.webp",
+  },
+  {
+    name: "Sertifikat Apresiasi RVDP",
+    issuer: "Diskominfo Kota Balikpapan",
+    year: "2026",
+    credentialId: "—",
+    category: "VDP",
+    verified: true,
+    verifyUrl: "#",
+    description:
+      "Penghargaan atas dedikasi dan kontribusi dalam program Responsible Vulnerability Disclosure aplikasi web open data Balikpapan.",
+    imageUrl: "/certs/balikpapan.webp",
+  },
+  {
+    name: "Pengakuan Resmi VDP",
+    issuer: "U.S. Small Business Administration",
+    year: "2026",
+    credentialId: "—",
+    category: "VDP",
+    verified: true,
+    verifyUrl: "#",
+    description:
+      "Laporan kerentanan diakui secara resmi oleh SBA.gov — lembaga federal Amerika Serikat, melalui program vulnerability disclosure mereka.",
+  },
+  {
+    name: "Ethical Hacker",
+    issuer: "Cisco Networking Academy",
+    year: "2026",
+    credentialId: "52525e25-a204-42c2-88f6-e628393e01ac",
+    category: "Sertifikasi",
+    verified: true,
+    verifyUrl: "#",
+    description:
+      "Student-level credential: metodologi ethical hacking, information gathering, vulnerability scanning, eksploitasi, hingga report penetration testing.",
+    imageUrl: "/certs/cisco-ethical-hacker.webp",
+  },
+  {
+    name: "Certified Cybersecurity Educator Professional (CCEP)",
+    issuer: "Red Team Leaders",
+    year: "2026",
+    credentialId: "dda8d4d4d48eb14b",
+    category: "Sertifikasi",
+    verified: true,
+    verifyUrl:
+      "https://courses.redteamleaders.com/exam-completion/dda8d4d4d48eb14b",
+    description:
+      "Lulus ujian sertifikasi edukator keamanan siber — kemampuan menyusun dan menyampaikan materi pembelajaran cybersecurity.",
+    imageUrl: "/certs/ccep-redteam.webp",
+  },
+  {
+    name: "Sound the Alarm: Detection and Response",
+    issuer: "Google · Coursera",
+    year: "2026",
+    credentialId: "BVYY9Z1EZRBO",
+    category: "Course",
+    verified: true,
+    verifyUrl: "https://coursera.org/verify/BVYY9Z1EZRBO",
+    description:
+      "Google Career Certificate: monitoring, deteksi insiden, dan incident response — fondasi blue team yang solid.",
+    imageUrl: "/certs/coursera-sound-the-alarm.webp",
+  },
+  {
+    name: "Linux 100: Fundamentals",
+    issuer: "TCM Security",
+    year: "2026",
+    credentialId: "djYwNzExNS0zMjM",
+    category: "Course",
+    verified: true,
+    verifyUrl: "#",
+    description:
+      "Fondasi Linux untuk security: navigasi sistem, permission, dan command line — 2 CEU hours.",
+    imageUrl: "/certs/tcm-linux-100.webp",
+  },
+  {
+    name: "Introduction to OSINT",
+    issuer: "Centri",
+    year: "2026",
+    credentialId: "965163142",
+    category: "Course",
+    verified: true,
+    verifyUrl: "#",
+    description:
+      "Data, tools, dan teknik OSINT — bagaimana informasi terbuka dimanfaatkan oleh defender, attacker, dan bisnis.",
+    imageUrl: "/certs/centri-osint.webp",
+  },
+  {
+    name: "Webinar VVIP — Building Ethical Hackers",
+    issuer: "BSSN · PERISAI",
+    year: "2026",
+    credentialId: "—",
+    category: "Course",
+    verified: true,
+    verifyUrl: "#",
+    description:
+      "Sertifikat partisipasi program nasional \"Building Ethical Hackers for a Safer Cyberspace\", 11–12 Agustus 2026.",
+    imageUrl: "/certs/bssn-webinar.webp",
+  },
+];
+
+export const certCategories: Array<CertCategory | "Semua"> = [
+  "Semua",
+  "VDP",
+  "Sertifikasi",
+  "Course",
+];
+
+/* ---------- HALL OF FAME & PENGAKUAN ---------- */
+
+export const hallOfFame: HallOfFameEntry[] = [
+  {
+    org: "VU Amsterdam",
+    detail: "Vrije Universiteit Amsterdam — Security & Operations Control Center",
+    country: "Belanda",
+    year: "2026",
+    url: "https://vu.nl/en/about-vu/more-about/security-and-operations-control-center",
+    description:
+      "Nama saya tercantum dalam Hall of Fame resmi VU Amsterdam sebagai vulnerability discoverer atas kontribusi Coordinated Vulnerability Disclosure.",
+    featured: true,
+  },
+  {
+    org: "SBA.gov",
+    detail: "U.S. Small Business Administration",
+    country: "Amerika Serikat",
+    year: "2026",
+    url: "#",
+    description:
+      "Laporan kerentanan diakui secara resmi oleh lembaga federal Amerika Serikat melalui program vulnerability disclosure mereka.",
+  },
+  {
+    org: "Pemkab Jombang",
+    detail: "Dinas Komunikasi dan Informatika",
+    country: "Indonesia",
+    year: "2026",
+    url: "#",
+    description:
+      "Sertifikat apresiasi VDP atas pelaporan celah keamanan sistem elektronik daerah, ditandatangani elektronik BSrE BSSN.",
+  },
+  {
+    org: "Pemprov DKI Jakarta",
+    detail: "Diskominfotik Provinsi DKI Jakarta",
+    country: "Indonesia",
+    year: "2026",
+    url: "#",
+    description:
+      "Apresiasi resmi atas penemuan dan pelaporan kerentanan sistem elektronik Pemerintah Provinsi DKI Jakarta.",
+  },
+  {
+    org: "Pemkot Balikpapan",
+    detail: "Dinas Komunikasi dan Informatika",
+    country: "Indonesia",
+    year: "2026",
+    url: "#",
+    description:
+      "Penghargaan program Responsible Vulnerability Disclosure pada aplikasi web open data Balikpapan.",
+  },
+];
+
+/* ---------- MEDIUM WRITEUPS ---------- */
+
+export const writeups: Writeup[] = [
+  {
+    title:
+      "Writeup VDP — CVE-2026-42031: CKAN SQLi & Authorization Bypass di data.redacted.go.id",
+    platform: "VDP · Pemerintah RI",
+    difficulty: "Medium",
+    date: "Jul 2026",
+    readTime: "2 mnt",
+    excerpt:
+      "Studi kasus reproduksi — bukan penemuan sendiri: memvalidasi ulang CVE-2026-42031 (SQL injection & authorization bypass pada CKAN, awalnya ditemukan peneliti lain) terhadap portal open data pemerintah melalui program VDP. Mencakup proses pengujian PoC, analisis dampak, hingga mitigasi yang diterapkan.",
+    tags: ["CVE-2026-42031", "CKAN", "SQLi", "Reproduksi", "VDP"],
+    mediumUrl:
+      "https://medium.com/@gm.jayy/writeup-vdp-cve-2026-42031-ckan-sqli-autherization-bypass-di-data-redaced-go-id-3fefd6f7bc3c",
+  },
+];
+
+/* ---------- SOSIAL & KONTAK ---------- */
+
+export const socials: SocialLink[] = [
+  {
+    label: "Medium",
+    handle: "@gm.jayy",
+    url: "https://medium.com/@gm.jayy",
+    icon: "svg",
+    svgPath:
+      "M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42S20.96 8.46 20.96 12ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z",
+  },
+  {
+    label: "Email",
+    handle: "jayy.whitehat@gmail.com",
+    url: "mailto:jayy.whitehat@gmail.com",
+    icon: "lucide",
+  },
+];
+
+/* ---------- NAVIGASI ---------- */
+
+export const navLinks = [
+  { id: "home", label: "Beranda" },
+  { id: "about", label: "Tentang" },
+  { id: "skills", label: "Keahlian" },
+  { id: "certifications", label: "Sertifikat" },
+  { id: "hall-of-fame", label: "Hall of Fame" },
+  { id: "writeups", label: "Writeups" },
+  { id: "contact", label: "Kontak" },
+];
