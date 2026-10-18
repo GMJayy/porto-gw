@@ -136,7 +136,7 @@ export function Navbar() {
               href={`mailto:${profile.email}`}
               className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 font-mono text-sm text-emerald-400 transition-all hover:bg-emerald-500/20 hover:shadow-[0_0_16px_oklch(0.79_0.17_163/0.25)]"
             >
-              $ hire_me
+              $ contact_me
             </a>
           </li>
         </ul>
@@ -181,7 +181,7 @@ export function Navbar() {
               href={`mailto:${profile.email}`}
               className="block rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2.5 text-center font-mono text-sm text-emerald-400"
             >
-              $ hire_me
+              $ contact_me
             </a>
           </li>
         </ul>
