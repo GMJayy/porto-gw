@@ -66,7 +66,7 @@ export const profile = {
   roles: [
     "Security Researcher",
     "Ethical Hacker",
-    "Responsible Discosure Enthusiast",
+    "Responsible Disclosure Enthusiast",
   ],
   tagline:
     "Berusia 15 tahun, saya melakukan riset independen pada program Vulnerability Disclosure pemerintah dan internasional — membantu menutup celah keamanan sebelum dieksploitasi oleh pihak yang tidak bertanggung jawab.",

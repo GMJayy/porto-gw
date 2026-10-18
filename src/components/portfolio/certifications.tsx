@@ -11,7 +11,6 @@ import {
   Eye,
   GraduationCap,
   Hourglass,
-  MousePointerClick,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -195,6 +194,7 @@ export function Certifications() {
             );
           })}
         </div>
+      </div>
 
       {/* Viewer sertifikat (lightbox) */}
       {active?.imageUrl && (
