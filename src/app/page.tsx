@@ -8,11 +8,7 @@ import { Writeups } from "@/components/portfolio/writeups";
 import { Contact } from "@/components/portfolio/contact";
 import { Footer } from "@/components/portfolio/footer";
 
-/**
- * Portofolio Cybersecurity — Jayyid Jiddan As Sidiq (@gm.jayy).
- * Seluruh konten diambil dari src/lib/portfolio-data.ts (mudah diedit).
- * Render statis + JS klien minimal = sangat ringan dan cepat.
- */
+
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">

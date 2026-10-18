@@ -196,19 +196,6 @@ export function Certifications() {
           })}
         </div>
 
-        {/* Catatan kaki */}
-        <Reveal className="mt-8">
-          <p className="flex items-center gap-2 text-xs text-muted-foreground">
-            <MousePointerClick
-              className="size-4 text-emerald-500"
-              aria-hidden
-            />
-            Klik gambar sertifikat untuk melihat dokumen asli — navigasi viewer
-            memakai tombol ← / → atau panah di layar.
-          </p>
-        </Reveal>
-      </div>
-
       {/* Viewer sertifikat (lightbox) */}
       {active?.imageUrl && (
         <div

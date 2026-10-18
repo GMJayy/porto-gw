@@ -65,9 +65,8 @@ export const profile = {
   handle: "gm.jayy",
   roles: [
     "Security Researcher",
-    "Web Application Security",
-    "VDP Hunter",
-    "Bug Reporter",
+    "Ethical Hacker",
+    "Responsible Discosure Enthusiast",
   ],
   tagline:
     "Berusia 15 tahun, saya melakukan riset independen pada program Vulnerability Disclosure pemerintah dan internasional — membantu menutup celah keamanan sebelum dieksploitasi oleh pihak yang tidak bertanggung jawab.",

@@ -51,9 +51,6 @@ export function Contact() {
                   {profile.email}
                 </a>
               </div>
-              <p className="mt-8 font-mono text-[11px] text-muted-foreground">
-                # PGP key tersedia atas permintaan — encrypted comm preferred.
-              </p>
             </div>
           </Reveal>
 
