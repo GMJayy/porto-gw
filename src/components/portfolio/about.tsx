@@ -83,7 +83,7 @@ export function About() {
                 </div>
                 <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
                   <dt className="text-muted-foreground">Usia</dt>
-                  <dd className="font-medium text-foreground">15 tahun</dd>
+                  <dd className="font-medium text-foreground">{profile.age} tahun</dd>
                 </div>
                 <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
                   <dt className="text-muted-foreground">Fokus riset</dt>
@@ -92,10 +92,7 @@ export function About() {
                 <div className="flex items-center justify-between gap-3">
                   <dt className="text-muted-foreground">Status</dt>
                   <dd className="flex items-center gap-2 font-medium text-emerald-400">
-                    <span className="relative flex size-2" aria-hidden>
-                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                      <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-                    </span>
+                    <span className="size-2 shrink-0 rounded-full bg-emerald-400" aria-hidden />
                     Open to learn &amp; collab
                   </dd>
                 </div>
@@ -105,7 +102,7 @@ export function About() {
                 <p className="border-l-2 border-emerald-500/50 pl-4 font-mono text-sm italic text-muted-foreground">
                   &ldquo;Belajar tidak mengenal batasan usia.&rdquo;
                   <span className="mt-1 block text-xs not-italic text-emerald-400">
-                    — prinsip yang saya pegang
+                    prinsip yang saya pegang
                   </span>
                 </p>
               </blockquote>

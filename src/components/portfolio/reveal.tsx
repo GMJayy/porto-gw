@@ -9,11 +9,9 @@ interface RevealProps {
   delay?: number;
 }
 
-/**
- * Wrapper ringan untuk animasi muncul saat scroll.
- * Memakai IntersectionObserver + CSS transition (tanpa library animasi)
- * agar tetap sangat ringan. Hanya berjalan sekali per elemen.
- */
+/** Batas waktu darurat: semua konten terlihat walau observer gagal / screenshot full-page. */
+const FALLBACK_MS = 1600;
+
 export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -21,9 +19,11 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
     const el = ref.current;
     if (!el) return;
 
+    const show = () => el.setAttribute("data-visible", "true");
+
     // Tampilkan langsung jika browser tidak mendukung IO
     if (typeof IntersectionObserver === "undefined") {
-      el.setAttribute("data-visible", "true");
+      show();
       return;
     }
 
@@ -40,8 +40,12 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    const fallback = setTimeout(show, FALLBACK_MS + delay);
+    return () => {
+      observer.disconnect();
+      clearTimeout(fallback);
+    };
+  }, [delay]);
 
   return (
     <div

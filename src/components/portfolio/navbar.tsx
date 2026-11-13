@@ -66,10 +66,7 @@ export function Navbar() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const goTo = useCallback((id: string) => {
-    setOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  }, []);
+  const closeMenu = useCallback(() => setOpen(false), []);
 
   return (
     <header
@@ -91,8 +88,8 @@ export function Navbar() {
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
       >
         {/* Logo terminal */}
-        <button
-          onClick={() => goTo("home")}
+        <a
+          href="#home"
           className="group flex items-center gap-2 font-mono text-sm text-foreground/90 transition-colors hover:text-emerald-400"
           aria-label="Kembali ke beranda"
         >
@@ -105,14 +102,14 @@ export function Navbar() {
             {profile.handle}
             <span className="cursor-blink" />
           </span>
-        </button>
+        </a>
 
         {/* Tautan desktop */}
         <ul className="hidden items-center gap-1 md:flex">
           {navLinks.map((link, i) => (
             <li key={link.id}>
-              <button
-                onClick={() => goTo(link.id)}
+              <a
+                href={`#${link.id}`}
                 aria-current={active === link.id ? "true" : undefined}
                 className={`group relative rounded-md px-3 py-2 text-sm transition-colors ${
                   active === link.id
@@ -128,7 +125,7 @@ export function Navbar() {
                   data-active={active === link.id}
                   className="nav-underline absolute inset-x-3 -bottom-px h-px bg-emerald-400"
                 />
-              </button>
+              </a>
             </li>
           ))}
           <li className="ml-2">
@@ -143,9 +140,11 @@ export function Navbar() {
 
         {/* Tombol menu mobile */}
         <button
+          type="button"
           className="inline-flex size-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
+          aria-controls="menu-mobile"
           aria-label={open ? "Tutup menu" : "Buka menu"}
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -154,6 +153,7 @@ export function Navbar() {
 
       {/* Panel menu mobile */}
       <div
+        id="menu-mobile"
         className={`overflow-hidden border-border bg-background/95 backdrop-blur-md transition-[max-height,opacity] duration-300 ease-out md:hidden ${
           open ? "max-h-96 border-b opacity-100" : "max-h-0 opacity-0"
         }`}
@@ -161,9 +161,10 @@ export function Navbar() {
         <ul className="space-y-1 px-4 pb-4 pt-2">
           {navLinks.map((link, i) => (
             <li key={link.id}>
-              <button
-                onClick={() => goTo(link.id)}
-                className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors ${
+              <a
+                href={`#${link.id}`}
+                onClick={closeMenu}
+                className={`flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors ${
                   active === link.id
                     ? "bg-emerald-500/10 text-emerald-400"
                     : "text-muted-foreground hover:bg-accent hover:text-foreground"
@@ -173,13 +174,13 @@ export function Navbar() {
                   {String(i + 1).padStart(2, "0")}.
                 </span>
                 {link.label}
-              </button>
+              </a>
             </li>
           ))}
           <li className="pt-1">
             <a
               href={`mailto:${profile.email}`}
-              className="block rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2.5 text-center font-mono text-sm text-emerald-400"
+              className="flex min-h-11 items-center justify-center rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2.5 text-center font-mono text-sm text-emerald-400"
             >
               $ contact_me
             </a>

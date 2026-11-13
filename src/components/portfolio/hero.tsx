@@ -1,16 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ShieldCheck } from "lucide-react";
-import { profile } from "@/lib/portfolio-data";
+import { getStats, profile } from "@/lib/portfolio-data";
 
 /** Mesin ketik sederhana: mengetik → jeda → hapus → kata berikutnya. */
 function useTypewriter(words: string[], speed = 65, pause = 1800) {
   const [text, setText] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
+  const reduced = useRef(false);
+
+  /* Hormati preferensi reduced-motion: tampilkan peran pertama tanpa animasi. */
+  useEffect(() => {
+    reduced.current = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reduced.current) setText(words[0]);
+  }, [words]);
 
   useEffect(() => {
+    if (reduced.current) return;
     const word = words[wordIndex % words.length];
 
     let timeout: ReturnType<typeof setTimeout>;
@@ -39,9 +49,7 @@ function useTypewriter(words: string[], speed = 65, pause = 1800) {
 
 export function Hero() {
   const typed = useTypewriter(profile.roles);
-
-  const scrollTo = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const stats = getStats();
 
   return (
     <section
@@ -59,11 +67,9 @@ export function Hero() {
         <div className="flex flex-col items-start gap-12 lg:flex-row lg:items-center lg:justify-between">
           {/* Kiri: perkenalan */}
           <div className="max-w-2xl flex-1">
-            <p
-              className="mb-4 inline-flex animate-in items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-400 fade-in duration-700"
-            >
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
               <ShieldCheck className="size-3.5" aria-hidden />
-              {profile.location} — open to collab
+              {profile.location} · open to collab
             </p>
 
             <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
@@ -77,7 +83,7 @@ export function Hero() {
 
             <div className="mt-5 flex min-h-8 items-center gap-2 font-mono text-lg text-muted-foreground sm:text-xl">
               <span className="text-emerald-400">&gt;</span>
-              <span aria-label={`Peran: ${profile.roles.join(", ")}`}>
+              <span>
                 {typed}
                 <span className="sr-only">{profile.roles[0]}</span>
               </span>
@@ -89,24 +95,24 @@ export function Hero() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => scrollTo("certifications")}
+              <a
+                href="#certifications"
                 className="rounded-md bg-emerald-500 px-6 py-3 text-sm font-semibold text-emerald-950 transition-all hover:bg-emerald-400 hover:shadow-[0_0_24px_oklch(0.79_0.17_163/0.35)]"
               >
                 Lihat Sertifikasi
-              </button>
-              <button
-                onClick={() => scrollTo("writeups")}
+              </a>
+              <a
+                href="#writeups"
                 className="rounded-md border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-400"
               >
                 Baca Writeups
-              </button>
+              </a>
             </div>
           </div>
 
           {/* Kanan: jendela terminal */}
           <div className="w-full max-w-sm flex-1 lg:max-w-md">
-            <div className="rounded-xl border border-border bg-card/80 shadow-2xl backdrop-blur-sm transition-transform duration-500 hover:-translate-y-1">
+            <div className="rounded-xl border border-border bg-card/80 shadow-2xl backdrop-blur-sm">
               {/* Bar jendela */}
               <div className="flex items-center gap-2 border-b border-border px-4 py-3">
                 <span className="size-3 rounded-full bg-red-500/80" aria-hidden />
@@ -123,9 +129,9 @@ export function Hero() {
                   <span className="text-teal-300">whoami</span>
                 </p>
                 <p>
-                  jayyid —{" "}
+                  jayyid:{" "}
                   <span className="text-muted-foreground">
-                    15 y/o security researcher
+                    {profile.age} y/o security researcher
                   </span>
                 </p>
                 <p>
@@ -155,7 +161,7 @@ export function Hero() {
 
         {/* Statistik */}
         <dl className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {profile.stats.map((s) => (
+          {stats.map((s) => (
             <div
               key={s.label}
               className="rounded-lg border border-border bg-card/60 p-4 text-center backdrop-blur-sm transition-colors hover:border-emerald-500/40"
@@ -171,13 +177,13 @@ export function Hero() {
         </dl>
 
         {/* Indikator scroll */}
-        <button
-          onClick={() => scrollTo("about")}
+        <a
+          href="#about"
           aria-label="Gulir ke bagian tentang"
           className="absolute -bottom-2 left-1/2 hidden -translate-x-1/2 animate-bounce text-muted-foreground transition-colors hover:text-emerald-400 md:block"
         >
           <ArrowDown className="size-5" aria-hidden />
-        </button>
+        </a>
       </div>
     </section>
   );

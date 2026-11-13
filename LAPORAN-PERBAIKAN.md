@@ -1,0 +1,87 @@
+# LAPORAN PERBAIKAN PORTOFOLIO
+
+Dikerjakan dengan rulebook **anti-slop v3.2.30** (miqdadbadjuber/anti-slop) yang terpasang
+di `.agents/skills/` project ini. Mode: **during** (aturan diterapkan sambil mengedit).
+Semua angka kontras dihitung dengan `scripts/contrast-theme.py`, semua interaksi
+diklik-telusuri di headless browser (bukti di bagian bawah).
+
+## Ringkasan
+
+Repo ini semula adalah scaffold Next.js template dengan ±90 file & 70+ dependensi,
+dari mana hanya ~15 file yang benar-benar dipakai. Perbaikan mencakup tiga lapis:
+(1) pembersihan slop template & dead code, (2) pelanggaran aturan anti-slop pada
+teks/UI, (3) cacat aksesibilitas, konsistensi data, dan robustness.
+
+## Temuan & Perbaikan
+
+### A. Slop template & dead code (C-3, C-2, antislop-code)
+
+| # | Temuan | Perbaikan |
+|---|--------|-----------|
+| A1 | 44 komponen `src/components/ui` (shadcn) tak pernah diimpor | Dihapus semua |
+| A2 | Hooks `use-mobile`, `use-toast`, `lib/db.ts` (Prisma), `lib/utils.ts` tak dipakai | Dihapus |
+| A3 | API route `src/app/api` hanya mengembalikan "Hello, world!" | Dihapus |
+| A4 | Prisma, next-auth, framer-motion, recharts, zod, zustand, react-query, dnd-kit, mdxeditor, z-ai-sdk, dll. tidak pernah diimpor | 30+ dependensi dihapus; `npm install` turun dari ±1000 ke 361 paket |
+| A5 | `tailwind.config.ts` gaya v3 + `components.json` mati (proyek memakai Tailwind v4 `@theme`) | Dihapus |
+| A6 | `next.config.ts`: `typescript.ignoreBuildErrors: true` (menyembunyikan error), `reactStrictMode: false` | Dihapus/diaktifkan; build kini lolos cek tipe sungguhan |
+| A7 | `eslint-config-next` v14 dengan Next 16 (konflik peer eslint 9) | Diselaraskan ke v16 |
+| A8 | `npm start` memakai `bun`; `dev` mencemari log via `tee` | `start` pakai node; `dev` bersih |
+| A9 | Komentar & config menyesatkan (mis. "tanpa framer-motion" padahal ada di package.json) | README & package.json konsisten dengan isi repo |
+
+### B. Aturan anti-slop pada teks & UI
+
+| # | Aturan | Temuan | Perbaikan |
+|---|--------|--------|-----------|
+| B1 | R-02 (Hard Gate) | Em/en dash di 18 titik teks UI: tagline, bio, deskripsi sertifikat, attribusi quote, footer, badge hero, metadata, dsb. | Semua diganti koma/titik dua/parentheses; "11–12 Agustus" → "11-12". Sisa dash hanya di komentar kode & DESIGN.md (bukan teks UI) |
+| B2 | R-17 / C-5 | Statistik hero dikode manual: "9 Sertifikat" padahal datanya 10, "4 Pengakuan" padahal 5 | Dihitung otomatis dari array via `getStats()` — tidak bisa lagi tidak sinkron |
+| B3 | R-05 + ui skill | Jendela terminal palsu di hero (pola terdaftar) | **Dipertahankan sebagai motif identitas pemilik** (dicatat di DESIGN.md sesuai protokol konflik R-37); isinya fakta asli (CVE publik & apresiasi nyata), bukan kostum kosong |
+| B4 | R-13 / R-12 / R-19 | Glow di chip filter, kartu, hover lift `-translate-y` + `scale-110` di hampir semua kartu & ikon; dot status `animate-ping` tanpa akhir | Glow tinggal di CTA utama + titik di nama (fokus 1–2 elemen); lift/scale ikon dihapus; ping dihapus, dot status asli tetap |
+| B5 | R-14 / R-05 | Skills: 4 kartu identik; Writeups: grid 2 kolom berisi 1 artikel + 1 kartu CTA "placeholder" | Skills jadi daftar baris bergaris (komposisi berbeda); Writeup tampil full-width + baris kecil "ikuti Medium" |
+| B6 | R-09 / R-31 | Badge di atas H1 memakai em dash dan efek animate-in | Teks diperbaiki ("Indonesia · open to collab", status ketersediaan nyata pemilik); animasi dihapus |
+| B7 | R-04 | Ikon skills generik (Sword, ShieldPlus, Code2) | Diganti relevan: Globe (web), Network (jaringan), Radar (OSINT/recon), Wrench (tools) |
+| B8 | ui skill | Overlay "Lihat Sertifikat" `bg-black/55` + teks emerald — di atas scan sertifikat putih kontras bisa jauh di bawah AA | Scrim `bg-black/70` + teks putih (≈8.5:1 pada kasus terburuk) |
+
+### C. Aksesibilitas & robustness (R-25, R-32, R-39, R-03, C-4)
+
+| # | Temuan (terverifikasi skrip/browser) | Perbaikan |
+|---|--------------------------------------|-----------|
+| C1 | Teks `muted-foreground/60` dan `/50` (index 0x0X, kontak) kontras 2.61:1 & 2.19:1 — FAIL WCAG AA | Dinaikkan ke `muted-foreground` penuh (5.05:1 PASS); seluruh pasangan lain diverifikasi skrip: body 16.02:1, muted 5.05–5.45:1, emerald 10.22:1, teks tombol ≈5.9:1 |
+| C2 | Tailwind v4 mereset `button { cursor: default }` | Base layer: `cursor: pointer` untuk semua kontrol aktif, `not-allowed` saat disabled (R-39) |
+| C3 | `:focus-visible` tidak dijamin terlihat | Outline 2px emerald + offset di base layer; diverifikasi via Tab di browser |
+| C4 | Navbar & CTA hero memakai `<button>` untuk navigasi | Diganti `<a href="#section">` asli (keyboard-friendly, tanpa JS pun jalan) |
+| C5 | Filter sertifikat memakai `role="tablist"/"tab"` tanpa tabpanel (ARIA kontradiktif) | `role="group"` + `aria-pressed`; target sentuh chip 44px |
+| C6 | Tombol menu mobile tanpa `aria-controls`; item 40px | `aria-controls="menu-mobile"` + `min-h-11` (44px terverifikasi) |
+| C7 | Reveal: konten `opacity: 0` sampai IntersectionObserver jalan — tanpa JS/gagal IO, seluruh bagian tengah halaman tak muncul (terlihat di screenshot pertama: halaman "hitam" di bawah hero) | Fallback tampil paksa 1,6 s + `<noscript>` menampilkan semua; terverifikasi konten penuh muncul |
+| C8 | Typewriter mengabaikan `prefers-reduced-motion` | Deteksi `matchMedia`, tampil statis; progress bar, bounce, animate-in ikut berhenti di reduced-motion |
+| C9 | Tombol prev/next lightbox 40px | 48px; Escape/panah tetap berfungsi |
+| C10 | Tombol CTA semuanya tanpa `type="button"` | Ditambahkan pada semua `<button>` |
+
+### D. Fakta terverifikasi (C-5)
+
+- Quote Hall of Fame VU Amsterdam: *persis* ada di halaman resmi vu.nl (diverifikasi web, 13 Nov 2026).
+- URL writeup Medium valid (punya pemilik, judul sesuai).
+- Angka statistik kini diturunkan dari data, bukan diketik manual.
+
+## Bukti klik-telusuri (R-35, build produksi `node .next/standalone/server.js`)
+
+- Build `npm run build`: sukses, TypeScript + ESLint bersih (tanpa `ignoreBuildErrors`).
+- Halaman termuat: **0 error console**, tanpa page error.
+- Nav "Sertifikat"/"#writeups": halaman bergulir ke section, URL berubah `#...` → PASS.
+- Filter "VDP": 4 kartu; "Sertifikasi": 2 kartu; "Semua": 10 kartu → PASS.
+- Klik thumbnail: lightbox terbuka (judul + ID tampil), `→` maju 1/4 → 2/4, `Esc` menutup → PASS.
+- Menu mobile (`aria-expanded` true/false): 8 item, tinggi item 44px, klik link menutup menu & bergulir → PASS.
+- Mobile 390px: `scrollWidth == 390` (nol overflow horizontal), seluruh 8 segmen layar bebas tabrakan → PASS.
+- Tab keyboard: outline solid 2px terlihat → PASS.
+- Skala desktop 1280px full-page: semua section ter-render, ritme antar-section bervariasi → PASS.
+
+## Delivery Gate anti-slop (versi ringkas)
+
+**Hard Gate:** R-02 PASS (0 dash di teks UI, terverifikasi grep + rendered HTML) · R-03 PASS (nol overflow, target ≥44px) · R-17/R-18/R-36/R-38 PASS (semua angka/quote/klaim dari data asli atau terverifikasi) · R-24/R-26 PASS (semua link punya tujuan nyata; tidak ada kontrol mati) · R-25 PASS (semua pasangan lolos AA via skrip) · R-32/R-39 PASS (keyboard, focus terlihat, cursor affordance, aria-label, reduced-motion) · R-34 N/A (tema gelap tunggal, alasan brand di DESIGN.md) · R-35 PASS (klik-telusuri tercatat di atas) · R-33 PASS (tidak ada patch script) · R-27 N/A (halaman statis tanpa fetch; semua kategori filter selalu berisi) · R-28 N/A (tidak ada FAQ) · R-23 PASS (logo tetap milik pemilik; tidak ada aset baru direkayasa) · R-40 PASS (next/image + `sizes`, tanpa script pihak ketiga render-blocking; tidak ada angka performa yang di-report tanpa pengukuran).
+
+**Purpose-Gate:** R-01/R-07 (grid hero: alasan identitas di DESIGN.md) · R-04 (ikon relevan per konten) · R-06 (mono untuk label terminal = identitas; Geist untuk kalimat) · R-08 (panah ↗ hanya di link eksternal Medium = petunjuk arah nyata) · R-09 (badge = status verifikasi nyata) · R-10 (blur hanya navbar & jendela terminal) · R-12/R-13 (glow & shadow terdosis) · R-14 (komposisi kartu kini bervariasi) · R-19 (MOTION 2: reveal sekali, tanpa loop) · R-22 N/A (tanpa ilustrasi generik).
+
+**Liveliness:** dial dideklarasikan (ENERGY 2 / RHYTHM 2 / MOTION 2) dan konsisten dengan hasil; satu titik fokus per layar; satu aksen (emerald) terdosis; motif identitas terminal berulang; whitespace struktural.
+
+**Quality Locks:** C-1..C-5 PASS · R-05 (ritme section bervariasi) · R-11 (radius konsisten) · R-15/R-16 (CTA spesifik: "Lihat Sertifikasi", "Baca di Medium"; tanpa buzzword) · R-20 (identitas terminal, bukan klon Linear/Vercel) · R-21 (dark = alasan brand, tercatat) · R-29 (2 inti + 1 aksen + status semantik) · R-30 PASS · R-31 (setiap keputusan punya alasan tertulis di DESIGN.md).
+
+**Status: PASS — layak dikirim.**

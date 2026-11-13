@@ -18,7 +18,7 @@ export function HallOfFame() {
           index="04"
           eyebrow="hall_of_fame"
           title="Nama saya tercantum oleh mereka."
-          description="Pengakuan resmi atas disclosure yang bertanggung jawab — dari kampus di Belanda, lembaga federal Amerika Serikat, hingga pemerintah daerah di Indonesia."
+          description="Pengakuan resmi atas disclosure yang bertanggung jawab, dari kampus di Belanda, lembaga federal Amerika Serikat, hingga pemerintah daerah di Indonesia."
         />
 
         <div className="grid gap-5 lg:grid-cols-2">
@@ -29,7 +29,7 @@ export function HallOfFame() {
                 href={featured.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/15 via-card/80 to-card/80 p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_48px_oklch(0.79_0.17_163/0.18)]"
+                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/15 via-card/80 to-card/80 p-8"
               >
                 {/* Glow dekoratif */}
                 <div
@@ -62,7 +62,7 @@ export function HallOfFame() {
                   &ldquo;If you wish, we will mention your name as a
                   vulnerability discoverer in our hall of fame.&rdquo;
                   <span className="mt-2 block not-italic text-emerald-400">
-                    — VU Amsterdam, CVD Policy
+                    VU Amsterdam, CVD Policy
                   </span>
                 </blockquote>
 
@@ -86,12 +86,12 @@ export function HallOfFame() {
           {/* Pengakuan lainnya */}
           {rest.map((entry, i) => (
             <Reveal key={entry.org} delay={(i % 2) * 100}>
-              <article className="group flex h-full flex-col rounded-xl border border-border bg-card/80 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40">
+              <article className="group flex h-full flex-col rounded-xl border border-border bg-card/80 p-6 transition-colors duration-300 hover:border-emerald-500/40">
                 <div className="mb-4 flex items-start justify-between gap-3">
                   <span className="flex size-11 items-center justify-center rounded-lg border border-border bg-secondary/60 text-emerald-400 transition-transform group-hover:scale-110">
                     <Landmark className="size-5" aria-hidden />
                   </span>
-                  <span className="font-mono text-[10px] text-muted-foreground/60">
+                  <span className="font-mono text-[10px] text-muted-foreground">
                     0x0{i + 2}
                   </span>
                 </div>

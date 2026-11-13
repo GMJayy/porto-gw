@@ -34,7 +34,7 @@ export function Footer() {
 
           {/* Hak cipta */}
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            © {year} {profile.name} — dibuat dengan
+            © {year} {profile.name}, dibuat dengan
             <Heart className="size-3.5 fill-emerald-500 text-emerald-500" aria-hidden />
             &amp; kopi hitam
           </p>

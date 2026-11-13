@@ -63,27 +63,32 @@ export interface SkillGroup {
 export const profile = {
   name: "Jayyid Jiddan As Sidiq",
   handle: "gm.jayy",
+  age: 15,
   roles: [
     "Security Researcher",
     "Ethical Hacker",
     "Responsible Disclosure Enthusiast",
   ],
   tagline:
-    "Berusia 15 tahun, saya melakukan riset independen pada program Vulnerability Disclosure pemerintah dan internasional — membantu menutup celah keamanan sebelum dieksploitasi oleh pihak yang tidak bertanggung jawab.",
+    "Berusia 15 tahun, saya melakukan riset independen pada program Vulnerability Disclosure pemerintah dan internasional, membantu menutup celah keamanan sebelum dieksploitasi oleh pihak yang tidak bertanggung jawab.",
   location: "Indonesia",
   email: "jayy.whitehat@gmail.com",
   bio: [
-    "Hi! Saya Jayyid Jiddan As Sidiq, 15 tahun — security researcher yang fokus pada Web Application Security dan Basic Network Penetration Testing.",
+    "Hi! Saya Jayyid Jiddan As Sidiq, 15 tahun. Saya security researcher yang fokus pada Web Application Security dan Basic Network Penetration Testing.",
     "Saat ini saya melakukan riset independen di program VDP pemerintah dan internasional melalui Bugcrown maupun program self-hosted. Karya saya mendapat apresiasi dari Pemkab Jombang, Pemkot Balikpapan, Pemprov DKI Jakarta, serta pengakuan resmi dari SBA.gov (U.S. Small Business Administration).",
-    "Saya percaya belajar tidak mengenal batasan usia — dan saya terbuka untuk diskusi maupun kolaborasi. Jangan ragu untuk terhubung!",
-  ],
-  stats: [
-    { value: "9", label: "Sertifikat & Apresiasi" },
-    { value: "1", label: "Writeup Publik" },
-    { value: "4", label: "Pengakuan Resmi" },
-    { value: "15", label: "Tahun Usia Peneliti" },
+    "Saya percaya belajar tidak mengenal batasan usia, dan saya terbuka untuk diskusi maupun kolaborasi. Jangan ragu untuk terhubung!",
   ],
 };
+
+/* Statistik hero dihitung otomatis dari data di atas agar selalu konsisten. */
+export function getStats() {
+  return [
+    { value: String(certifications.length), label: "Sertifikat & Apresiasi" },
+    { value: String(writeups.length), label: "Writeup Publik" },
+    { value: String(hallOfFame.length), label: "Pengakuan Resmi" },
+    { value: String(profile.age), label: "Tahun Usia Peneliti" },
+  ];
+}
 
 /* ---------- KEAHLIAN ---------- */
 
@@ -146,7 +151,7 @@ export const certifications: Certification[] = [
     verified: true,
     verifyUrl: "#",
     description:
-      "Apresiasi resmi atas pelaporan celah keamanan (security bug) pada sistem elektronik Kabupaten Jombang — ditandatangani elektronik oleh BSrE BSSN.",
+      "Apresiasi resmi atas pelaporan celah keamanan (security bug) pada sistem elektronik Kabupaten Jombang, ditandatangani elektronik oleh BSrE BSSN.",
     imageUrl: "/certs/jombang.webp",
   },
   {
@@ -165,7 +170,7 @@ export const certifications: Certification[] = [
     name: "Sertifikat Apresiasi RVDP",
     issuer: "Diskominfo Kota Balikpapan",
     year: "2026",
-    credentialId: "—",
+    credentialId: "-",
     category: "VDP",
     verified: true,
     verifyUrl: "#",
@@ -177,12 +182,12 @@ export const certifications: Certification[] = [
     name: "Pengakuan Resmi VDP",
     issuer: "U.S. Small Business Administration",
     year: "2026",
-    credentialId: "—",
+    credentialId: "-",
     category: "VDP",
     verified: true,
     verifyUrl: "#",
     description:
-      "Laporan kerentanan diakui secara resmi oleh SBA.gov — lembaga federal Amerika Serikat, melalui program vulnerability disclosure mereka.",
+      "Laporan kerentanan diakui secara resmi oleh SBA.gov, lembaga federal Amerika Serikat, melalui program vulnerability disclosure mereka.",
   },
   {
     name: "Ethical Hacker",
@@ -206,7 +211,7 @@ export const certifications: Certification[] = [
     verifyUrl:
       "https://courses.redteamleaders.com/exam-completion/dda8d4d4d48eb14b",
     description:
-      "Lulus ujian sertifikasi edukator keamanan siber — kemampuan menyusun dan menyampaikan materi pembelajaran cybersecurity.",
+      "Lulus ujian sertifikasi edukator keamanan siber: kemampuan menyusun dan menyampaikan materi pembelajaran cybersecurity.",
     imageUrl: "/certs/ccep-redteam.webp",
   },
   {
@@ -218,7 +223,7 @@ export const certifications: Certification[] = [
     verified: true,
     verifyUrl: "https://coursera.org/verify/BVYY9Z1EZRBO",
     description:
-      "Google Career Certificate: monitoring, deteksi insiden, dan incident response — fondasi blue team yang solid.",
+      "Google Career Certificate: monitoring, deteksi insiden, dan incident response: fondasi blue team yang solid.",
     imageUrl: "/certs/coursera-sound-the-alarm.webp",
   },
   {
@@ -230,7 +235,7 @@ export const certifications: Certification[] = [
     verified: true,
     verifyUrl: "#",
     description:
-      "Fondasi Linux untuk security: navigasi sistem, permission, dan command line — 2 CEU hours.",
+      "Fondasi Linux untuk security: navigasi sistem, permission, dan command line: 2 CEU hours.",
     imageUrl: "/certs/tcm-linux-100.webp",
   },
   {
@@ -242,19 +247,19 @@ export const certifications: Certification[] = [
     verified: true,
     verifyUrl: "#",
     description:
-      "Data, tools, dan teknik OSINT — bagaimana informasi terbuka dimanfaatkan oleh defender, attacker, dan bisnis.",
+      "Data, tools, dan teknik OSINT, termasuk bagaimana informasi terbuka dimanfaatkan oleh defender, attacker, dan bisnis.",
     imageUrl: "/certs/centri-osint.webp",
   },
   {
-    name: "Webinar VVIP — Building Ethical Hackers",
+    name: "Webinar VVIP: Building Ethical Hackers",
     issuer: "BSSN · PERISAI",
     year: "2026",
-    credentialId: "—",
+    credentialId: "-",
     category: "Course",
     verified: true,
     verifyUrl: "#",
     description:
-      "Sertifikat partisipasi program nasional \"Building Ethical Hackers for a Safer Cyberspace\", 11–12 Agustus 2026.",
+      "Sertifikat partisipasi program nasional \"Building Ethical Hackers for a Safer Cyberspace\", 11-12 Agustus 2026.",
     imageUrl: "/certs/bssn-webinar.webp",
   },
 ];
@@ -271,7 +276,7 @@ export const certCategories: Array<CertCategory | "Semua"> = [
 export const hallOfFame: HallOfFameEntry[] = [
   {
     org: "VU Amsterdam",
-    detail: "Vrije Universiteit Amsterdam — Security & Operations Control Center",
+    detail: "Vrije Universiteit Amsterdam, Security & Operations Control Center",
     country: "Belanda",
     year: "2026",
     url: "https://vu.nl/en/about-vu/more-about/security-and-operations-control-center",
@@ -322,13 +327,13 @@ export const hallOfFame: HallOfFameEntry[] = [
 export const writeups: Writeup[] = [
   {
     title:
-      "Writeup VDP — CVE-2026-42031: CKAN SQLi & Authorization Bypass di data.redacted.go.id",
+      "Writeup VDP CVE-2026-42031: CKAN SQLi & Authorization Bypass di data.redacted.go.id",
     platform: "VDP · Pemerintah RI",
     difficulty: "Medium",
     date: "Jul 2026",
     readTime: "2 mnt",
     excerpt:
-      "Studi kasus reproduksi — bukan penemuan sendiri: memvalidasi ulang CVE-2026-42031 (SQL injection & authorization bypass pada CKAN, awalnya ditemukan peneliti lain) terhadap portal open data pemerintah melalui program VDP. Mencakup proses pengujian PoC, analisis dampak, hingga mitigasi yang diterapkan.",
+      "Studi kasus reproduksi (bukan penemuan sendiri): memvalidasi ulang CVE-2026-42031 (SQL injection & authorization bypass pada CKAN, awalnya ditemukan peneliti lain) terhadap portal open data pemerintah melalui program VDP. Mencakup proses pengujian PoC, analisis dampak, hingga mitigasi yang diterapkan.",
     tags: ["CVE-2026-42031", "CKAN", "SQLi", "Reproduksi", "VDP"],
     mediumUrl:
       "https://medium.com/@gm.jayy/writeup-vdp-cve-2026-42031-ckan-sqli-autherization-bypass-di-data-redaced-go-id-3fefd6f7bc3c",

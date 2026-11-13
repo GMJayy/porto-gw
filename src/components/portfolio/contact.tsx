@@ -40,7 +40,7 @@ export function Contact() {
                 </h3>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
                   Untuk permintaan diskusi, kolaborasi riset, atau koordinasi
-                  disclosure — kirim email langsung. Saya biasanya membalas
+                  disclosure, kirim email langsung. Saya biasanya membalas
                   dalam 1×24 jam.
                 </p>
                 <a
@@ -62,7 +62,7 @@ export function Contact() {
                   href={social.url}
                   target={social.url.startsWith("mailto:") ? undefined : "_blank"}
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col justify-between rounded-xl border border-border bg-card/80 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40"
+                  className="group flex h-full flex-col justify-between rounded-xl border border-border bg-card/80 p-5 transition-colors duration-300 hover:border-emerald-500/40"
                 >
                   <div className="mb-3 flex items-center justify-between">
                     {social.icon === "svg" && social.svgPath ? (
@@ -79,7 +79,7 @@ export function Contact() {
                         aria-hidden
                       />
                     )}
-                    <span className="font-mono text-[10px] text-muted-foreground/50">
+                    <span className="font-mono text-[10px] text-muted-foreground">
                       0x0{i + 1}
                     </span>
                   </div>

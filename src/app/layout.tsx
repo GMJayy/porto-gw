@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jayyid Jiddan As Sidiq — Cybersecurity Portfolio",
+  title: "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
   description:
-    "Portofolio Jayyid (15 tahun) — Security Researcher Web Application Security & VDP. CVE-2026-42031, apresiasi resmi pemerintah (Jombang, Balikpapan, DKI Jakarta), pengakuan SBA.gov, dan Hall of Fame VU Amsterdam.",
+    "Portofolio Jayyid (15 tahun), Security Researcher Web Application Security & VDP. CVE-2026-42031, apresiasi resmi pemerintah (Jombang, Balikpapan, DKI Jakarta), pengakuan SBA.gov, dan Hall of Fame VU Amsterdam.",
   keywords: [
     "cybersecurity",
     "portfolio",
@@ -32,16 +32,16 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Jayyid Jiddan As Sidiq" }],
   openGraph: {
-    title: "Jayyid Jiddan As Sidiq — Cybersecurity Portfolio",
+    title: "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
     description:
-      "Security Researcher 15 tahun — Web App Security & VDP. CVE-2026-42031, apresiasi pemerintah, dan Hall of Fame VU Amsterdam.",
+      "Security Researcher 15 tahun, Web App Security & VDP. CVE-2026-42031, apresiasi pemerintah, dan Hall of Fame VU Amsterdam.",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Jayyid Jiddan As Sidiq — Cybersecurity Portfolio",
+    title: "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
     description:
-      "Security Researcher 15 tahun — Web App Security & VDP. CVE-2026-42031, apresiasi pemerintah, dan Hall of Fame VU Amsterdam.",
+      "Security Researcher 15 tahun, Web App Security & VDP. CVE-2026-42031, apresiasi pemerintah, dan Hall of Fame VU Amsterdam.",
   },
 };
 
@@ -59,6 +59,10 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
+        {/* Tanpa JS: animasi reveal dimatikan agar semua konten tetap terlihat */}
+        <noscript>
+          <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
+        </noscript>
         {children}
       </body>
     </html>
