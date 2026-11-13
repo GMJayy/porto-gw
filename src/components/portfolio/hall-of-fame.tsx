@@ -12,13 +12,13 @@ export function HallOfFame() {
   const rest = hallOfFame.filter((e) => !e.featured);
 
   return (
-    <section id="hall-of-fame" className="scroll-mt-20 bg-card/30 py-24">
+    <section id="hall-of-fame" className="scroll-mt-20 bg-card/30 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
           index="04"
           eyebrow="hall_of_fame"
           title="Nama saya tercantum oleh mereka."
-          description="Pengakuan resmi atas disclosure yang bertanggung jawab, dari kampus di Belanda, lembaga federal Amerika Serikat, hingga pemerintah daerah di Indonesia."
+          description="Pengakuan resmi atas disclosure yang bertanggung jawab — dari agensi PBB (WHO), kampus di Belanda, lembaga federal Amerika Serikat, hingga pemerintah daerah di Indonesia."
         />
 
         <div className="grid gap-5 lg:grid-cols-2">

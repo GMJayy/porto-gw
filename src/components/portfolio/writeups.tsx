@@ -15,7 +15,7 @@ const difficultyStyle: Record<string, string> = {
    (diisi kartu CTA palsu saat jumlah artikel masih sedikit). */
 export function Writeups() {
   return (
-    <section id="writeups" className="scroll-mt-20 py-24">
+    <section id="writeups" className="scroll-mt-20 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
           index="05"

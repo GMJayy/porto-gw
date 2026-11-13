@@ -155,7 +155,9 @@ export function Navbar() {
       <div
         id="menu-mobile"
         className={`overflow-hidden border-border bg-background/95 backdrop-blur-md transition-[max-height,opacity] duration-300 ease-out md:hidden ${
-          open ? "max-h-96 border-b opacity-100" : "max-h-0 opacity-0"
+          open
+            ? "max-h-[min(34rem,calc(100dvh-4.5rem))] overflow-y-auto overscroll-contain border-b opacity-100"
+            : "max-h-0 opacity-0"
         }`}
       >
         <ul className="space-y-1 px-4 pb-4 pt-2">

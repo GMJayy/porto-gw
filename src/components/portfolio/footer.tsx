@@ -1,5 +1,5 @@
-import { Heart, Terminal } from "lucide-react";
-import { navLinks, profile } from "@/lib/portfolio-data";
+import { Heart, Mail, Terminal } from "lucide-react";
+import { navLinks, profile, socials } from "@/lib/portfolio-data";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -39,6 +39,32 @@ export function Footer() {
             &amp; kopi hitam
           </p>
         </div>
+
+        {/* Sosial media — LinkedIn, Medium, Email */}
+        <ul
+          aria-label="Media sosial"
+          className="flex flex-wrap items-center justify-center gap-3 border-t border-border pt-6"
+        >
+          {socials.map((social) => (
+            <li key={social.label}>
+              <a
+                href={social.url}
+                target={social.url.startsWith("mailto:") ? undefined : "_blank"}
+                rel="noopener noreferrer"
+                aria-label={`${social.label}: ${social.handle}`}
+                className="group flex size-10 items-center justify-center rounded-full border border-border bg-card/60 text-muted-foreground transition-all hover:border-emerald-500/50 hover:text-emerald-400 hover:shadow-[0_0_16px_oklch(0.79_0.17_163/0.2)]"
+              >
+                {social.icon === "svg" && social.svgPath ? (
+                  <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden>
+                    <path d={social.svgPath} />
+                  </svg>
+                ) : (
+                  <Mail className="size-4" aria-hidden />
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

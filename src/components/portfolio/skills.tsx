@@ -11,7 +11,7 @@ const groupIcons = [Globe, Network, Radar, Wrench];
    agar ritmenya berbeda dari section sertifikat & hall of fame. */
 export function Skills() {
   return (
-    <section id="skills" className="scroll-mt-20 py-24">
+    <section id="skills" className="scroll-mt-20 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
           index="02"

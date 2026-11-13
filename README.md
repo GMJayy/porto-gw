@@ -4,24 +4,22 @@ Portofolio single-page bertema terminal cybersecurity (dark emerald), dibangun d
 
 ## Menjalankan Proyek
 
-Pastikan **Node.js 20+** sudah terpasang (Bun juga bisa).
+Proyek ini memakai **Bun** sebagai package manager & runtime (bukan npm). Pastikan **Bun 1.2+** sudah terpasang (`curl -fsSL https://bun.sh/install | bash`).
 
 ```bash
-# 1. Install dependensi (pilih salah satu)
-npm install
-# atau
+# 1. Install dependensi
 bun install
 
 # 2. Mode development → http://localhost:3000
-npm run dev
+bun run dev
 ```
 
 ## Build Produksi
 
 ```bash
-npm run build
-npm run start   # menjalankan server standalone via node
-# Tanpa npm script: node .next/standalone/server.js
+bun run build
+bun run start   # menjalankan server standalone via runtime Bun
+# Alternatif node: bun run start:node  (node .next/standalone/server.js)
 ```
 
 > Catatan: script `build` memakai `cp` (Linux/macOS). Di Windows gunakan WSL atau salin manual `.next/static` → `.next/standalone/.next/static` dan `public` → `.next/standalone/public`.
@@ -43,8 +41,11 @@ src/lib/portfolio-data.ts
 
 ## Mengganti Gambar Sertifikat
 
-1. Konversi PDF/scan sertifikat ke **WebP** (mis. via squoosh.app, lebar ±1600px agar tetap ringan).
-2. Simpan ke `public/certs/` (nama file bebas, mis. `jombang.webp`).
+1. Simpan scan/PDF sertifikat sebagai gambar ke `public/certs/` (nama file bebas, mis. `jombang.webp`).
+2. Optimasi otomatis (resize ≤960px, WebP q72 — satu perintah):
+   ```bash
+   bun run optimize:images
+   ```
 3. Update field `imageUrl` pada sertifikat terkait di `portfolio-data.ts`.
 
 Viewer/lightbox, navigasi ←/→, tombol Esc, dan lazy-load sudah otomatis mengikuti data.
@@ -79,7 +80,7 @@ src/
 ## Deploy
 
 - **Vercel (paling mudah):** push ke GitHub → import di vercel.com → selesai (tanpa konfigurasi tambahan).
-- **VPS/shared:** jalankan `npm run build` lalu serve folder standalone di belakang Nginx/Caddy.
+- **VPS/shared:** jalankan `bun run build` lalu serve folder standalone di belakang Nginx/Caddy.
 
 ## Lisensi & Kredit
 
