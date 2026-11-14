@@ -155,3 +155,15 @@ Pencarian `site:jayy.my.id` menampilkan judul lama ("Jayy (GMJayy) - Backend & C
 - Statistik hero otomatis 10 → **11 Sertifikat & Apresiasi** (dihitung dari `certifications.length` — tidak ada angka yang di-hardcode).
 - Chip OG image diperbarui "10 sertifikat" → "11 sertifikat", og-image diregenerasi.
 - Verifikasi: build bersih, HTML berisi kartu Downtime + credential ID, statistik `>11<` ter-render, `/certs/thm-downtime.webp` 200 (valid, non-blank), 10 gambar sertifikat muncul di section (srcset next/image).
+
+# Pembaruan v5 — 14 November 2026 (Favicon dari avatar GitHub)
+
+- Favicon baru dibuat dari avatar GitHub (`avatars.githubusercontent.com/u/181741478`, JPEG 400×400) menggantikan icon terminal SVG lama.
+- File yang dihasilkan (konvensi file Next.js App Router, tidak perlu key `icons` di metadata):
+  - `src/app/favicon.ico` — multi-ukuran 16/32/48 (tab browser, shortcut, bookmark) — 8,7KB
+  - `src/app/icon.png` — 256×256 untuk browser modern & PWA — 100KB
+  - `src/app/apple-icon.png` — 180×180 untuk iOS home screen — 55KB
+  - `src/app/icon.svg` (logo lama) dihapus agar tidak bentrok dengan favicon baru.
+- Resampling LANCZOS, dikonversi RGBA (transparansi terjaga untuk ico/png).
+- Verifikasi build produksi: `/favicon.ico` → 200 `image/x-icon`, `/icon.png` → 200, `/apple-icon.png` → 200; HTML head berisi `<link rel="icon" sizes="48x48">`, `<link rel="icon" sizes="256x256">`, dan `<link rel="apple-touch-icon" sizes="180x180">` (di-generate otomatis Next.js).
+- Catatan deploy: setelah push ke Vercel, cek `https://www.jayy.my.id/favicon.ico`. Jika tab masih menampilkan icon lama, itu cache browser — hard refresh (Ctrl+Shift+R) atau tunggu cache expired.
