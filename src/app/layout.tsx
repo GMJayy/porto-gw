@@ -12,10 +12,45 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
+/** Domain kanonik — dipakai metadataBase, sitemap, dan robots. */
+export const SITE_URL = "https://www.jayy.my.id";
+
+/** Structured data Person untuk hasil pencarian & pengetahuan Google. */
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Jayyid Jiddan As Sidiq",
+  alternateName: "gm.jayy",
+  url: `${SITE_URL}/`,
+  email: "mailto:jayy.whitehat@gmail.com",
+  jobTitle: "Security Researcher",
   description:
-    "Portofolio Jayyid (15 tahun), Security Researcher Web Application Security & VDP. CVE-2026-42031, apresiasi resmi pemerintah (Jombang, Balikpapan, DKI Jakarta), partisipasi disclosure SBA.gov, serta Hall of Fame VU Amsterdam & WHO (PBB).",
+    "Security researcher 15 tahun, fokus Web Application Security dan program Vulnerability Disclosure (VDP) pemerintah serta internasional.",
+  nationality: { "@type": "Country", name: "Indonesia" },
+  knowsAbout: [
+    "Web Application Security",
+    "Vulnerability Disclosure",
+    "OWASP Top 10",
+    "OSINT",
+    "Network Penetration Testing",
+  ],
+  award: [
+    "Hall of Fame VU Amsterdam",
+    "Vulnerability Hall of Fame WHO (PBB)",
+    "Pengakuan VDP SBA.gov",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/jayyidjiddanassidiq",
+    "https://medium.com/@gm.jayy",
+  ],
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
+  /* ≤160 karakter agar tidak terpotong di SERP */
+  description:
+    "Portofolio Jayyid Jiddan As Sidiq (15 tahun), Security Researcher VDP. Hall of Fame VU Amsterdam, WHO (PBB), SBA.gov, dan writeup CVE-2026-42031.",
   keywords: [
     "cybersecurity",
     "portfolio",
@@ -35,17 +70,30 @@ export const metadata: Metadata = {
     "Jayyid",
   ],
   authors: [{ name: "Jayyid Jiddan As Sidiq" }],
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
     description:
       "Security Researcher 15 tahun, Web App Security & VDP. CVE-2026-42031, apresiasi pemerintah, serta Hall of Fame VU Amsterdam, WHO (PBB), dan SBA.gov.",
+    url: "/",
+    siteName: "Portofolio Jayyid Jiddan As Sidiq",
+    locale: "id_ID",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Portofolio Jayyid Jiddan As Sidiq — Security Researcher, Hall of Fame VU Amsterdam, WHO, SBA.gov",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
     description:
-      "Security Researcher 15 tahun, Web App Security & VDP. CVE-2026-42031, apresiasi pemerintah, serta Hall of Fame VU Amsterdam, WHO (PBB), dan SBA.gov.",
+      "Security Researcher 15 tahun, Web App Security & VDP. Hall of Fame VU Amsterdam, WHO (PBB), dan SBA.gov.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -67,6 +115,11 @@ export default function RootLayout({
         <noscript>
           <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
+        {/* Structured data (JSON-LD) untuk mesin pencari */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+        />
         {children}
       </body>
     </html>

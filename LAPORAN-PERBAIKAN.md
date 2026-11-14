@@ -115,3 +115,43 @@ teks/UI, (3) cacat aksesibilitas, konsistensi data, dan robustness.
 - Build bersih (`bun run build`), server Bun merespons 200 di localhost:3000.
 - HTML hasil render memuat: tautan LinkedIn (footer + kontak), kartu WHO (detail "Reported Information Disclosure · 3 Oktober 2026", link ethical-hacker-list), wording baru SBA.gov, statistik 10/1/6/15.
 - Screenshot desktop (Hall of Fame + footer) & mobile 390px (menu penuh) diperiksa visual; tidak ada overflow/regresi.
+
+---
+
+# Pembaruan v3 — 13 November 2026 (Audit SEO)
+
+## Hasil audit situs live (www.jayy.my.id)
+
+**Sudah bagus:** 1 h1 + 6 h2 + 22 h3 rapi · 9/9 gambar ber-alt · lang="id" · HTTPS + redirect 308 non-www→www & http→https · HTML statis pre-render (mudah di-crawl) · title 48 karakter · mobile-friendly · cepat (gzip 23KB, gambar WebP teropt di v2).
+
+**Gap yang ditemukan (semua diperbaiki di v3):**
+
+| Gap | Perbaikan |
+|---|---|
+| `/sitemap.xml` 404 | `src/app/sitemap.ts` — sitemap XML valid berisi URL kanonik |
+| `robots.txt` tanpa directive Sitemap | `public/robots.txt` diganti `src/app/robots.ts` (auto + `Sitemap:`) |
+| Tidak ada canonical & metadataBase | `metadataBase: https://www.jayy.my.id` + `alternates.canonical: "/"` |
+| Tidak ada og:image (share medsos polos) | `public/og-image.png` 1200×630 tema terminal (generator `bun scripts/generate-og.mjs`) + og:url, og:siteName, og:locale id_ID, twitter summary_large_image |
+| Tidak ada structured data | JSON-LD `Person` (nama, jobTitle, sameAs LinkedIn/Medium, award 3 hall of fame, knowsAbout) — tervalidasi |
+| `/favicon.ico` 404 | `src/app/icon.svg` (identitas terminal ">_") + `src/app/favicon.ico` 16/32/48 |
+| Meta description 230 karakter (terpotong di SERP) | dipangkas ke 146 karakter, keyword tetap |
+
+## Temuan penting: indeks Google masih situs lama
+
+Pencarian `site:jayy.my.id` menampilkan judul lama ("Jayy (GMJayy) - Backend & CLI Developer | Golang | Rust | Python") — cache indeks sebelum portofolio ini online. **Tindakan (hanya bisa oleh pemilik situs):** daftarkan/masuk ke Google Search Console → verifikasi www.jayy.my.id → ajukan sitemap `https://www.jayy.my.id/sitemap.xml` → Request Indexing pada beranda.
+
+## Verifikasi lokal (semua lulus)
+
+- `/robots.txt` 200 · `/sitemap.xml` 200 (XML valid) · `/og-image.png` 200 (98KB) · `/favicon.ico` 200
+- Head: canonical, og:image, og:locale, og:url, twitter:card summary_large_image, 2 link ikon, 1 blok JSON-LD valid
+- OG image diperiksa visual: teks tidak terpotong, identitas tema konsisten
+
+---
+
+# Pembaruan v4 — 14 November 2026 (Sertifikat TryHackMe "Downtime")
+
+- Sertifikat baru ditambahkan: **"Downtime — Certificate of Participation", TryHackMe, 27 Oktober 2026** (ID `THM-HNCH7UM1VD`) — melacak aktivitas tidak wajar pada jaringan terkompromikan: alert triage, threat hunting, forensics, incident response. Kategori Course, gambar `/certs/thm-downtime.webp`.
+- PDF asli (595KB) dikonversi via `pdftoppm` 150dpi + pipeline `optimize-certs.mjs` → WebP 960px **16KB** (sama dengan sertifikat lain).
+- Statistik hero otomatis 10 → **11 Sertifikat & Apresiasi** (dihitung dari `certifications.length` — tidak ada angka yang di-hardcode).
+- Chip OG image diperbarui "10 sertifikat" → "11 sertifikat", og-image diregenerasi.
+- Verifikasi: build bersih, HTML berisi kartu Downtime + credential ID, statistik `>11<` ter-render, `/certs/thm-downtime.webp` 200 (valid, non-blank), 10 gambar sertifikat muncul di section (srcset next/image).

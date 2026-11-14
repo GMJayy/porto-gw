@@ -262,6 +262,18 @@ export const certifications: Certification[] = [
       "Sertifikat partisipasi program nasional \"Building Ethical Hackers for a Safer Cyberspace\", 11-12 Agustus 2026.",
     imageUrl: "/certs/bssn-webinar.webp",
   },
+  {
+    name: "Downtime — Certificate of Participation",
+    issuer: "TryHackMe",
+    year: "2026",
+    credentialId: "THM-HNCH7UM1VD",
+    category: "Course",
+    verified: true,
+    verifyUrl: "#",
+    description:
+      "Partisipasi event TryHackMe \"Downtime\" (27 Oktober 2026): melacak aktivitas tidak wajar pada jaringan yang telah dikompromikan — alert triage, threat hunting, forensics, hingga incident response.",
+    imageUrl: "/certs/thm-downtime.webp",
+  },
 ];
 
 export const certCategories: Array<CertCategory | "Semua"> = [

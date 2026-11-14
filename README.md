@@ -61,8 +61,12 @@ Viewer/lightbox, navigasi ←/→, tombol Esc, dan lazy-load sudah otomatis meng
 ```
 src/
 ├── app/
-│   ├── layout.tsx        # Metadata SEO (judul, deskripsi, author)
+│   ├── layout.tsx        # Metadata SEO + JSON-LD Person + canonical/OG/Twitter
 │   ├── page.tsx          # Rakitan seluruh section
+│   ├── sitemap.ts        # /sitemap.xml (otomatis)
+│   ├── robots.ts         # /robots.txt + directive Sitemap
+│   ├── icon.svg          # Favicon SVG (identitas terminal)
+│   ├── favicon.ico       # Fallback ico 16/32/48
 │   └── globals.css       # Tema emerald terminal + utilitas kustom
 ├── components/portfolio/
 │   ├── navbar.tsx        # Progress bar, active-section, menu mobile
