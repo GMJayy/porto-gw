@@ -167,3 +167,16 @@ Pencarian `site:jayy.my.id` menampilkan judul lama ("Jayy (GMJayy) - Backend & C
 - Resampling LANCZOS, dikonversi RGBA (transparansi terjaga untuk ico/png).
 - Verifikasi build produksi: `/favicon.ico` → 200 `image/x-icon`, `/icon.png` → 200, `/apple-icon.png` → 200; HTML head berisi `<link rel="icon" sizes="48x48">`, `<link rel="icon" sizes="256x256">`, dan `<link rel="apple-touch-icon" sizes="180x180">` (di-generate otomatis Next.js).
 - Catatan deploy: setelah push ke Vercel, cek `https://www.jayy.my.id/favicon.ico`. Jika tab masih menampilkan icon lama, itu cache browser — hard refresh (Ctrl+Shift+R) atau tunggu cache expired.
+
+# Pembaruan v6 — 14 November 2026 (Optimasi SEO)
+
+Fondasi SEO sebelumnya (canonical, OpenGraph, Twitter card, Person JSON-LD, robots.txt, sitemap) dipertahankan; versi ini menambah sinyal indexing yang lebih kuat agar profil lebih mudah ditemukan Google:
+
+- **Direktif robots & googlebot** di metadata: `index, follow` + `max-image-preview:large`, `max-snippet:-1`, `max-video-preview:-1` — gambar & cuplikan SERP tampil maksimal.
+- **JSON-LD dinaikkan ke wrapper `ProfilePage`** (dokumen Google "ProfilePage structured data") dengan `mainEntity: Person`, `inLanguage: id` — sinyal resmi halaman-profil untuk pengetahuan Google.
+- **`hasCredential`**: 11 sertifikat/apresiasi dari `portfolio-data.ts` (selalu sinkron dengan UI, bukan hardcoded) diekspos ke Google sebagai `EducationalOccupationalCredential` — nama, penerbit (`awardedBy`), dan `identifier` (nomor kredensial resmi).
+- **`sameAs` ditambah `https://github.com/GMJayy`** (resolve dari ID avatar 181741478 via GitHub API) — melengkapi LinkedIn & Medium untuk entity linking.
+- **`image` di Person** → og-image, untuk tampilan knowledge panel.
+- **Slot verifikasi mesin pencari via env Vercel** (opsional, tanpa placeholder hardcode): `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` → `<meta name="google-site-verification">`, `NEXT_PUBLIC_BING_VERIFICATION` → `<meta name="msvalidate.01">`. Kosong = meta tidak dirender. Alternatif tanpa kode: verifikasi GSC via DNS TXT di pengelola domain.
+- Verifikasi build produksi: `<meta name="robots" content="index, follow">`, `<meta name="googlebot" content="max-video-preview:-1, max-image-preview:large, max-snippet:-1">`, canonical `https://www.jayy.my.id`, JSON-LD valid (parse + hitung: ProfilePage → Person, 3 sameAs, 11 hasCredential), slot verifikasi kosong = tidak ada meta verifikasi ter-render.
+- Sitemap & robots.txt tidak diubah (sehat: 200, XML valid, sudah ditautkan).

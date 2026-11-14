@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { certifications } from "@/lib/portfolio-data";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,6 +27,7 @@ const personLd = {
   jobTitle: "Security Researcher",
   description:
     "Security researcher 15 tahun, fokus Web Application Security dan program Vulnerability Disclosure (VDP) pemerintah serta internasional.",
+  image: [`${SITE_URL}/og-image.png`],
   nationality: { "@type": "Country", name: "Indonesia" },
   knowsAbout: [
     "Web Application Security",
@@ -39,10 +41,33 @@ const personLd = {
     "Vulnerability Hall of Fame WHO (PBB)",
     "Pengakuan VDP SBA.gov",
   ],
+  /* Kredensial diambil dari data sertifikat agar selalu sinkron dengan UI */
+  hasCredential: certifications.map((c) => ({
+    "@type": "EducationalOccupationalCredential",
+    name: c.name,
+    awardedBy: { "@type": "Organization", name: c.issuer },
+    ...(c.credentialId && c.credentialId !== "#"
+      ? { identifier: c.credentialId }
+      : {}),
+  })),
   sameAs: [
     "https://www.linkedin.com/in/jayyidjiddanassidiq",
     "https://medium.com/@gm.jayy",
+    "https://github.com/GMJayy",
   ],
+};
+
+/**
+ * Wrapper ProfilePage — sinyal resmi ke Google bahwa halaman ini profil
+ * persona (dokumen: https://developers.google.com/search/docs/appearance/profile-page).
+ */
+const profileLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: `${SITE_URL}/`,
+  name: "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
+  inLanguage: "id",
+  mainEntity: personLd,
 };
 
 export const metadata: Metadata = {
@@ -70,6 +95,24 @@ export const metadata: Metadata = {
     "Jayyid",
   ],
   authors: [{ name: "Jayyid Jiddan As Sidiq" }],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  /* Slot verifikasi Search Console / Bing via env Vercel (kosong = tanpa meta). */
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } }
+      : {}),
+  },
   alternates: { canonical: "/" },
   openGraph: {
     title: "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
@@ -118,7 +161,7 @@ export default function RootLayout({
         {/* Structured data (JSON-LD) untuk mesin pencari */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profileLd) }}
         />
         {children}
       </body>
