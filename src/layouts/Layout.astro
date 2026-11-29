@@ -1,0 +1,200 @@
+---
+import "@/styles/global.css";
+import { certifications, profile } from "@/data/portfolio";
+
+/** Domain kanonik — dipakai canonical, OG, sitemap, dan robots. */
+const SITE_URL = "https://www.jayy.my.id";
+
+/* Slot verifikasi Search Console / Bing via env PUBLIC_* (kosong = tanpa meta). */
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION as
+  | string
+  | undefined;
+const bingVerification = import.meta.env.PUBLIC_BING_VERIFICATION as
+  | string
+  | undefined;
+
+/** Structured data Person untuk hasil pencarian & pengetahuan Google. */
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Jayyid Jiddan As Sidiq",
+  alternateName: "Jayy",
+  url: `${SITE_URL}/`,
+  email: "mailto:jayy.whitehat@gmail.com",
+  jobTitle: "Security Researcher",
+  description:
+    "Security researcher 15 tahun, fokus Web Application Security dan program Vulnerability Disclosure (VDP) pemerintah serta internasional.",
+  image: [`${SITE_URL}/og-image.png`],
+  nationality: { "@type": "Country", name: "Indonesia" },
+  knowsAbout: [
+    "Web Application Security",
+    "Vulnerability Disclosure",
+    "OWASP Top 10",
+    "OSINT",
+    "Network Penetration Testing",
+  ],
+  award: [
+    "Hall of Fame VU Amsterdam",
+    "Vulnerability Hall of Fame WHO (PBB)",
+    "Pengakuan VDP SBA.gov",
+  ],
+  /* Kredensial diambil dari data sertifikat agar selalu sinkron dengan UI */
+  hasCredential: certifications
+    .filter((c) => c.credentialId && !["#", "-"].includes(c.credentialId))
+    .map((c) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: c.name,
+      awardedBy: { "@type": "Organization", name: c.issuer },
+      identifier: c.credentialId,
+    })),
+  sameAs: [
+    "https://www.linkedin.com/in/jayyidjiddanassidiq",
+    "https://medium.com/@gm.jayy",
+    "https://github.com/GMJayy",
+  ],
+};
+
+/**
+ * Wrapper ProfilePage — sinyal resmi ke Google bahwa halaman ini profil
+ * persona (dokumen: https://developers.google.com/search/docs/appearance/profile-page).
+ */
+const profileLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: `${SITE_URL}/`,
+  name: "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
+  inLanguage: "id",
+  mainEntity: personLd,
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jayyid Jiddan As Sidiq | Cybersecurity Portfolio</title>
+
+    <!-- ≤160 karakter agar tidak terpotong di SERP -->
+    <meta
+      name="description"
+      content="Portofolio Jayyid Jiddan As Sidiq (15 tahun), Security Researcher VDP. Hall of Fame VU Amsterdam, WHO (PBB), SBA.gov, dan writeup CVE-2026-42031."
+    />
+    <meta
+      name="keywords"
+      content="cybersecurity, portfolio, security researcher, VDP, vulnerability disclosure, CVE-2026-42031, CKAN, writeup, medium, hall of fame, VU Amsterdam, WHO, World Health Organization, SBA.gov, LinkedIn, Jayyid"
+    />
+    <meta name="author" content="Jayyid Jiddan As Sidiq" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href={`${SITE_URL}/`} />
+    <meta name="theme-color" content="#0b1512" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/favicon.ico" sizes="32x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Font self-hosted: preload supaya swap hampir tanpa FOUT -->
+    <link
+      rel="preload"
+      href="/fonts/geist-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/geist-mono-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`${SITE_URL}/`} />
+    <meta
+      property="og:site_name"
+      content="Portofolio Jayyid Jiddan As Sidiq"
+    />
+    <meta property="og:locale" content="id_ID" />
+    <meta
+      property="og:title"
+      content="Jayyid Jiddan As Sidiq | Cybersecurity Portfolio"
+    />
+    <meta
+      property="og:description"
+      content="Security Researcher 15 tahun, Web App Security & VDP. CVE-2026-42031, apresiasi pemerintah, serta Hall of Fame VU Amsterdam, WHO (PBB), dan SBA.gov."
+    />
+    <meta property="og:image" content={`${SITE_URL}/og-image.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Portofolio Jayyid Jiddan As Sidiq — Security Researcher, Hall of Fame VU Amsterdam, WHO, SBA.gov"
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Jayyid Jiddan As Sidiq | Cybersecurity Portfolio"
+    />
+    <meta
+      name="twitter:description"
+      content="Security Researcher 15 tahun, Web App Security & VDP. Hall of Fame VU Amsterdam, WHO (PBB), dan SBA.gov."
+    />
+    <meta name="twitter:image" content={`${SITE_URL}/og-image.png`} />
+
+    {
+      googleVerification && (
+        <meta name="google-site-verification" content={googleVerification} />
+      )
+    }
+    {
+      bingVerification && (
+        <meta name="msvalidate.01" content={bingVerification} />
+      )
+    }
+
+    <!-- Structured data (JSON-LD) untuk mesin pencari -->
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(profileLd)}
+    />
+
+    <!-- Tandai JS aktif lebih awal: animasi reveal hanya bila JS berjalan -->
+    <script is:inline>
+      if ("IntersectionObserver" in window) {
+        document.documentElement.classList.add("js");
+      }
+    </script>
+  </head>
+  <body class="bg-background font-sans text-foreground antialiased">
+    <slot />
+
+    <!-- Scroll-reveal: sekali jalan, hormati fallback tanpa JS -->
+    <script>
+      const els = document.querySelectorAll<HTMLElement>(".reveal");
+      const show = (el: Element) => el.setAttribute("data-visible", "true");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              show(entry.target);
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -48px 0px" }
+      );
+      els.forEach((el) => observer.observe(el));
+
+      /* Batas waktu darurat: semua konten terlihat walau observer gagal */
+      setTimeout(() => els.forEach(show), 2500);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ============================================================
+   TEMA DARK CYBERSECURITY — emerald gelap
+   ============================================================ */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.155 0.014 170);
+  --foreground: oklch(0.93 0.005 170);
+  --card: oklch(0.195 0.016 170);
+  --card-foreground: oklch(0.93 0.005 170);
+  --primary: oklch(0.79 0.17 163);
+  --primary-foreground: oklch(0.16 0.02 170);
+  --secondary: oklch(0.24 0.018 170);
+  --secondary-foreground: oklch(0.93 0.005 170);
+  --muted: oklch(0.24 0.018 170);
+  --muted-foreground: oklch(0.62 0.02 170);
+  --accent: oklch(0.26 0.03 168);
+  --accent-foreground: oklch(0.9 0.06 165);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(0.93 0.01 170 / 10%);
+  --input: oklch(0.93 0.01 170 / 14%);
+  --ring: oklch(0.79 0.17 163 / 45%);
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Affordance dasar: kontrol interaktif memakai pointer, bukan default
+     (preflight Tailwind v4 mereset button ke cursor: default). */
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label:has(input:not(:disabled)) {
+    cursor: pointer;
+  }
+  button:disabled,
+  [role="button"]:disabled {
+    cursor: not-allowed;
+  }
+  /* Fokus keyboard yang selalu terlihat */
+  :focus-visible {
+    outline: 2px solid oklch(0.79 0.17 163);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: oklch(0.79 0.17 163 / 30%);
+    color: oklch(0.97 0.02 165);
+  }
+  /* Scrollbar tipis elegan */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.35 0.03 170);
+    border-radius: 8px;
+    border: 2px solid oklch(0.155 0.014 170);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.5 0.06 165);
+  }
+}
+
+/* ============================================================
+   UTILITAS CUSTOM
+   ============================================================ */
+
+/* Grid latar halus ala blueprint — hanya di hero */
+.bg-grid {
+  background-image:
+    linear-gradient(oklch(0.79 0.17 163 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.79 0.17 163 / 5%) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Glow lembut untuk teks aksen */
+.text-glow {
+  text-shadow: 0 0 18px oklch(0.79 0.17 163 / 50%);
+}
+
+/* Garis bawah navigasi aktif */
+.nav-underline {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+.nav-underline[data-active="true"] {
+  transform: scaleX(1);
+}
+
+/* Muncul halus saat scroll (dipicu IntersectionObserver).
+   Hanya menyembunyikan elemen bila JS aktif — tanpa JS semua
+   konten langsung terlihat. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.js .reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Panel menu mobile — animasi buka/tutup dengan grid rows */
+.menu-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s ease,
+    opacity 0.3s ease;
+}
+.menu-panel.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.menu-panel > div {
+  overflow: hidden;
+}
+
+/* Navbar: transparan di atas → blur saat scroll */
+#site-header {
+  border-bottom: 1px solid transparent;
+}
+#site-header.is-scrolled {
+  background-color: oklch(0.155 0.014 170 / 80%);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--border);
+  box-shadow: 0 1px 24px oklch(0 0 0 / 25%);
+}
+
+/* Penanda section aktif pada tautan navigasi */
+a[data-nav][data-active="true"] {
+  color: oklch(0.79 0.17 163);
+}
+
+/* Filter kategori yang sedang dipilih */
+[data-filter][aria-pressed="true"] {
+  border-color: oklch(0.79 0.17 163 / 60%);
+  background-color: oklch(0.79 0.17 163 / 15%);
+  color: oklch(0.9 0.1 163);
+}
+
+/* Animasi halus untuk dialog sertifikat */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+dialog[open].viewer-dialog {
+  animation: dialog-in 0.2s ease;
+}
+.viewer-dialog::backdrop {
+  background: oklch(0 0 0 / 85%);
+  backdrop-filter: blur(4px);
+}
+
+/* Hormati preferensi reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal,
+  .nav-underline,
+  .menu-panel {
+    transition: none;
+    animation: none;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  dialog[open].viewer-dialog {
+    animation: none;
+  }
+  .animate-bounce {
+    animation: none;
+  }
+  header [style*="scaleX"] {
+    transition: none;
+  }
+}

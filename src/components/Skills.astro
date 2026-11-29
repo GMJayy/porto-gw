@@ -1,0 +1,58 @@
+---
+import Icon from "./Icon.astro";
+import Reveal from "./Reveal.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { skillGroups } from "@/data/portfolio";
+
+/* Ikon per kelompok keahlian: dipilih yang relevan dengan isinya
+   (web, jaringan, riset terbuka, alat kerja). */
+const groupIcons = ["globe", "network", "radar", "wrench"];
+
+/* Section keahlian sengaja memakai daftar baris, bukan grid kartu,
+   agar ritmenya berbeda dari section sertifikat & hall of fame. */
+---
+
+<section id="skills" class="scroll-mt-20 py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeader
+      index="02"
+      eyebrow="keahlian"
+      title="Arsenal teknis yang teruji di lapangan."
+      description="Dibangun lewat kursus & sertifikasi terstruktur, lalu diuji langsung di lapangan: praktik nyata menguji target program Vulnerability Disclosure (VDP) pemerintah dan internasional."
+    />
+
+    <Reveal>
+      <div class="rounded-xl border border-border bg-card/60">
+        {
+          skillGroups.map((group, i) => (
+            <div
+              class={`flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:gap-8 ${
+                i > 0 ? "border-t border-border" : ""
+              }`}
+            >
+              {/* Kiri: penanda + judul kelompok */}
+              <div class="flex w-full shrink-0 items-center gap-3 sm:w-64">
+                <span class="font-mono text-xs text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                  <Icon name={groupIcons[i % groupIcons.length]} />
+                </span>
+                <h3 class="font-semibold">{group.title}</h3>
+              </div>
+
+              {/* Kanan: chip keahlian */}
+              <ul class="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <li class="rounded-md border border-border bg-secondary/60 px-2.5 py-1 font-mono text-xs text-muted-foreground">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </Reveal>
+  </div>
+</section>

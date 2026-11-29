@@ -1,0 +1,130 @@
+---
+import Icon from "./Icon.astro";
+import Reveal from "./Reveal.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { profile } from "@/data/portfolio";
+
+const values = [
+  "Responsible Disclosure",
+  "Belajar Tanpa Batas Usia",
+  "Berbagi Pengetahuan",
+  "Kolaborasi Terbuka",
+];
+---
+
+<section id="about" class="scroll-mt-20 py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeader
+      index="01"
+      eyebrow="tentang_saya"
+      title="Keamanan bukan produk, melainkan proses."
+      description="Perjalanan, filosofi kerja, dan nilai yang saya pegang sebagai security researcher."
+    />
+
+    <div class="grid gap-8 lg:grid-cols-5">
+      <!-- Narasi utama -->
+      <Reveal class="lg:col-span-3">
+        <div
+          class="space-y-4 rounded-xl border border-border bg-card/60 p-6 leading-relaxed text-muted-foreground sm:p-8"
+        >
+          {
+            profile.bio.map((paragraph, i) => (
+              <p>
+                {i === 0 ? (
+                  <span class="float-left mr-3 mt-1 font-mono text-5xl font-bold leading-none text-emerald-400">
+                    {paragraph.charAt(0)}
+                  </span>
+                ) : null}
+                {i === 0 ? paragraph.slice(1) : paragraph}
+              </p>
+            ))
+          }
+
+          <div class="!mt-6 flex flex-wrap gap-2 pt-2">
+            {
+              values.map((value) => (
+                <span class="rounded-full border border-emerald-500/25 bg-emerald-500/5 px-3 py-1 text-xs text-emerald-300">
+                  {value}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+      </Reveal>
+
+      <!-- Kartu identitas -->
+      <Reveal delay={120} class="lg:col-span-2">
+        <div
+          class="flex h-full flex-col rounded-xl border border-border bg-card/60 p-6 sm:p-8"
+        >
+          <div class="flex items-center gap-4">
+            <!-- Avatar monogram SVG — ringan tanpa gambar raster -->
+            <div
+              class="flex size-16 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/10 font-mono text-xl font-bold text-emerald-400"
+              aria-hidden="true"
+            >
+              JJ
+            </div>
+            <div>
+              <p class="font-semibold text-foreground">{profile.name}</p>
+              <p class="font-mono text-sm text-emerald-400">@{profile.handle}</p>
+              <p
+                class="mt-1 flex items-center gap-1 text-xs text-muted-foreground"
+              >
+                <Icon name="map-pin" class="size-3" />
+                {profile.location}
+              </p>
+            </div>
+          </div>
+
+          <dl class="mt-6 space-y-3 text-sm">
+            <div
+              class="flex items-center justify-between gap-3 border-b border-border pb-3"
+            >
+              <dt class="flex items-center gap-2 text-muted-foreground">
+                <Icon name="fingerprint" class="size-4 text-emerald-500" />
+                Fokus
+              </dt>
+              <dd class="text-right font-medium text-foreground">
+                Web App Sec &amp; VDP
+              </dd>
+            </div>
+            <div
+              class="flex items-center justify-between gap-3 border-b border-border pb-3"
+            >
+              <dt class="text-muted-foreground">Usia</dt>
+              <dd class="font-medium text-foreground">{profile.age} tahun</dd>
+            </div>
+            <div
+              class="flex items-center justify-between gap-3 border-b border-border pb-3"
+            >
+              <dt class="text-muted-foreground">Fokus riset</dt>
+              <dd class="font-medium text-foreground">VDP &amp; Bug Bounty</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-muted-foreground">Status</dt>
+              <dd class="flex items-center gap-2 font-medium text-emerald-400">
+                <span
+                  class="size-2 shrink-0 rounded-full bg-emerald-400"
+                  aria-hidden="true"
+                />
+                Open to learn &amp; collab
+              </dd>
+            </div>
+          </dl>
+
+          <blockquote class="mt-auto pt-6">
+            <p
+              class="border-l-2 border-emerald-500/50 pl-4 font-mono text-sm italic text-muted-foreground"
+            >
+              &ldquo;Belajar tidak mengenal batasan usia.&rdquo;
+              <span class="mt-1 block text-xs not-italic text-emerald-400">
+                prinsip yang saya pegang
+              </span>
+            </p>
+          </blockquote>
+        </div>
+      </Reveal>
+    </div>
+  </div>
+</section>

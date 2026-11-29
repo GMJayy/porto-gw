@@ -1,46 +1,88 @@
 /**
- * Optimasi gambar sertifikat di public/certs:
- * resize ke lebar maksimum 960px + re-encode WebP q72.
+ * Optimasi gambar sertifikat dengan sharp:
+ * - salinan penuh: lebar ≤960px, WebP q78
+ * - thumbnail grid: lebar 480px, WebP q70 → public/certs/thumbs/
+ * - tulis ulang src/data/cert-dimensions.json (anti layout shift)
+ *
  * Jalankan: bun run optimize:images
- * (Ukuran sumber 1600px jauh melebihi kebutuhan tampilan kartu ~400px
- *  dan lightbox ~1024px; hasilnya payload jauh lebih ringan.)
+ * Letakkan file sumber (JPG/PNG/WebP apa pun) di public/certs/src/ terlebih dahulu.
  */
-import { readdirSync, statSync, writeFileSync } from "node:fs";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const DIR = "public/certs";
-const MAX_W = 960;
-const QUALITY = 72;
+const CERTS_DIR = path.resolve("public/certs");
+const THUMBS_DIR = path.join(CERTS_DIR, "thumbs");
+const SRC_DIR = path.join(CERTS_DIR, "src");
+const DIMS_FILE = path.resolve("src/data/cert-dimensions.json");
 
-let totalBefore = 0;
-let totalAfter = 0;
+const THUMB_WIDTH = 480;
+const FULL_WIDTH = 960;
 
-for (const file of readdirSync(DIR).sort()) {
-  if (!/\.(webp|png|jpe?g)$/i.test(file)) continue;
-  const src = path.join(DIR, file);
-  const before = statSync(src).size;
-  totalBefore += before;
+async function main() {
+  await mkdir(THUMBS_DIR, { recursive: true });
 
-  const img = sharp(src);
-  const meta = await img.metadata();
-  const resizeOpts = (meta.width ?? 0) > MAX_W ? { width: MAX_W } : {};
-  const buf = await img
-    .resize(resizeOpts.width ? resizeOpts : null)
-    .webp({ quality: QUALITY })
-    .toBuffer();
+  const sources = await readdir(SRC_DIR).catch(() => []);
+  const dims = {};
 
-  const out = src.replace(/\.(png|jpe?g)$/i, ".webp");
-  writeFileSync(out, buf);
-  totalAfter += buf.length;
+  if (sources.length > 0) {
+    for (const file of sources) {
+      const key = path.parse(file).name;
+      const input = path.join(SRC_DIR, file);
 
-  console.log(
-    `${file.padEnd(34)} ${meta.width}x${meta.height} ${(before / 1024).toFixed(0).padStart(4)}KB` +
-      ` → ${(buf.length / 1024).toFixed(0).padStart(3)}KB`
-  );
+      const full = sharp(input).rotate();
+      const meta = await full.metadata();
+      const width = Math.min(meta.width ?? FULL_WIDTH, FULL_WIDTH);
+      await full
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 78 })
+        .toFile(path.join(CERTS_DIR, `${key}.webp`));
+
+      const thumb = sharp(input).rotate();
+      const thumbMeta = await thumb.metadata();
+      const thumbWidth = Math.min(thumbMeta.width ?? THUMB_WIDTH, THUMB_WIDTH);
+      await thumb
+        .resize({ width: thumbWidth, withoutEnlargement: true })
+        .webp({ quality: 70 })
+        .toFile(path.join(THUMBS_DIR, `${key}.webp`));
+
+      const finalMeta = await sharp(path.join(CERTS_DIR, `${key}.webp`)).metadata();
+      const finalThumbMeta = await sharp(path.join(THUMBS_DIR, `${key}.webp`)).metadata();
+      dims[key] = {
+        w: finalMeta.width,
+        h: finalMeta.height,
+        tw: finalThumbMeta.width,
+        th: finalThumbMeta.height,
+      };
+      console.log(`${key}.webp: full ${dims[key].w}x${dims[key].h}, thumb ${dims[key].tw}x${dims[key].th}`);
+    }
+
+    await writeFile(DIMS_FILE, JSON.stringify(dims, null, 2) + "\n");
+    console.log(`OK — dimensi ditulis ke ${path.relative(process.cwd(), DIMS_FILE)}`);
+    return;
+  }
+
+  /* Tanpa sumber baru: sinkronkan dimensi dari file yang sudah ada. */
+  const files = (await readdir(CERTS_DIR)).filter((f) => f.endsWith(".webp"));
+  for (const file of files) {
+    const key = path.parse(file).name;
+    const meta = await sharp(path.join(CERTS_DIR, file)).metadata();
+    const thumbPath = path.join(THUMBS_DIR, file);
+    const thumbMeta = await sharp(thumbPath)
+      .metadata()
+      .catch(() => null);
+    dims[key] = {
+      w: meta.width,
+      h: meta.height,
+      tw: thumbMeta?.width ?? meta.width,
+      th: thumbMeta?.height ?? meta.height,
+    };
+  }
+  await writeFile(DIMS_FILE, JSON.stringify(dims, null, 2) + "\n");
+  console.log(`OK — ${files.length} file disinkronkan ke ${path.relative(process.cwd(), DIMS_FILE)}`);
 }
 
-console.log(
-  `\nTotal: ${(totalBefore / 1024).toFixed(0)}KB → ${(totalAfter / 1024).toFixed(0)}KB` +
-    ` (hemat ${(((1 - totalAfter / totalBefore) * 100) || 0).toFixed(0)}%)`
-);
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

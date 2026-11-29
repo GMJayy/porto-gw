@@ -1,0 +1,28 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Hero from "@/components/Hero.astro";
+import About from "@/components/About.astro";
+import Skills from "@/components/Skills.astro";
+import Certifications from "@/components/Certifications.astro";
+import HallOfFame from "@/components/HallOfFame.astro";
+import Writeups from "@/components/Writeups.astro";
+import Contact from "@/components/Contact.astro";
+import Footer from "@/components/Footer.astro";
+---
+
+<Layout>
+  <div class="flex min-h-screen flex-col">
+    <Navbar />
+    <main class="flex-1">
+      <Hero />
+      <About />
+      <Skills />
+      <Certifications />
+      <HallOfFame />
+      <Writeups />
+      <Contact />
+    </main>
+    <Footer />
+  </div>
+</Layout>

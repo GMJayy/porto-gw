@@ -1,91 +1,114 @@
-# Portofolio Cybersecurity — Jayyid Jiddan As Sidiq (@gm.jayy)
+# Portofolio Cybersecurity — Jayyid Jiddan As Sidiq (@Jayy)
 
-Portofolio single-page bertema terminal cybersecurity (dark emerald), dibangun dengan **Next.js 16 + TypeScript + Tailwind CSS 4**. Ringan: seluruh halaman dirender statis di server, JS klien hanya dipakai di 4 komponen kecil (navbar, reveal, hero, certifications), tanpa database/API/library animasi.
+Portofolio single-page bertema cybersecurity gelap (emerald), dibangun dengan **pure Astro 7 + TypeScript + Tailwind CSS 4** — tanpa React, tanpa hydration, tanpa library animasi.
+
+**Total JS klien: ±3,6 KB** (navbar, scroll-reveal, dan filter+lightbox sertifikat). Seluruh halaman HTML statis; CSS ter-inline ke dalam HTML sehingga nol request render-blocking.
 
 ## Menjalankan Proyek
-
-Proyek ini memakai **Bun** sebagai package manager & runtime (bukan npm). Pastikan **Bun 1.2+** sudah terpasang (`curl -fsSL https://bun.sh/install | bash`).
 
 ```bash
 # 1. Install dependensi
 bun install
 
-# 2. Mode development → http://localhost:3000
+# 2. Mode development → http://localhost:4321
 bun run dev
-```
 
-## Build Produksi
-
-```bash
+# 3. Build produksi → dist/
 bun run build
-bun run start   # menjalankan server standalone via runtime Bun
-# Alternatif node: bun run start:node  (node .next/standalone/server.js)
+
+# 4. Preview hasil build secara lokal
+bun run preview
 ```
 
-> Catatan: script `build` memakai `cp` (Linux/macOS). Di Windows gunakan WSL atau salin manual `.next/static` → `.next/standalone/.next/static` dan `public` → `.next/standalone/public`.
+## Hasil Rewrite dari Next.js (v2.0.0)
+
+| Aspek | Next.js (lama) | Astro (baru) |
+|---|---|---|
+| Runtime klien | React 19 + Next runtime (~90–100 KB JS) | 3 modul vanilla (~3,6 KB) |
+| Fitur terminal | Jendela `jayyid@kali:~`, typewriter `$ whoami`, kursor berkedip, ikon Terminal, `$ contact_me`, scanline CRT | **Dihapus** (keputusan pemilik) |
+| Hero kanan | Jendela terminal palsu | Kartu "Pengakuan & Apresiasi" berisi fakta asli (VU Amsterdam, WHO, SBA.gov, VDP pemerintah RI) |
+| Viewer sertifikat | Lightbox React + state | `<dialog>` native (Esc, focus trap, backdrop gratis) |
+| CSS | File terpisah + tw-animate-css | Ter-inline ke HTML, animasi dialog ditulis sendiri |
+| Font | next/font (server bundling) | Self-host WebP woff2 + `<link rel="preload">` |
+| Gambar sertifikat | 10×960px langsung di grid (~365 KB) | Thumbnail 480px di grid (~137 KB), file penuh hanya dimuat saat lightbox dibuka |
+
+Typo yang diperbaiki: judul kontak "sekadar ~~paling~~ → menyapa", titik dua ganda pada deskripsi Coursera & TCM, `11-12` → `11–12 Agustus`, label statistik "Tahun Usia Peneliti" → "Tahun Usia", penomoran hex `0x0x` → desimal `02`, prefiks `~/` dan `//` gaya terminal dihilangkan.
+
+> Catatan URL Medium: slug pada `mediumUrl` memuat ejaan judul saat artikel dipublikasikan ("autherization", "redaced") dan sengaja **tidak diubah** agar tautan tetap cocok dengan canonical Medium.
 
 ## Edit Konten (1 File!)
 
 Semua teks, sertifikat, writeup, hall of fame, sosial, dan navigasi terpusat di:
 
 ```
-src/lib/portfolio-data.ts
+src/data/portfolio.ts
 ```
 
-- **Profil, bio, usia** → objek `profile` (usia dipakai di kartu Tentang dan terminal hero)
-- **Statistik hero** → dihitung otomatis dari `getStats()`, tidak perlu diedit
-- **Sertifikat** → array `certifications` (field `imageUrl` menunjuk gambar di `public/certs/*.webp`; hapus field tersebut jika tidak ingin thumbnail/viewer tampil)
-- **Hall of Fame** → array `hallOfFame` (entri dengan `featured: true` tampil sebagai kartu besar)
+- **Profil, bio, usia** → objek `profile` (usia dipakai di kartu Tentang dan statistik hero)
+- **Statistik hero** → dihitung otomatis `getStats()` saat build
+- **Sertifikat** → array `certifications` (field `imageUrl` menunjuk gambar `public/certs/*.webp`)
+- **Hall of Fame** → array `hallOfFame` (entri `featured: true` tampil sebagai kartu besar)
 - **Writeup Medium** → array `writeups`
 - **Sosial & navigasi** → `socials` dan `navLinks`
 
 ## Mengganti Gambar Sertifikat
 
-1. Simpan scan/PDF sertifikat sebagai gambar ke `public/certs/` (nama file bebas, mis. `jombang.webp`).
-2. Optimasi otomatis (resize ≤960px, WebP q72 — satu perintah):
+1. Simpan scan/PDF sertifikat sebagai gambar di `public/certs/src/` (nama file bebas, mis. `jombang.png`).
+2. Optimasi otomatis (full ≤960px q78 + thumbnail 480px q70 + JSON dimensi anti-layout-shift):
    ```bash
    bun run optimize:images
    ```
-3. Update field `imageUrl` pada sertifikat terkait di `portfolio-data.ts`.
+3. Update field `imageUrl` pada sertifikat terkait di `portfolio-data.ts` (`/certs/<nama>.webp`).
 
-Viewer/lightbox, navigasi ←/→, tombol Esc, dan lazy-load sudah otomatis mengikuti data.
+Filter kategori, thumbnail grid, lightbox, dan lazy-load mengikuti data secara otomatis.
 
-## Arah Desain & Rulebook
+## Arah Desain
 
-- **`DESIGN.md`** — arahan visual: identitas terminal, palet, dosis glow/motion, dan alasan tiap keputusan (WAJIB dibaca sebelum mengubah UI).
-- **`AGENTS.md`** — routing untuk AI coding agent + rulebook **anti-slop v3.2.30** yang terpasang di `.agents/skills/` (filter anti output generik untuk agent seperti Codex/Copilot/Kimi/Pi). Semua keputusan visual wajib punya alasan tertulis dan lolos Delivery Gate antislop.
-- Kontras warna terverifikasi WCAG AA via `python3 scripts/contrast-theme.py` (WCAG 2.x, oklch → sRGB).
+- **`DESIGN.md`** — arahan visual: palet, dosis glow/motion, dan alasan tiap keputusan.
+- Kontras warna terverifikasi WCAG AA (teks utama 16.02:1, muted 5.05:1, aksen 10.22:1).
 
 ## Struktur Penting
 
 ```
 src/
-├── app/
-│   ├── layout.tsx        # Metadata SEO + JSON-LD Person + canonical/OG/Twitter
-│   ├── page.tsx          # Rakitan seluruh section
-│   ├── sitemap.ts        # /sitemap.xml (otomatis)
-│   ├── robots.ts         # /robots.txt + directive Sitemap
-│   ├── icon.svg          # Favicon SVG (identitas terminal)
-│   ├── favicon.ico       # Fallback ico 16/32/48
-│   └── globals.css       # Tema emerald terminal + utilitas kustom
-├── components/portfolio/
-│   ├── navbar.tsx        # Progress bar, active-section, menu mobile
-│   ├── hero.tsx          # Typewriter + jendela terminal + statistik
-│   ├── about.tsx         # Bio + kartu identitas
-│   ├── skills.tsx        # Daftar keahlian (baris, bukan grid kartu)
-│   ├── certifications.tsx# Filter kategori + viewer sertifikat (lightbox)
-│   ├── hall-of-fame.tsx  # Pengakuan resmi
-│   ├── writeups.tsx      # Writeup utama + tautan Medium
-│   ├── contact.tsx       # Email + sosial
-│   └── footer.tsx
-└── lib/portfolio-data.ts # ⭐ SEMUA KONTEN DI SINI
+├── data/
+│   ├── portfolio.ts          # ⭐ SEMUA KONTEN DI SINI
+│   └── cert-dimensions.json  # dimensi gambar (dibuat scripts/optimize-certs.mjs)
+├── styles/global.css         # tema emerald + token Tailwind 4 + utilitas
+├── layouts/Layout.astro      # SEO, JSON-LD Person+ProfilePage, preload font, reveal
+├── components/
+│   ├── Navbar.astro          # progress bar, active-section, menu mobile
+│   ├── Hero.astro            # peran statis + kartu pengakuan + statistik
+│   ├── About.astro           # bio + kartu identitas
+│   ├── Skills.astro          # daftar keahlian (baris, bukan grid kartu)
+│   ├── Certifications.astro  # filter kategori + viewer <dialog>
+│   ├── HallOfFame.astro      # pengakuan resmi
+│   ├── Writeups.astro        # writeup utama + tautan Medium
+│   ├── Contact.astro         # email + sosial
+│   ├── Footer.astro
+│   ├── SectionHeader.astro
+│   ├── Reveal.astro
+│   └── Icon.astro            # ikon Lucide inline (tanpa dependensi)
+└── pages/index.astro         # rakitan seluruh section
+public/
+├── robots.txt, sitemap.xml   # SEO statis
+├── fonts/                    # Geist & Geist Mono (self-host, preloaded)
+└── certs/ (+ thumbs/)        # dokumen sertifikat
+```
+
+## Variabel Lingkungan (opsional)
+
+Slot verifikasi Search Console / Bing — kosong berarti tanpa meta:
+
+```
+PUBLIC_GOOGLE_SITE_VERIFICATION=...
+PUBLIC_BING_VERIFICATION=...
 ```
 
 ## Deploy
 
-- **Vercel (paling mudah):** push ke GitHub → import di vercel.com → selesai (tanpa konfigurasi tambahan).
-- **VPS/shared:** jalankan `bun run build` lalu serve folder standalone di belakang Nginx/Caddy.
+Hasil `bun run build` adalah folder `dist/` murni statis — deploy ke **Netlify, Vercel, Cloudflare Pages, GitHub Pages**, atau VPS mana pun (serve `dist/` lewat Nginx/Caddy). Tidak ada server Node yang dibutuhkan.
 
 ## Lisensi & Kredit
 
-Konten pribadi milik Jayyid Jiddan As Sidiq. Tema & komponen dibuat khusus untuk portofolio ini. Rulebook anti-slop: [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) (MIT).
+Konten pribadi milik Jayyid Jiddan As Sidiq. Tema & komponen dibuat khusus untuk portofolio ini. Ikon: Lucide (ISC). Font: Geist & Geist Mono (OFL, via Fontsource).

@@ -1,0 +1,187 @@
+---
+import Icon from "./Icon.astro";
+import { navLinks, profile } from "@/data/portfolio";
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+>
+  <!-- Progress bar baca — tipis di tepi atas navbar -->
+  <div
+    id="scroll-progress"
+    aria-hidden="true"
+    class="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-emerald-500 to-teal-300 transition-transform duration-150 ease-out"
+  >
+  </div>
+
+  <nav
+    aria-label="Navigasi utama"
+    class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
+  >
+    <!-- Logo: perisai + handle -->
+    <a
+      href="#home"
+      class="group flex items-center gap-2 font-mono text-sm text-foreground/90 transition-colors hover:text-emerald-400"
+      aria-label="Kembali ke beranda"
+    >
+      <Icon
+        name="shield-check"
+        class="size-4 text-emerald-400 transition-transform group-hover:rotate-6"
+      />
+      <span>{profile.handle}</span>
+    </a>
+
+    <!-- Tautan desktop -->
+    <ul class="hidden items-center gap-1 md:flex">
+      {
+        navLinks.map((link, i) => (
+          <li>
+            <a
+              href={`#${link.id}`}
+              data-nav={link.id}
+              class="group relative rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span class="mr-1 font-mono text-[11px] text-emerald-500/70">
+                {String(i + 1).padStart(2, "0")}.
+              </span>
+              {link.label}
+              <span
+                class="nav-underline absolute inset-x-3 -bottom-px h-px bg-emerald-400"
+                data-active="false"
+              />
+            </a>
+          </li>
+        ))
+      }
+      <li class="ml-2">
+        <a
+          href={`mailto:${profile.email}`}
+          class="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400 transition-all hover:bg-emerald-500/20 hover:shadow-[0_0_16px_oklch(0.79_0.17_163/0.25)]"
+        >
+          Kontak Saya
+        </a>
+      </li>
+    </ul>
+
+    <!-- Tombol menu mobile -->
+    <button
+      id="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-panel"
+      aria-label="Buka menu"
+      class="inline-flex size-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:hidden"
+    >
+      <Icon name="menu" class="size-5 icon-menu" />
+      <Icon name="x" class="hidden size-5 icon-close" />
+    </button>
+  </nav>
+
+  <!-- Panel menu mobile -->
+  <div
+    id="menu-panel"
+    class="menu-panel border-border bg-background/95 backdrop-blur-md md:hidden"
+  >
+    <div class="overflow-hidden">
+      <ul class="space-y-1 px-4 pb-4 pt-2">
+        {
+          navLinks.map((link, i) => (
+            <li>
+              <a
+                href={`#${link.id}`}
+                data-nav={link.id}
+                class="flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              >
+                <span class="font-mono text-[11px] text-emerald-500/70">
+                  {String(i + 1).padStart(2, "0")}.
+                </span>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="pt-1">
+          <a
+            href={`mailto:${profile.email}`}
+            class="flex min-h-11 items-center justify-center rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2.5 text-center text-sm font-medium text-emerald-400"
+          >
+            Kontak Saya
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById("site-header")!;
+  const progress = document.getElementById("scroll-progress")!;
+  const toggle = document.getElementById("menu-toggle")!;
+  const panel = document.getElementById("menu-panel")!;
+
+  /* Efek blur saat scroll + progress bar baca */
+  let raf = 0;
+  const onScroll = () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      header.classList.toggle("is-scrolled", y > 24);
+      progress.style.transform = `scaleX(${
+        max > 0 ? Math.min(y / max, 1) : 0
+      })`;
+    });
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* Penanda section aktif saat navigasi smooth-scroll */
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("a[data-nav]")
+  );
+  const sections = links
+    .map((l) => document.getElementById(l.dataset.nav!))
+    .filter((el): el is HTMLElement => el !== null);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const id = entry.target.id;
+        for (const link of links) {
+          const active = link.dataset.nav === id;
+          link.dataset.active = String(active);
+          link.querySelectorAll(".nav-underline").forEach((u) => {
+            (u as HTMLElement).dataset.active = String(active);
+          });
+          if (active) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        }
+      }
+    },
+    // Garis pandang sempit di sepertiga atas layar → deteksi section yang sedang "dihadapi"
+    { rootMargin: "-20% 0px -70% 0px", threshold: 0 }
+  );
+  sections.forEach((s) => observer.observe(s));
+
+  /* Menu mobile */
+  const setMenu = (open: boolean) => {
+    panel.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+    toggle.querySelector(".icon-menu")?.classList.toggle("hidden", open);
+    toggle.querySelector(".icon-close")?.classList.toggle("hidden", !open);
+  };
+  toggle.addEventListener("click", () =>
+    setMenu(!panel.classList.contains("open"))
+  );
+  /* Tutup menu ketika tautan diklik */
+  panel.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) setMenu(false);
+  });
+  /* Tutup menu saat ukuran layar kembali besar */
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 768) setMenu(false);
+  });
+</script>
