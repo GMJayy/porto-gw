@@ -75,6 +75,18 @@ const profileLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Jayyid Jiddan As Sidiq | Cybersecurity Portfolio</title>
 
+    <!-- Satu-satunya resource eksternal: font identitas. Preload sangat
+         awal + prioritas tinggi agar lolos window 100ms font-display:optional.
+         Geist Mono sengaja TIDAK di-preload (dekoratif, muat di belakang). -->
+    <link
+      rel="preload"
+      href="/fonts/geist-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      fetchpriority="high"
+    />
+
     <!-- ≤160 karakter agar tidak terpotong di SERP -->
     <meta
       name="description"
@@ -99,22 +111,6 @@ const profileLd = {
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href="/favicon.ico" sizes="32x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <!-- Font self-hosted: preload supaya swap hampir tanpa FOUT -->
-    <link
-      rel="preload"
-      href="/fonts/geist-latin-wght.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/geist-mono-latin-wght.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -180,10 +176,11 @@ const profileLd = {
   <body class="bg-background font-sans text-foreground antialiased">
     <slot />
 
-    <!-- Scroll-reveal: sekali jalan, hormati fallback tanpa JS -->
-    <script>
-      const els = document.querySelectorAll<HTMLElement>(".reveal");
-      const show = (el: Element) => el.setAttribute("data-visible", "true");
+    <!-- Scroll-reveal: sekali jalan, hormati fallback tanpa JS.
+         is:inline → ikut terbangun bersama HTML, nol request JS terpisah. -->
+    <script is:inline>
+      const els = document.querySelectorAll(".reveal");
+      const show = (el) => el.setAttribute("data-visible", "true");
 
       const observer = new IntersectionObserver(
         (entries) => {

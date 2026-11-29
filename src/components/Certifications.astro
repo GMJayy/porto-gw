@@ -144,15 +144,13 @@ const countFor = (cat: string) =>
   </div>
 </section>
 
-<script>
-  const cards = Array.from(
-    document.querySelectorAll<HTMLElement>("[data-category]")
-  );
-  const filterButtons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>("[data-filter]")
-  );
+<!-- is:inline → nol request JS terpisah. Seluruh elemen yang dibutuhkan
+     sudah ada di atas script ini dalam DOM, jadi aman langsung jalan. -->
+<script is:inline>
+  const cards = Array.from(document.querySelectorAll("[data-category]"));
+  const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
 
-  /* ---------- Filter kategori (tanpa state framework) ---------- */
+  /* Filter kategori (tanpa state framework) */
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const cat = btn.dataset.filter ?? "Semua";

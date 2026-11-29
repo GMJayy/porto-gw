@@ -48,12 +48,16 @@
   --ring: oklch(0.79 0.17 163 / 45%);
 }
 
+/* font-display: optional — teks dirender SEKALI dengan font yang sudah
+   tersedia (maks. blok 100ms), tanpa swap di tengah halaman.
+   Hasil: nol layout shift dari font & LCP hanya di-paint satu kali.
+   Font tetap terunduh di belakang dan tampil pada kunjungan berikutnya. */
 @font-face {
   font-family: "Geist";
   src: url("/fonts/geist-latin-wght.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
@@ -61,7 +65,7 @@
   src: url("/fonts/geist-mono-latin-wght.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @layer base {
