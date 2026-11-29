@@ -6,12 +6,6 @@ import {
   certifications,
   type CertCategory,
 } from "@/data/portfolio";
-import dims from "@/data/cert-dimensions.json";
-
-const dimensionMap = dims as Record<
-  string,
-  { w: number; h: number; tw: number; th: number }
->;
 
 const categoryIcon: Record<CertCategory, string> = {
   VDP: "shield-check",
@@ -23,13 +17,6 @@ const countFor = (cat: string) =>
   cat === "Semua"
     ? certifications.length
     : certifications.filter((c) => c.category === cat).length;
-
-const thumbUrl = (url: string) => url.replace("/certs/", "/certs/thumbs/");
-
-const metaFor = (url: string) => {
-  const key = url.split("/").pop()!.replace(".webp", "");
-  return dimensionMap[key] ?? null;
-};
 ---
 
 <section id="certifications" class="scroll-mt-20 bg-card/30 py-16 sm:py-24">
@@ -68,13 +55,11 @@ const metaFor = (url: string) => {
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
         certifications.map((cert, i) => {
-          const meta = cert.imageUrl ? metaFor(cert.imageUrl) : null;
           const hasVerifyLink = cert.verified && cert.verifyUrl !== "#";
           return (
             <article
               class="reveal group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card/80 p-6 transition-colors duration-300 hover:border-emerald-500/40"
               data-category={cert.category}
-              data-index={i}
               style={`transition-delay:${(i % 3) * 90}ms`}
             >
               {/* Sudut dekoratif ala HUD */}
@@ -104,27 +89,32 @@ const metaFor = (url: string) => {
                 {cert.description}
               </p>
 
-              {cert.imageUrl && meta && (
-                <button
-                  type="button"
-                  data-open-viewer={i}
-                  aria-label={`Lihat dokumen ${cert.name}`}
-                  class="group/th relative mt-4 block aspect-[4/3] w-full overflow-hidden rounded-lg border border-border bg-secondary/40 transition-colors hover:border-emerald-500/40"
+              {/* Kartu tautan dokumen — tanpa pratinjau gambar agar halaman
+                  tetap ringan; gambar sertifikat dibuka langsung di tab baru. */}
+              {cert.imageUrl && (
+                <a
+                  href={cert.imageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Lihat dokumen ${cert.name} (terbuka di tab baru)`}
+                  class="group/link mt-4 flex items-center gap-3 rounded-lg border border-border bg-secondary/40 px-4 py-3 transition-colors duration-200 hover:border-emerald-500/40 hover:bg-emerald-500/10"
                 >
-                  <img
-                    src={thumbUrl(cert.imageUrl)}
-                    alt={`Dokumen ${cert.name}, ${cert.issuer}`}
-                    width={meta.tw}
-                    height={meta.th}
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full object-contain transition-transform duration-300 group-hover/th:scale-[1.03]"
-                  />
-                  <span class="pointer-events-none absolute inset-0 flex items-center justify-center gap-1.5 bg-black/70 font-mono text-xs text-white opacity-0 transition-opacity duration-200 group-hover/th:opacity-100">
+                  <span class="flex size-9 shrink-0 items-center justify-center rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
                     <Icon name="eye" class="size-4" />
-                    Lihat Sertifikat
                   </span>
-                </button>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-sm font-medium leading-tight">
+                      Lihat Sertifikat
+                    </span>
+                    <span class="mt-0.5 block font-mono text-[11px] text-muted-foreground">
+                      Gambar dokumen · tab baru
+                    </span>
+                  </span>
+                  <Icon
+                    name="external-link"
+                    class="size-4 shrink-0 text-muted-foreground transition-colors duration-200 group-hover/link:text-emerald-400"
+                  />
+                </a>
               )}
 
               <div class="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
@@ -152,92 +142,11 @@ const metaFor = (url: string) => {
       }
     </div>
   </div>
-
-  <!-- Viewer sertifikat (lightbox berbasis <dialog> native) -->
-  <dialog
-    id="cert-viewer"
-    class="viewer-dialog m-auto h-full max-h-full w-full max-w-full bg-transparent p-4 backdrop:backdrop-blur-sm sm:p-6"
-    aria-label="Dokumen sertifikat"
-  >
-    <div
-      class="relative mx-auto flex max-w-5xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
-    >
-      <!-- Bar judul -->
-      <div class="flex items-center gap-3 border-b border-border px-5 py-3">
-        <div class="min-w-0">
-          <h3 id="viewer-title" class="truncate text-sm font-semibold"></h3>
-          <p
-            id="viewer-meta"
-            class="truncate font-mono text-[11px] text-muted-foreground"
-          >
-          </p>
-        </div>
-        <span
-          id="viewer-counter"
-          class="ml-auto shrink-0 font-mono text-[11px] text-muted-foreground"
-        >
-        </span>
-        <button
-          type="button"
-          data-viewer-close
-          aria-label="Tutup"
-          class="shrink-0 rounded-md border border-border p-1.5 text-muted-foreground transition-colors hover:border-emerald-500/40 hover:text-emerald-400"
-        >
-          <Icon name="x" class="size-4" />
-        </button>
-      </div>
-
-      <!-- Gambar dokumen -->
-      <div class="relative h-[62vh] w-full bg-black/40 sm:h-[70vh]">
-        {
-          certifications.map((cert, i) =>
-            cert.imageUrl ? (
-              <figure data-figure={i} hidden class="h-full w-full">
-                <img
-                  src={cert.imageUrl}
-                  alt={`Dokumen ${cert.name}, ${cert.issuer}`}
-                  width={metaFor(cert.imageUrl!)?.w}
-                  height={metaFor(cert.imageUrl!)?.h}
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-contain"
-                />
-              </figure>
-            ) : null
-          )
-        }
-      </div>
-
-      <!-- Navigasi prev/next -->
-      <button
-        type="button"
-        data-viewer-prev
-        aria-label="Sertifikat sebelumnya"
-        class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-border bg-card/90 p-3 text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-400"
-      >
-        <Icon name="chevron-left" class="size-5" />
-      </button>
-      <button
-        type="button"
-        data-viewer-next
-        aria-label="Sertifikat berikutnya"
-        class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-border bg-card/90 p-3 text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-400"
-      >
-        <Icon name="chevron-right" class="size-5" />
-      </button>
-    </div>
-  </dialog>
 </section>
 
 <script>
-  const dialog = document.getElementById(
-    "cert-viewer"
-  ) as HTMLDialogElement | null;
   const cards = Array.from(
     document.querySelectorAll<HTMLElement>("[data-category]")
-  );
-  const openButtons = Array.from(
-    document.querySelectorAll<HTMLElement>("[data-open-viewer]")
   );
   const filterButtons = Array.from(
     document.querySelectorAll<HTMLButtonElement>("[data-filter]")
@@ -255,91 +164,4 @@ const metaFor = (url: string) => {
       });
     });
   });
-
-  /* ---------- Lightbox ---------- */
-  if (dialog) {
-    const figures = Array.from(
-      dialog.querySelectorAll<HTMLElement>("[data-figure]")
-    );
-    const titleEl = dialog.querySelector("#viewer-title")!;
-    const metaEl = dialog.querySelector("#viewer-meta")!;
-    const counterEl = dialog.querySelector("#viewer-counter")!;
-    const prevBtn = dialog.querySelector("[data-viewer-prev]")!;
-    const nextBtn = dialog.querySelector("[data-viewer-next]")!;
-
-    const cardMeta = new Map(
-      cards.map((card) => [Number(card.dataset.index), card])
-    );
-    /** Indeks kartu yang sedang tampil (mengikuti filter aktif). */
-    let current = 0;
-
-    const visibleIndices = () =>
-      cards
-        .filter((c) => !c.hidden)
-        .map((c) => Number(c.dataset.index))
-        .filter((idx) => figures.some((f) => f.dataset.figure === String(idx)));
-
-    const render = () => {
-      const card = cardMeta.get(current);
-      if (!card) return;
-      const idx = Number(card.dataset.index);
-      figures.forEach((f) => {
-        f.hidden = f.dataset.figure !== String(idx);
-      });
-
-      const name =
-        card.querySelector("h3")?.textContent?.trim() ??
-        `Sertifikat ${idx + 1}`;
-      titleEl.textContent = name;
-      const issuerYear =
-        card.querySelector("h3 + p")?.textContent?.trim() ?? "";
-      const code = card.querySelector("code")?.textContent?.trim() ?? "";
-      metaEl.textContent = code.startsWith("ID:")
-        ? `${issuerYear} · ${code}`
-        : issuerYear;
-      const list = visibleIndices();
-      const pos = list.indexOf(idx);
-      counterEl.textContent = `${pos + 1}/${list.length}`;
-    };
-
-    const openViewer = (index: number) => {
-      current = index;
-      render();
-      if (!dialog.open) dialog.showModal();
-      document.documentElement.style.overflow = "hidden";
-      dialog.querySelector("[data-viewer-close]")?.focus();
-    };
-
-    const step = (dir: 1 | -1) => {
-      const list = visibleIndices();
-      if (list.length <= 1) return;
-      const pos = list.indexOf(current);
-      current = list[(pos + dir + list.length) % list.length];
-      render();
-    };
-
-    openButtons.forEach((btn) => {
-      btn.addEventListener("click", () =>
-        openViewer(Number(btn.dataset.openViewer))
-      );
-    });
-    prevBtn.addEventListener("click", () => step(-1));
-    nextBtn.addEventListener("click", () => step(1));
-    dialog
-      .querySelector("[data-viewer-close]")
-      ?.addEventListener("click", () => dialog.close());
-
-    /* Klik di luar panel menutup viewer */
-    dialog.addEventListener("click", (e) => {
-      if (e.target === dialog) dialog.close();
-    });
-    /* ←/→ menelusuri; Esc ditangani native <dialog> */
-    dialog.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
-    });
-    dialog.addEventListener("close", () => {
-      document.documentElement.style.overflow = "";
-    });
-  }
 </script>
