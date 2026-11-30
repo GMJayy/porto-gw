@@ -2,6 +2,18 @@
 import "@/styles/global.css";
 import { certifications, profile } from "@/data/portfolio";
 
+interface Props {
+  /** Judul dokumen — default: judul portofolio */
+  title?: string;
+  /** Path kanonik relatif (mis. "/cv") — default "/" */
+  canonicalPath?: string;
+}
+
+const {
+  title = "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
+  canonicalPath = "/",
+} = Astro.props;
+
 /** Domain kanonik — dipakai canonical, OG, sitemap, dan robots. */
 const SITE_URL = "https://www.jayy.my.id";
 
@@ -36,7 +48,7 @@ const personLd = {
   award: [
     "Hall of Fame VU Amsterdam",
     "Vulnerability Hall of Fame WHO (PBB)",
-    "Pengakuan VDP SBA.gov",
+    "Kontribusi riset kerentanan SBA.gov (VDP, bersama rekan)",
   ],
   /* Kredensial diambil dari data sertifikat agar selalu sinkron dengan UI */
   hasCredential: certifications
@@ -73,7 +85,7 @@ const profileLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jayyid Jiddan As Sidiq | Cybersecurity Portfolio</title>
+    <title>{title}</title>
 
     <!-- Satu-satunya resource eksternal: font identitas. Preload sangat
          awal + prioritas tinggi agar lolos window 100ms font-display:optional.
@@ -101,7 +113,7 @@ const profileLd = {
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
-    <link rel="canonical" href={`${SITE_URL}/`} />
+    <link rel="canonical" href={`${SITE_URL}${canonicalPath}`} />
     <!-- Warna UI browser di mobile (address/search bar Chrome Android &
          tab bar Safari iOS) mengikuti identitas emerald situs.
          #064e3b = emerald-900 — jelas terlihat hijau namun tetap elegan. -->
@@ -114,7 +126,7 @@ const profileLd = {
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={`${SITE_URL}/`} />
+    <meta property="og:url" content={`${SITE_URL}${canonicalPath}`} />
     <meta
       property="og:site_name"
       content="Portofolio Jayyid Jiddan As Sidiq"

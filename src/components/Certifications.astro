@@ -25,7 +25,7 @@ const countFor = (cat: string) =>
       index="03"
       eyebrow="sertifikat_apresiasi"
       title="Sertifikat & apresiasi yang sudah saya kumpulkan."
-      description="Kombinasi apresiasi resmi program Vulnerability Disclosure dari instansi pemerintah dan lembaga internasional, sertifikat keamanan, serta penyelesaian course terstruktur."
+      description="Apresiasi resmi program Vulnerability Disclosure dari pemerintah daerah, sertifikat keamanan dan course terstruktur, serta catatan kontribusi riset bersama rekan."
     />
 
     <!-- Filter kategori -->
@@ -72,10 +72,14 @@ const countFor = (cat: string) =>
                 <span class="flex size-11 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
                   <Icon name={categoryIcon[cert.category]} />
                 </span>
-                <span class="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-                  <Icon name="badge-check" class="size-3.5" />
-                  Resmi
-                </span>
+                {
+                  cert.verified && (
+                    <span class="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                      <Icon name="badge-check" class="size-3.5" />
+                      Resmi
+                    </span>
+                  )
+                }
               </div>
 
               <h3 class="text-pretty text-lg font-bold leading-snug tracking-tight">
