@@ -75,9 +75,10 @@ export const profile = {
   location: "Indonesia",
   email: "jayy.whitehat@gmail.com",
   bio: [
-    "Hi! Saya Jayyid Jiddan As Sidiq, 15 tahun. Saya security researcher yang fokus pada Web Application Security dan Basic Network Penetration Testing.",
-    "Saat ini saya melakukan riset independen di program VDP pemerintah dan internasional melalui Bugcrown maupun program self-hosted. Karya saya mendapat apresiasi dari Pemkab Jombang, Pemkot Balikpapan, Pemprov DKI Jakarta, serta nama saya tercantum di Hall of Fame VU Amsterdam dan World Health Organization (PBB). Saya juga berpartisipasi dalam menemukan dan melaporkan celah keamanan di SBA.gov.",
-    "Saya percaya belajar tidak mengenal batasan usia, dan saya terbuka untuk diskusi maupun kolaborasi. Jangan ragu untuk terhubung!",
+    "Hi! Saya Jayyid Jiddan As Sidiq, 15 tahun. Saya security researcher yang fokus pada Web Application Security dan pengujian program Vulnerability Disclosure (VDP) pemerintah maupun internasional.",
+    "Perjalanan saya tidak linear. Dulu saya belajar secara otodidak yang on-off — jujur, banyak mencoba tools tanpa fondasi yang kuat. Titik baliknya di 2026: saya mulai serius mengambil kursus dan sertifikasi terstruktur, mengerjakan proyek riset yang benar-benar nyata, dan mendokumentasikan setiap prosesnya.",
+    "Saat ini saya melakukan riset independen di program VDP melalui Bugcrown maupun program self-hosted. Karya saya mendapat apresiasi dari Pemkab Jombang, Pemkot Balikpapan, dan Pemprov DKI Jakarta; nama saya tercantum di Hall of Fame VU Amsterdam dan World Health Organization (PBB); serta saya berkontribusi dalam riset kerentanan di SBA.gov bersama rekan.",
+    "Saya percaya belajar tidak mengenal batasan usia, dan titik awal tidak menentukan — konsistensi yang menentukan. Saya terbuka untuk diskusi, mentoring, dan kolaborasi. Jangan ragu untuk terhubung!",
   ],
 };
 
@@ -180,15 +181,18 @@ export const certifications: Certification[] = [
     imageUrl: "/certs/balikpapan.webp",
   },
   {
-    name: "Pengakuan Resmi VDP",
+    /* Kontribusi riset — BUKAN pengakuan pribadi: laporan disampaikan
+       rekan sehingga acknowledgment SBA diberikan kepada beliau.
+       verified: false → kartu tampil tanpa badge "Resmi". */
+    name: "Kontribusi Riset VDP",
     issuer: "U.S. Small Business Administration",
     year: "2026",
     credentialId: "-",
     category: "VDP",
-    verified: true,
+    verified: false,
     verifyUrl: "#",
     description:
-      "Berpartisipasi dalam menemukan dan melaporkan celah keamanan di SBA.gov, lembaga federal Amerika Serikat, melalui program vulnerability disclosure mereka — penemuan bersama rekan riset.",
+      "Menemukan kerentanan di SBA.gov bersama rekan riset melalui Bugcrown. Laporan disampaikan oleh rekan, sehingga ucapan terima kasih resmi dari SBA diterima oleh beliau — saya berkontribusi dalam identifikasi dan verifikasi temuan.",
   },
   {
     name: "Ethical Hacker",
@@ -285,6 +289,9 @@ export const certCategories: Array<CertCategory | "Semua"> = [
 ];
 
 /* ---------- HALL OF FAME & PENGAKUAN ---------- */
+/* Hanya instansi yang benar-benar mencantumkan nama / memberi apresiasi
+   tertulis kepada saya. Kontribusi riset SBA.gov dipindah ke kartu
+   sertifikasi (bukan di sini) agar klaim tetap jujur. */
 
 export const hallOfFame: HallOfFameEntry[] = [
   {
@@ -305,15 +312,6 @@ export const hallOfFame: HallOfFameEntry[] = [
     url: "https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame/ethical-hacker-list",
     description:
       "Nama saya tercantum dalam Vulnerability Hall of Fame resmi World Health Organization (agensi PBB) — Ethical Hacker List — atas laporan kerentanan Information Disclosure yang telah diselesaikan, tercatat 3 Oktober 2026.",
-  },
-  {
-    org: "SBA.gov",
-    detail: "U.S. Small Business Administration",
-    country: "Amerika Serikat",
-    year: "2026",
-    url: "#",
-    description:
-      "Berpartisipasi dalam menemukan dan melaporkan celah keamanan di SBA.gov melalui program vulnerability disclosure lembaga federal tersebut (penemuan bersama rekan riset).",
   },
   {
     org: "Pemkab Jombang",

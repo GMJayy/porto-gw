@@ -1,4 +1,3 @@
----
 import Icon from "./Icon.astro";
 import { certifications, getStats, hallOfFame, profile } from "@/data/portfolio";
 
@@ -8,7 +7,6 @@ const stats = getStats();
 /* Kartu pengakuan: fakta asli dari data hall of fame & sertifikat. */
 const vu = hallOfFame.find((e) => e.featured)!;
 const who = hallOfFame.find((e) => e.org === "WHO")!;
-const sba = hallOfFame.find((e) => e.org === "SBA.gov")!;
 const govCount = certifications.filter(
   (c) => c.category === "VDP" && /Jombang|Jakarta|Balikpapan/.test(c.issuer)
 ).length;
@@ -16,7 +14,11 @@ const govCount = certifications.filter(
 const recognitions = [
   { icon: "trophy", org: vu.org, detail: "Hall of Fame Coordinated VD" },
   { icon: "globe-2", org: who.org, detail: "Vulnerability Hall of Fame (PBB)" },
-  { icon: "shield-check", org: sba.org, detail: "VDP lembaga federal AS" },
+  {
+    icon: "shield-check",
+    org: "SBA.gov",
+    detail: "Kontribusi riset VDP lembaga federal AS",
+  },
   {
     icon: "landmark",
     org: "Pemerintah RI",
@@ -82,6 +84,12 @@ const recognitions = [
             class="rounded-md border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-emerald-500/50 hover:text-emerald-400"
           >
             Baca Writeups
+          </a>
+          <a
+            href="/cv"
+            class="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-6 py-3 text-sm font-medium text-emerald-400 transition-all hover:bg-emerald-500/20"
+          >
+            Unduh CV
           </a>
         </div>
       </div>
