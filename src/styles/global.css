@@ -26,7 +26,7 @@
 }
 
 /* ============================================================
-   TEMA DARK — near-neutral ungu-slate dengan SATU aksen violet.
+   TEMA DARK — near-neutral merah-slate dengan SATU aksen crimson.
    Aturan penggunaan aksen (konsisten di seluruh situs):
    - teks aksen     : text-primary
    - border aksen   : border-primary/25
@@ -34,26 +34,28 @@
    Catatan: tag "Easy" pada writeup tetap hijau — itu warna
    fungsional tingkat kesulitan (konvensi HTB/THM), bukan aksen.
    Eksplorasi warna: ganti HUE di token di bawah (255=biru,
-   300=purple, 163=emerald) — semuanya ikut otomatis.
+   300=purple, 25=merah, 163=emerald).
    ============================================================ */
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.145 0.008 300);
-  --foreground: oklch(0.93 0.004 300);
-  --card: oklch(0.185 0.01 300);
-  --card-foreground: oklch(0.93 0.004 300);
-  --primary: oklch(0.72 0.14 300);
-  --primary-foreground: oklch(0.14 0.02 300);
-  --secondary: oklch(0.225 0.012 300);
-  --secondary-foreground: oklch(0.9 0.005 300);
-  --muted: oklch(0.225 0.012 300);
-  --muted-foreground: oklch(0.66 0.014 300);
-  --accent: oklch(0.26 0.014 300);
-  --accent-foreground: oklch(0.9 0.005 300);
-  --destructive: oklch(0.62 0.19 25);
-  --border: oklch(0.93 0.005 300 / 9%);
-  --input: oklch(0.93 0.005 300 / 12%);
-  --ring: oklch(0.72 0.14 300 / 40%);
+  --background: oklch(0.145 0.008 25);
+  --foreground: oklch(0.93 0.004 25);
+  --card: oklch(0.185 0.01 25);
+  --card-foreground: oklch(0.93 0.004 25);
+  --primary: oklch(0.66 0.19 25);
+  --primary-foreground: oklch(0.14 0.02 25);
+  --secondary: oklch(0.225 0.012 25);
+  --secondary-foreground: oklch(0.9 0.005 25);
+  --muted: oklch(0.225 0.012 25);
+  --muted-foreground: oklch(0.66 0.014 25);
+  --accent: oklch(0.26 0.014 25);
+  --accent-foreground: oklch(0.9 0.005 25);
+  /* Destructive sengaja dibedakan dari primary: hue lebih oranye
+     + lebih gelap agar tidak bertabrakan bila suatu saat dipakai. */
+  --destructive: oklch(0.58 0.2 15);
+  --border: oklch(0.93 0.005 25 / 9%);
+  --input: oklch(0.93 0.005 25 / 12%);
+  --ring: oklch(0.66 0.19 25 / 40%);
 }
 
 /* font-display: optional — teks dirender SEKALI dengan font yang sudah
@@ -101,12 +103,12 @@
   }
   /* Fokus keyboard yang selalu terlihat */
   :focus-visible {
-    outline: 2px solid oklch(0.72 0.14 300);
+    outline: 2px solid oklch(0.66 0.19 25);
     outline-offset: 2px;
   }
   ::selection {
-    background: oklch(0.72 0.14 300 / 25%);
-    color: oklch(0.95 0.01 300);
+    background: oklch(0.66 0.19 25 / 25%);
+    color: oklch(0.95 0.01 25);
   }
   /* Scrollbar tipis elegan */
   ::-webkit-scrollbar {
@@ -117,12 +119,12 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: oklch(0.32 0.014 300);
+    background: oklch(0.32 0.014 25);
     border-radius: 8px;
-    border: 2px solid oklch(0.145 0.008 300);
+    border: 2px solid oklch(0.145 0.008 25);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: oklch(0.42 0.025 300);
+    background: oklch(0.42 0.025 25);
   }
 }
 
@@ -133,8 +135,8 @@
 /* Grid latar halus ala blueprint — hanya di hero */
 .bg-grid {
   background-image:
-    linear-gradient(oklch(0.72 0.14 300 / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0.72 0.14 300 / 4%) 1px, transparent 1px);
+    linear-gradient(oklch(0.66 0.19 25 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.66 0.19 25 / 4%) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
@@ -186,7 +188,7 @@
   border-bottom: 1px solid transparent;
 }
 #site-header.is-scrolled {
-  background-color: oklch(0.145 0.008 300 / 85%);
+  background-color: oklch(0.145 0.008 25 / 85%);
   backdrop-filter: blur(12px);
   border-bottom-color: var(--border);
   box-shadow: 0 1px 24px oklch(0 0 0 / 25%);
@@ -194,14 +196,14 @@
 
 /* Penanda section aktif pada tautan navigasi */
 a[data-nav][data-active="true"] {
-  color: oklch(0.72 0.14 300);
+  color: oklch(0.66 0.19 25);
 }
 
 /* Filter kategori yang sedang dipilih */
 [data-filter][aria-pressed="true"] {
-  border-color: oklch(0.72 0.14 300 / 55%);
-  background-color: oklch(0.72 0.14 300 / 12%);
-  color: oklch(0.75 0.12 300);
+  border-color: oklch(0.66 0.19 25 / 55%);
+  background-color: oklch(0.66 0.19 25 / 12%);
+  color: oklch(0.69 0.17 25);
 }
 
 /* Hormati preferensi reduced-motion */
