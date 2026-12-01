@@ -19,17 +19,13 @@ import { navLinks, profile } from "@/data/portfolio";
     aria-label="Navigasi utama"
     class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
   >
-    <!-- Logo: perisai + handle -->
+    <!-- Logo wordmark — tanpa lambang, titik aksen sebagai tanda tangan -->
     <a
       href="#home"
-      class="group flex items-center gap-2 font-mono text-sm text-foreground/90 transition-colors hover:text-primary"
+      class="text-lg font-bold tracking-tight text-foreground transition-colors hover:text-foreground/80"
       aria-label="Kembali ke beranda"
     >
-      <Icon
-        name="shield-check"
-        class="size-4 text-primary transition-transform group-hover:rotate-6"
-      />
-      <span>{profile.handle}</span>
+      {profile.handle}<span class="text-primary">.</span>
     </a>
 
     <!-- Tautan desktop -->

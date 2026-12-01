@@ -1,5 +1,4 @@
 ---
-import Icon from "./Icon.astro";
 import { navLinks, profile, socials } from "@/data/portfolio";
 
 /* Tahun diambil saat build — rebuild rutin menjaga nilainya. */
@@ -13,12 +12,9 @@ const year = new Date().getFullYear();
     <div
       class="flex flex-col items-center justify-between gap-6 md:flex-row"
     >
-      <!-- Logo -->
-      <div class="flex items-center gap-2 font-mono text-sm text-muted-foreground">
-        <Icon name="shield-check" class="size-4 text-primary" />
-        <span>
-          <span class="text-primary">{profile.handle}</span>
-        </span>
+      <!-- Logo wordmark — selaras dengan navbar -->
+      <div class="text-base font-bold tracking-tight text-foreground">
+        {profile.handle}<span class="text-primary">.</span>
       </div>
 
       <!-- Navigasi footer -->
