@@ -150,14 +150,16 @@
 
 /* Muncul halus saat scroll (dipicu IntersectionObserver).
    Hanya menyembunyikan elemen bila JS aktif — tanpa JS semua
-   konten langsung terlihat. */
+   konten langsung terlihat.
+   Tanpa will-change: animasi ini sekali-jalan, browser otomatis
+   mempromosikan layer sesaat — 30+ layer GPU permanen di mobile
+   hanya memboroskan memori. */
 .js .reveal {
   opacity: 0;
   transform: translateY(22px);
   transition:
     opacity 0.65s ease,
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
 }
 .js .reveal[data-visible="true"] {
   opacity: 1;
