@@ -22,7 +22,7 @@ const groupIcons = ["globe", "network", "radar", "wrench"];
     />
 
     <Reveal>
-      <div class="rounded-xl border border-border bg-card/60">
+      <div class="rounded-xl border border-border bg-card">
         {
           skillGroups.map((group, i) => (
             <div
@@ -35,7 +35,7 @@ const groupIcons = ["globe", "network", "radar", "wrench"];
                 <span class="font-mono text-xs text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
                   <Icon name={groupIcons[i % groupIcons.length]} />
                 </span>
                 <h3 class="font-semibold">{group.title}</h3>
@@ -44,7 +44,7 @@ const groupIcons = ["globe", "network", "radar", "wrench"];
               {/* Kanan: chip keahlian */}
               <ul class="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <li class="rounded-md border border-border bg-secondary/60 px-2.5 py-1 font-mono text-xs text-muted-foreground">
+                  <li class="rounded-md border border-border bg-secondary/50 px-2.5 py-1 font-mono text-xs text-muted-foreground">
                     {skill}
                   </li>
                 ))}

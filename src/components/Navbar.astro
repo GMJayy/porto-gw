@@ -11,7 +11,7 @@ import { navLinks, profile } from "@/data/portfolio";
   <div
     id="scroll-progress"
     aria-hidden="true"
-    class="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-emerald-500 to-teal-300 transition-transform duration-150 ease-out"
+    class="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-primary transition-transform duration-150 ease-out"
   >
   </div>
 
@@ -22,12 +22,12 @@ import { navLinks, profile } from "@/data/portfolio";
     <!-- Logo: perisai + handle -->
     <a
       href="#home"
-      class="group flex items-center gap-2 font-mono text-sm text-foreground/90 transition-colors hover:text-emerald-400"
+      class="group flex items-center gap-2 font-mono text-sm text-foreground/90 transition-colors hover:text-primary"
       aria-label="Kembali ke beranda"
     >
       <Icon
         name="shield-check"
-        class="size-4 text-emerald-400 transition-transform group-hover:rotate-6"
+        class="size-4 text-primary transition-transform group-hover:rotate-6"
       />
       <span>{profile.handle}</span>
     </a>
@@ -42,12 +42,12 @@ import { navLinks, profile } from "@/data/portfolio";
               data-nav={link.id}
               class="group relative rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              <span class="mr-1 font-mono text-[11px] text-emerald-500/70">
+              <span class="mr-1 font-mono text-[11px] text-primary/60">
                 {String(i + 1).padStart(2, "0")}.
               </span>
               {link.label}
               <span
-                class="nav-underline absolute inset-x-3 -bottom-px h-px bg-emerald-400"
+                class="nav-underline absolute inset-x-3 -bottom-px h-px bg-primary"
                 data-active="false"
               />
             </a>
@@ -57,7 +57,7 @@ import { navLinks, profile } from "@/data/portfolio";
       <li class="ml-2">
         <a
           href={`mailto:${profile.email}`}
-          class="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400 transition-all hover:bg-emerald-500/20 hover:shadow-[0_0_16px_oklch(0.79_0.17_163/0.25)]"
+          class="rounded-md border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
         >
           Kontak Saya
         </a>
@@ -93,7 +93,7 @@ import { navLinks, profile } from "@/data/portfolio";
                 data-nav={link.id}
                 class="flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                <span class="font-mono text-[11px] text-emerald-500/70">
+                <span class="font-mono text-[11px] text-primary/60">
                   {String(i + 1).padStart(2, "0")}.
                 </span>
                 {link.label}
@@ -104,7 +104,7 @@ import { navLinks, profile } from "@/data/portfolio";
         <li class="pt-1">
           <a
             href={`mailto:${profile.email}`}
-            class="flex min-h-11 items-center justify-center rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2.5 text-center text-sm font-medium text-emerald-400"
+            class="flex min-h-11 items-center justify-center rounded-md border border-primary/30 bg-primary/10 px-3 py-2.5 text-center text-sm font-medium text-primary transition-colors hover:bg-primary/20"
           >
             Kontak Saya
           </a>

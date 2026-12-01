@@ -31,12 +31,12 @@ const difficultyStyle: Record<string, string> = {
             href={post.mediumUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex flex-col gap-5 rounded-xl border border-border bg-card/80 p-6 transition-colors duration-300 hover:border-emerald-500/40 sm:p-8"
+            class="group flex flex-col gap-5 rounded-xl border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/35 sm:p-8"
             aria-label={`Baca writeup: ${post.title} di Medium`}
           >
             {/* Baris meta */}
             <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded-md border border-teal-500/40 bg-teal-500/10 px-2 py-0.5 font-mono text-[11px] text-teal-300">
+              <span class="rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-[11px] text-primary">
                 {post.platform}
               </span>
               <span
@@ -53,7 +53,7 @@ const difficultyStyle: Record<string, string> = {
               </span>
             </div>
 
-            <h3 class="text-pretty text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-emerald-300 sm:text-2xl">
+            <h3 class="text-pretty text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-primary sm:text-2xl">
               {post.title}
             </h3>
 
@@ -69,17 +69,14 @@ const difficultyStyle: Record<string, string> = {
             <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
               <ul class="flex flex-wrap gap-1.5">
                 {post.tags.map((tag) => (
-                  <li class="rounded bg-secondary/70 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+                  <li class="rounded bg-secondary/60 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
                     #{tag}
                   </li>
                 ))}
               </ul>
-              <span class="inline-flex items-center gap-1 font-mono text-xs text-emerald-400">
+              <span class="inline-flex items-center gap-1 font-mono text-xs text-primary">
                 Baca di Medium
-                <Icon
-                  name="arrow-up-right"
-                  class="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
+                <Icon name="arrow-up-right" class="size-3.5" />
               </span>
             </div>
           </a>
@@ -93,23 +90,17 @@ const difficultyStyle: Record<string, string> = {
         href={`https://medium.com/@${profile.mediumHandle}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="group mt-4 flex items-center justify-between gap-4 rounded-lg border border-dashed border-border px-5 py-4 transition-colors hover:border-emerald-500/50"
+        class="group mt-4 flex items-center justify-between gap-4 rounded-lg border border-dashed border-border px-5 py-4 transition-colors hover:border-primary/40"
         aria-label="Buka seluruh artikel di profil Medium"
       >
         <span class="flex items-center gap-3 text-sm text-muted-foreground">
-          <Icon
-            name="rss"
-            class="size-4 text-emerald-400 transition-transform group-hover:scale-110"
-          />
+          <Icon name="rss" class="size-4 text-primary" />
           Writeup berikutnya sedang disiapkan. Ikuti profil Medium saya untuk
           riset keamanan selanjutnya.
         </span>
-        <span class="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-emerald-400">
+        <span class="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-primary">
           medium.com/@{profile.mediumHandle}
-          <Icon
-            name="arrow-up-right"
-            class="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
+          <Icon name="arrow-up-right" class="size-3.5" />
         </span>
       </a>
     </Reveal>

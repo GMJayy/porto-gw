@@ -17,7 +17,7 @@ const brandIcon: Record<string, string> = {
 };
 ---
 
-<section id="contact" class="scroll-mt-20 bg-card/30 py-16 sm:py-24">
+<section id="contact" class="scroll-mt-20 bg-card/40 py-16 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHeader
       index="06"
@@ -30,11 +30,11 @@ const brandIcon: Record<string, string> = {
       <!-- CTA email utama -->
       <Reveal>
         <div
-          class="flex h-full flex-col justify-between rounded-xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/10 via-card/70 to-card/70 p-8"
+          class="flex h-full flex-col justify-between rounded-xl border border-primary/25 bg-card p-8"
         >
           <div>
             <span
-              class="mb-5 inline-flex size-12 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-400"
+              class="mb-5 inline-flex size-12 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary"
             >
               <Icon name="message-square" class="size-6" />
             </span>
@@ -48,7 +48,7 @@ const brandIcon: Record<string, string> = {
             </p>
             <a
               href={`mailto:${profile.email}`}
-              class="mt-6 inline-flex items-center gap-2 rounded-md bg-emerald-500 px-6 py-3 text-sm font-semibold text-emerald-950 transition-all hover:bg-emerald-400 hover:shadow-[0_0_24px_oklch(0.79_0.17_163/0.35)]"
+              class="mt-6 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               <Icon name="mail" class="size-4" />
               {profile.email}
@@ -66,13 +66,13 @@ const brandIcon: Record<string, string> = {
                 href={social.url}
                 target={social.url.startsWith("mailto:") ? undefined : "_blank"}
                 rel="noopener noreferrer"
-                class="group flex h-full flex-col justify-between rounded-xl border border-border bg-card/80 p-5 transition-colors duration-300 hover:border-emerald-500/40"
+                class="group flex h-full flex-col justify-between rounded-xl border border-border bg-card p-5 transition-colors duration-300 hover:border-primary/35"
               >
                 <div class="mb-3 flex items-center justify-between">
                   {social.icon === "svg" && social.svgPath ? (
                     <svg
                       viewBox="0 0 24 24"
-                      class="size-6 fill-current text-muted-foreground transition-colors group-hover:text-emerald-400"
+                      class="size-6 fill-current text-muted-foreground transition-colors group-hover:text-primary"
                       aria-hidden="true"
                     >
                       <path d={social.svgPath ?? brandIcon[social.label] ?? ""} />
@@ -80,7 +80,7 @@ const brandIcon: Record<string, string> = {
                   ) : (
                     <Icon
                       name="mail"
-                      class="size-6 text-muted-foreground transition-colors group-hover:text-emerald-400"
+                      class="size-6 text-muted-foreground transition-colors group-hover:text-primary"
                     />
                   )}
                   <span class="font-mono text-[10px] text-muted-foreground">
