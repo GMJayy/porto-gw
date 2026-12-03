@@ -3,8 +3,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  /** Domain kanonik — dipakai canonical, sitemap, dan robots. */
-  site: "https://www.jayy.my.id",
+  /** Domain kanonik (non-www) — dipakai canonical, sitemap, dan robots. */
+  site: "https://jayy.my.id",
 
   /** Situs satu halaman: seluruh CSS di-inline ke HTML → nol request CSS render-blocking. */
   build: {
