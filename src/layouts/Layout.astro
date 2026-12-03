@@ -1,9 +1,8 @@
----
 import "@/styles/global.css";
 import { certifications, profile } from "@/data/portfolio";
 
-/** Domain kanonik — dipakai canonical, OG, sitemap, dan robots. */
-const SITE_URL = "https://www.jayy.my.id";
+/** Domain kanonik (non-www, mengikuti redirect produksi) — dipakai canonical, OG, sitemap, dan robots. */
+const SITE_URL = "https://jayy.my.id";
 
 /* Slot verifikasi Search Console / Bing via env PUBLIC_* (kosong = tanpa meta). */
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION as
@@ -128,6 +127,7 @@ const profileLd = {
       content="Security Researcher 15 tahun, Web App Security & VDP. CVE-2026-42031, apresiasi pemerintah, serta Hall of Fame VU Amsterdam, WHO (PBB), dan SBA.gov."
     />
     <meta property="og:image" content={`${SITE_URL}/og-image.png`} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -137,15 +137,13 @@ const profileLd = {
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Jayyid Jiddan As Sidiq | Cybersecurity Portfolio"
-    />
+    <meta name="twitter:title" content="Jayyid Jiddan As Sidiq | Cybersecurity Portfolio" />
     <meta
       name="twitter:description"
       content="Security Researcher 15 tahun, Web App Security & VDP. Hall of Fame VU Amsterdam, WHO (PBB), dan SBA.gov."
     />
     <meta name="twitter:image" content={`${SITE_URL}/og-image.png`} />
+    <meta name="twitter:image:alt" content="Portofolio Jayyid Jiddan As Sidiq — Security Researcher, Hall of Fame VU Amsterdam, WHO, SBA.gov" />
 
     {
       googleVerification && (
