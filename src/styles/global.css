@@ -77,11 +77,9 @@
   }
   html {
     scroll-behavior: smooth;
-    overflow-x: clip;
   }
   body {
     @apply bg-background text-foreground;
-    overflow-x: clip;
   }
   /* Affordance dasar: semua kontrol interaktif aktif memakai pointer. */
   a[href],
@@ -158,11 +156,11 @@
   transition: none;
 }
 
-/* Di mobile/perangkat sentuh: gerak lebih ringkas tanpa delay stagger agar scroll cepat tidak terasa lambat */
+/* Di mobile/perangkat sentuh: matikan animasi geser reveal agar scroll awal instan 60/120fps */
 @media (max-width: 767px), (hover: none) and (pointer: coarse) {
   .js .reveal {
-    transform: translateY(8px);
-    transition: transform 0.25s ease-out;
+    transform: none;
+    transition: none;
     transition-delay: 0ms !important;
   }
 }
@@ -222,12 +220,8 @@ a[data-nav][data-active="true"] {
    Menunda layout+paint section bawah lipatan dengan estimasi tinggi
    mendekati tinggi aktual agar scroll tidak melompat.
    ============================================================ */
-#about,
-#skills,
 #certifications,
-#hall-of-fame,
-#writeups,
-#contact {
+#hall-of-fame {
   content-visibility: auto;
 }
 

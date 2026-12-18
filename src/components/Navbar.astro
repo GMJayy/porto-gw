@@ -18,7 +18,7 @@ import { navLinks, profile } from "@/data/portfolio";
   <div
     id="scroll-progress"
     aria-hidden="true"
-    class="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-primary will-change-transform"
+    class="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-primary"
   >
   </div>
 
@@ -141,12 +141,16 @@ import { navLinks, profile } from "@/data/portfolio";
     const panel = document.getElementById("menu-panel");
     if (!header || !progress || !toggle || !panel) return;
 
-    /* Hindari forced reflow saat load awal: hitung maxScroll secara malas saat scroll/resize */
-    let maxScroll = -1;
+    /* Cache maxScroll sekali setelah frame pertama agar 0 forced reflow saat jari mulai scroll */
+    let maxScroll = 0;
     let scrolled = false;
-    const invalidateMaxScroll = () => {
-      maxScroll = -1;
+    const measureMaxScroll = () => {
+      maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
     };
+    requestAnimationFrame(measureMaxScroll);
 
     let raf = 0;
     const onScroll = () => {
@@ -158,16 +162,6 @@ import { navLinks, profile } from "@/data/portfolio";
         if (nextScrolled !== scrolled) {
           scrolled = nextScrolled;
           header.classList.toggle("is-scrolled", scrolled);
-        }
-        if (y <= 0) {
-          progress.style.transform = "scaleX(0)";
-          return;
-        }
-        if (maxScroll < 0) {
-          maxScroll = Math.max(
-            0,
-            document.documentElement.scrollHeight - window.innerHeight
-          );
         }
         progress.style.transform = `scaleX(${
           maxScroll > 0 ? Math.min(y / maxScroll, 1) : 0
@@ -197,10 +191,12 @@ import { navLinks, profile } from "@/data/portfolio";
         setMenu(false, true);
       }
     });
+    let resizeTimer = 0;
     window.addEventListener(
       "resize",
       () => {
-        invalidateMaxScroll();
+        clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(measureMaxScroll, 150);
         if (window.innerWidth >= 1024 && panel.classList.contains("open")) {
           setMenu(false);
         }
@@ -245,11 +241,7 @@ import { navLinks, profile } from "@/data/portfolio";
       sections.forEach((s) => observer.observe(s));
     };
 
-    if ("requestIdleCallback" in window) {
-      requestIdleCallback(setupNavObserver, { timeout: 600 });
-    } else {
-      setTimeout(setupNavObserver, 120);
-    }
+    setupNavObserver();
   };
 
   if (document.readyState === "loading") {
