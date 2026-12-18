@@ -1,0 +1,206 @@
+---
+import Icon from "./Icon.astro";
+import Reveal from "./Reveal.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { getPortfolioData, type Locale } from "@/data/portfolio";
+import { getAvifDimensions, thumbOf } from "@/lib/avif";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "id" } = Astro.props;
+const { disclosures, ui } = getPortfolioData(locale);
+
+const featured = disclosures.find((e) => e.featured);
+const hofRest = disclosures.filter((e) => !e.featured && e.kind === "hall-of-fame");
+const vdpCerts = disclosures.filter((e) => e.kind === "vdp-certificate");
+---
+
+<section id="disclosures" class="scroll-mt-20 bg-card/40 py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeader
+      eyebrow={ui.disclosuresEyebrow}
+      title={ui.disclosuresTitle}
+      description={ui.disclosuresDesc}
+    />
+
+    <!-- Blok 1: Hall of Fame Internasional (2x2 seimbang: 1 featured + 2 kartu kanan) -->
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        featured && (
+          <Reveal class="md:row-span-2">
+            <a
+              href={featured.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-primary/25 bg-card p-7 transition-colors duration-300 hover:border-primary/45 sm:p-8"
+            >
+              <div class="mb-6 flex items-center justify-between gap-3">
+                <span class="inline-flex size-14 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
+                  <Icon name="trophy" class="size-7" />
+                </span>
+                <span class="rounded-full border border-primary/30 px-3 py-1 font-mono text-[11px] text-primary">
+                  {featured.badge}
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-bold tracking-tight">{featured.org}</h3>
+              <p class="mt-1 font-mono text-xs text-primary">
+                {featured.detail}
+              </p>
+
+              <p class="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {featured.description}
+              </p>
+
+              {featured.quote && (
+                <blockquote class="my-6 rounded-lg border-l-2 border-primary/50 bg-secondary/40 p-4 font-mono text-xs italic leading-relaxed text-muted-foreground">
+                  &ldquo;{featured.quote.text}&rdquo;
+                  <span class="mt-2 block not-italic text-primary">
+                    {featured.quote.source}
+                  </span>
+                </blockquote>
+              )}
+
+              <div class="flex items-center justify-between border-t border-border pt-4">
+                <span class="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <Icon name="globe-2" class="size-3.5" />
+                  {featured.country} · {featured.year}
+                </span>
+                <span class="inline-flex items-center gap-1 font-mono text-xs text-primary">
+                  {ui.viewOfficialPage}
+                  <Icon name="external-link" class="size-3.5" />
+                </span>
+              </div>
+            </a>
+          </Reveal>
+        )
+      }
+
+      {
+        hofRest.map((entry) => (
+          <Reveal>
+            <article class="group flex h-full flex-col rounded-xl border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/35">
+              <div class="mb-4 flex items-center justify-between gap-3">
+                <span class="flex size-11 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                  <Icon name="globe-2" />
+                </span>
+                <span class="rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                  {entry.badge}
+                </span>
+              </div>
+
+              <h3 class="text-lg font-bold tracking-tight">
+                <a
+                  href={entry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="transition-colors hover:text-primary"
+                >
+                  {entry.org}
+                </a>
+              </h3>
+              <p class="mt-0.5 text-sm text-muted-foreground">{entry.detail}</p>
+
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {entry.description}
+              </p>
+
+              <div class="mt-5 flex items-center justify-between border-t border-border pt-4">
+                <span class="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <Icon name="globe-2" class="size-3.5" />
+                  {entry.country} · {entry.year}
+                </span>
+                <a
+                  href={entry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-11 items-center gap-1 px-1 font-mono text-xs text-primary transition-colors hover:text-primary/80"
+                  aria-label={`${ui.openRecognitionAria} ${entry.org}`}
+                >
+                  {ui.openLink}
+                  <Icon name="external-link" class="size-3.5" />
+                </a>
+              </div>
+            </article>
+          </Reveal>
+        ))
+      }
+    </div>
+
+    <!-- Blok 2: Sertifikat Apresiasi VDP Resmi (UiO-CERT + 3 Pemda RI dalam grid 2x2 seimbang) -->
+    <div class="mt-10">
+      <p class="mb-4 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+        {ui.disclosuresSubheading}
+      </p>
+      <div class="grid gap-5 md:grid-cols-2" data-lightbox-group="disclosures">
+        {
+          vdpCerts.map((entry) => {
+            const thumbUrl = entry.imageUrl ? thumbOf(entry.imageUrl) : "";
+            const thumbDims = entry.imageUrl
+              ? getAvifDimensions(thumbUrl)
+              : { width: 480, height: 340 };
+            return (
+              <Reveal>
+                <article class="group flex h-full flex-col rounded-xl border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/35">
+                  <div class="mb-4 flex items-center justify-between gap-3">
+                    <span class="flex size-10 items-center justify-center rounded-lg border border-border bg-secondary/60 text-primary">
+                      <Icon name="radar" class="size-4.5" />
+                    </span>
+                    <span class="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                      <Icon name="badge-check" class="size-3 text-primary" />
+                      {entry.badge}
+                    </span>
+                  </div>
+
+                  <h3 class="text-lg font-bold tracking-tight">{entry.org}</h3>
+                  <p class="mt-0.5 text-sm text-muted-foreground">
+                    {entry.detail} · {entry.country} · {entry.year}
+                  </p>
+
+                  <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {entry.description}
+                  </p>
+
+                  {entry.imageUrl && (
+                    <button
+                      type="button"
+                      class="cert-preview group/prev mt-4 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-secondary/30 text-left transition-colors duration-200 hover:border-primary/35"
+                      data-preview={entry.imageUrl}
+                      data-title={entry.org}
+                      data-issuer={`${entry.detail} · ${entry.year}`}
+                      aria-label={`${ui.zoomDocAria} ${entry.org}`}
+                    >
+                      <img
+                        src={thumbUrl}
+                        width={thumbDims.width}
+                        height={thumbDims.height}
+                        alt={`${ui.previewAlt} ${entry.org}`}
+                        class="h-44 w-full object-cover object-top sm:h-48"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span class="flex items-center justify-center gap-1.5 border-t border-border py-2 font-mono text-[11px] text-muted-foreground transition-colors duration-200 group-hover/prev:text-primary">
+                        <Icon name="eye" class="size-3.5" />
+                        {ui.clickToZoom}
+                      </span>
+                    </button>
+                  )}
+
+                  {entry.credentialId && entry.credentialId !== "-" && (
+                    <div class="mt-4 border-t border-border pt-3">
+                      <code class="block truncate font-mono text-[11px] text-muted-foreground">
+                        ID: {entry.credentialId}
+                      </code>
+                    </div>
+                  )}
+                </article>
+              </Reveal>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>

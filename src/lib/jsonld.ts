@@ -1,30 +1,46 @@
 /**
- * Pembuatan structured data JSON-LD (Person + ProfilePage).
- *
- * Catatan: logika ini sengaja ditaruh di modul .ts terpisah, bukan di
- * frontmatter Layout.astro, karena compiler Astro 7 punya bug parsing saat
- * frontmatter memuat kombinasi template literal + arrow-function object
- * (`=> ({ ... })`), yang memicu "Expected `}` but found `:`".
+ * Pembuatan structured data JSON-LD (Person + ProfilePage) untuk ID & EN.
  */
+
+import { getPortfolioData, type Locale } from "@/data/portfolio";
 
 /** Domain kanonik (non-www, mengikuti redirect produksi). */
 export const SITE_URL = "https://jayy.my.id";
 
-import { certifications } from "@/data/portfolio";
+function buildPersonLd(locale: Locale): Record<string, unknown> {
+  const { disclosures, certifications } = getPortfolioData(locale);
+  const isEn = locale === "en";
 
-/** Structured data Person untuk hasil pencarian & pengetahuan Google. */
-function buildPersonLd(): Record<string, unknown> {
+  const vdpCredentials = disclosures
+    .filter((d) => d.credentialId && !["#", "-"].includes(d.credentialId))
+    .map((d) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: `${d.badge}: ${d.org}`,
+      awardedBy: { "@type": "Organization", name: d.detail },
+      identifier: d.credentialId,
+    }));
+
+  const certCredentials = certifications
+    .filter((c) => c.credentialId && !["#", "-"].includes(c.credentialId))
+    .map((c) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: c.name,
+      awardedBy: { "@type": "Organization", name: c.issuer },
+      identifier: c.credentialId,
+    }));
+
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Jayyid Jiddan As Sidiq",
     alternateName: "Jayy",
-    url: `${SITE_URL}/`,
+    url: isEn ? `${SITE_URL}/en/` : `${SITE_URL}/`,
     email: "mailto:researcher.jayy@gmail.com",
     jobTitle: "Cybersecurity Researcher",
-    description:
-      "Security researcher 15 tahun dari Indonesia, tertarik pada Web Application Security dan Network Penetration Testing. Aktif dalam program Vulnerability Disclosure melalui Bugcrowd dan VDP self-hosted; memperoleh apresiasi dari pemerintah RI, WHO, VU Amsterdam, Utrecht University (UU.nl), dan UiO-CERT.",
-    image: [`${SITE_URL}/og-image.png`],
+    description: isEn
+      ? "15-year-old independent cybersecurity researcher from Indonesia focusing on Web Application Security and Network Penetration Testing. Recognized by VU Amsterdam, WHO, Utrecht University (UU.nl), UiO-CERT, and Indonesian regional governments."
+      : "Security researcher 15 tahun dari Indonesia, tertarik pada Web Application Security dan Network Penetration Testing. Aktif dalam program Vulnerability Disclosure melalui Bugcrowd dan VDP self-hosted; memperoleh apresiasi dari pemerintah RI, WHO, VU Amsterdam, Utrecht University (UU.nl), dan UiO-CERT.",
+    image: [`${SITE_URL}/og-image.png?v=2`],
     nationality: { "@type": "Country", name: "Indonesia" },
     knowsAbout: [
       "Web Application Security",
@@ -36,20 +52,14 @@ function buildPersonLd(): Record<string, unknown> {
     ],
     award: [
       "Hall of Fame VU Amsterdam",
-      "Vulnerability Hall of Fame WHO (PBB)",
+      "Vulnerability Hall of Fame WHO (UN)",
       "Hall of Fame Responsible Disclosure Utrecht University (UU.nl)",
       "Recognition for Security Vulnerability Disclosures (UiO-CERT, University of Oslo)",
-      "Apresiasi VDP Pemkab Jombang, Pemkot Balikpapan, dan Pemprov DKI Jakarta",
+      isEn
+        ? "VDP Appreciation from Jombang Regency, Balikpapan City, and DKI Jakarta Provincial Governments"
+        : "Apresiasi VDP Pemkab Jombang, Pemkot Balikpapan, dan Pemprov DKI Jakarta",
     ],
-    /* Kredensial diambil dari data sertifikat agar selalu sinkron dengan UI */
-    hasCredential: certifications
-      .filter((c) => c.credentialId && !["#", "-"].includes(c.credentialId))
-      .map((c) => ({
-        "@type": "EducationalOccupationalCredential",
-        name: c.name,
-        awardedBy: { "@type": "Organization", name: c.issuer },
-        identifier: c.credentialId,
-      })),
+    hasCredential: [...vdpCredentials, ...certCredentials],
     sameAs: [
       "https://www.linkedin.com/in/jayysec",
       "https://medium.com/@gm.jayy",
@@ -58,18 +68,15 @@ function buildPersonLd(): Record<string, unknown> {
   };
 }
 
-/**
- * Wrapper ProfilePage: sinyal resmi ke Google bahwa halaman ini profil
- * persona (dokumen: https://developers.google.com/search/docs/appearance/profile-page).
- */
-export function buildProfileLd(): Record<string, unknown> {
+export function buildProfileLd(locale: Locale = "id"): Record<string, unknown> {
+  const isEn = locale === "en";
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    url: `${SITE_URL}/`,
+    url: isEn ? `${SITE_URL}/en/` : `${SITE_URL}/`,
     name: "Jayyid Jiddan As Sidiq | Cybersecurity Portfolio",
-    inLanguage: "id",
+    inLanguage: locale,
     dateModified: "2026-12-18",
-    mainEntity: buildPersonLd(),
+    mainEntity: buildPersonLd(locale),
   };
 }

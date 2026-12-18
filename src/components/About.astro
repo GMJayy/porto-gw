@@ -1,21 +1,18 @@
 ---
 import Reveal from "./Reveal.astro";
 import SectionHeader from "./SectionHeader.astro";
-import { profile } from "@/data/portfolio";
+import { getPortfolioData, type Locale } from "@/data/portfolio";
 
-const institutions = [
-  "Pemerintah Kabupaten Jombang",
-  "Pemerintah Kota Balikpapan",
-  "Pemerintah Provinsi DKI Jakarta",
-  "WHO",
-  "VU.nl",
-  "UU.nl",
-  "UiO.no",
-];
+interface Props {
+  locale?: Locale;
+}
 
-const institutionSet = new Set(institutions);
+const { locale = "id" } = Astro.props;
+const { profile, ui } = getPortfolioData(locale);
+
+const institutionSet = new Set(profile.bioHighlights);
 const institutionPattern = new RegExp(
-  `(${[...institutions]
+  `(${[...profile.bioHighlights]
     .sort((a, b) => b.length - a.length)
     .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
     .join("|")})`,
@@ -32,9 +29,9 @@ function splitBio(paragraph: string) {
 <section id="about" class="scroll-mt-20 py-16 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHeader
-      eyebrow="tentang_saya"
-      title="Keamanan bukan produk, melainkan proses."
-      description="Perjalanan, filosofi kerja, dan nilai yang saya pegang sebagai security researcher."
+      eyebrow={ui.aboutEyebrow}
+      title={ui.aboutTitle}
+      description={ui.aboutDesc}
     />
 
     <Reveal>

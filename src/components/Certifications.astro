@@ -1,16 +1,22 @@
 ---
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import Icon from "./Icon.astro";
 import SectionHeader from "./SectionHeader.astro";
 import {
   certCategories,
-  certifications,
+  getPortfolioData,
   type CertCategory,
+  type Locale,
 } from "@/data/portfolio";
+import { getAvifDimensions, thumbOf } from "@/lib/avif";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "id" } = Astro.props;
+const { certifications, categoryLabels, ui } = getPortfolioData(locale);
 
 const categoryIcon: Record<CertCategory, string> = {
-  VDP: "radar",
   Sertifikasi: "award",
   Kompetisi: "trophy",
   Course: "graduation-cap",
@@ -22,43 +28,21 @@ const countFor = (cat: string) =>
     : certifications.filter((c) => c.category === cat).length;
 
 const INITIAL_VISIBLE = 6;
-const thumbOf = (url: string) => url.replace("/certs/", "/certs/thumbs/");
-
-/** Baca dimensi asli AVIF (box ISOBMFF `ispe`) saat build agar setiap <img> punya width & height eksplisit. */
-function getAvifDimensions(publicPath: string): {
-  width: number;
-  height: number;
-} {
-  try {
-    const filePath = path.resolve("public", publicPath.replace(/^\//, ""));
-    const buf = readFileSync(filePath);
-    const idx = buf.indexOf(Buffer.from("ispe"));
-    if (idx !== -1 && idx + 16 <= buf.length) {
-      return {
-        width: buf.readUInt32BE(idx + 8),
-        height: buf.readUInt32BE(idx + 12),
-      };
-    }
-  } catch {
-    // Fallback ke dimensi standar kartu 480x340
-  }
-  return { width: 480, height: 340 };
-}
 ---
 
-<section id="certifications" class="scroll-mt-20 bg-card/40 py-16 sm:py-24">
+<section id="certifications" class="scroll-mt-20 py-16 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHeader
-      eyebrow="sertifikat_apresiasi"
-      title="Sertifikat & apresiasi yang sudah saya kumpulkan."
-      description="Apresiasi resmi program Vulnerability Disclosure dari pemerintah daerah dan universitas, sertifikasi keamanan, kompetisi CTF nasional, serta course terstruktur."
+      eyebrow={ui.certsEyebrow}
+      title={ui.certsTitle}
+      description={ui.certsDesc}
     />
 
     <!-- Filter kategori -->
     <div class="reveal mb-8">
       <div
         role="group"
-        aria-label="Filter sertifikat berdasarkan kategori"
+        aria-label={ui.filterAria}
         class="flex flex-wrap gap-2"
       >
         {
@@ -69,7 +53,7 @@ function getAvifDimensions(publicPath: string): {
               aria-pressed={cat === "Semua" ? "true" : "false"}
               class="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 font-mono text-xs text-muted-foreground transition-colors duration-200 hover:border-primary/30 hover:text-foreground"
             >
-              {cat}
+              {categoryLabels[cat]}
               <span class="ml-1.5 text-[10px]">{countFor(cat)}</span>
             </button>
           ))
@@ -77,8 +61,12 @@ function getAvifDimensions(publicPath: string): {
       </div>
     </div>
 
-    <!-- Grid kartu sertifikat -->
-    <div id="cert-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <!-- Grid kartu sertifikat & kursus (format lebih ringkas di bawah Disclosures) -->
+    <div
+      id="cert-grid"
+      data-lightbox-group="certifications"
+      class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+    >
       {
         certifications.map((cert, i) => {
           const hasVerifyLink = cert.verified && cert.verifyUrl !== "#";
@@ -88,63 +76,63 @@ function getAvifDimensions(publicPath: string): {
             : { width: 480, height: 340 };
           return (
             <article
-              class="reveal group relative flex h-full flex-col rounded-xl border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/35"
+              class="reveal group relative flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors duration-300 hover:border-primary/35"
               data-category={cert.category}
               data-index={i}
               hidden={i >= INITIAL_VISIBLE}
-              style={`transition-delay:${(i % 3) * 90}ms`}
+              style={`transition-delay:${(i % 3) * 80}ms`}
             >
-              <div class="mb-4 flex items-start justify-between gap-3">
-                <span class="flex size-11 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-                  <Icon name={categoryIcon[cert.category]} />
+              <div class="mb-3 flex items-start justify-between gap-3">
+                <span class="flex size-10 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                  <Icon name={categoryIcon[cert.category]} class="size-4.5" />
                 </span>
                 {
                   cert.verified && (
                     <span class="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
                       <Icon name="badge-check" class="size-3.5 text-primary" />
-                      Resmi
+                      {ui.verifiedLabel}
                     </span>
                   )
                 }
               </div>
 
-              <h3 class="text-pretty text-lg font-bold leading-snug tracking-tight">
+              <h3 class="text-pretty text-base font-bold leading-snug tracking-tight">
                 {cert.name}
               </h3>
-              <p class="mt-0.5 text-sm text-muted-foreground">
+              <p class="mt-0.5 text-xs text-muted-foreground">
                 {cert.issuer} · {cert.year}
               </p>
 
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {cert.description}
               </p>
 
               {cert.imageUrl && (
                 <button
                   type="button"
-                  class="cert-preview group/prev mt-4 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-secondary/30 text-left transition-colors duration-200 hover:border-primary/35"
+                  class="cert-preview group/prev mt-3.5 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-secondary/30 text-left transition-colors duration-200 hover:border-primary/35"
                   data-preview={cert.imageUrl}
                   data-title={cert.name}
                   data-issuer={`${cert.issuer} · ${cert.year}`}
-                  aria-label={`Perbesar dokumen ${cert.name}`}
+                  aria-label={`${ui.zoomDocAria} ${cert.name}`}
                 >
                   <img
                     src={thumbUrl}
                     width={thumbDims.width}
                     height={thumbDims.height}
-                    alt={`Pratinjau dokumen ${cert.name}`}
-                    class="h-44 w-full object-cover object-top sm:h-48"
+                    alt={`${ui.previewAlt} ${cert.name}`}
+                    class="h-36 w-full object-cover object-top sm:h-40"
                     loading="lazy"
                     decoding="async"
                   />
-                  <span class="flex items-center justify-center gap-1.5 border-t border-border py-2 font-mono text-[11px] text-muted-foreground transition-colors duration-200 group-hover/prev:text-primary">
+                  <span class="flex items-center justify-center gap-1.5 border-t border-border py-1.5 font-mono text-[11px] text-muted-foreground transition-colors duration-200 group-hover/prev:text-primary">
                     <Icon name="eye" class="size-3.5" />
-                    Klik untuk perbesar
+                    {ui.clickToZoom}
                   </span>
                 </button>
               )}
 
-              <div class="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
+              <div class="mt-4 flex items-center justify-between gap-3 border-t border-border pt-3">
                 <code class="truncate font-mono text-[11px] text-muted-foreground">
                   {cert.credentialId !== "-"
                     ? `ID: ${cert.credentialId}`
@@ -156,9 +144,9 @@ function getAvifDimensions(publicPath: string): {
                     target="_blank"
                     rel="noopener noreferrer"
                     class="inline-flex min-h-11 shrink-0 items-center gap-1 px-1 text-xs font-medium text-primary transition-colors hover:text-primary/80"
-                    aria-label={`Verifikasi kredensial ${cert.name}`}
+                    aria-label={`${ui.verifyAria} ${cert.name}`}
                   >
-                    Verifikasi
+                    {ui.verifyLabel}
                     <Icon name="external-link" class="size-3.5" />
                   </a>
                 )}
@@ -169,7 +157,6 @@ function getAvifDimensions(publicPath: string): {
       }
     </div>
 
-    <!-- Tombol tampilkan semua / ringkas pada tab Semua (menjaga scroll mobile tetap ringkas) -->
     {
       certifications.length > INITIAL_VISIBLE && (
         <div id="cert-toggle-wrap" class="mt-8 flex justify-center">
@@ -181,7 +168,7 @@ function getAvifDimensions(publicPath: string): {
             class="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-card px-5 py-2.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
           >
             <span id="cert-toggle-label">
-              Tampilkan semua ({certifications.length})
+              {ui.showAllPrefix} ({certifications.length})
             </span>
             <Icon name="arrow-down" class="size-3.5 transition-transform" />
           </button>
@@ -189,13 +176,12 @@ function getAvifDimensions(publicPath: string): {
       )
     }
 
-    <!-- Empty state saat filter tidak memiliki hasil -->
     <p
       id="cert-empty-state"
       hidden
       class="mt-6 rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground"
     >
-      Belum ada sertifikat pada kategori ini.
+      {ui.emptyCerts}
     </p>
   </div>
 </section>
@@ -206,7 +192,7 @@ function getAvifDimensions(publicPath: string): {
   </style>
 </noscript>
 
-<!-- Lightbox pratinjau dengan navigasi Sebelumnya/Berikutnya -->
+<!-- Lightbox pratinjau bersama untuk Disclosures & Certifications -->
 <div
   id="cert-modal"
   role="dialog"
@@ -236,7 +222,7 @@ function getAvifDimensions(publicPath: string): {
         type="button"
         id="cert-modal-close"
         data-cert-close
-        aria-label="Tutup pratinjau"
+        aria-label={ui.modalCloseAria}
         class="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
       >
         <Icon name="x" class="size-4.5" />
@@ -257,7 +243,7 @@ function getAvifDimensions(publicPath: string): {
       />
       <span
         id="cert-modal-spinner"
-        aria-label="Memuat gambar dokumen"
+        aria-label={ui.modalLoadingAria}
         class="absolute inset-0 grid place-items-center"
       >
         <span
@@ -270,7 +256,7 @@ function getAvifDimensions(publicPath: string): {
         hidden
         class="absolute inset-0 grid place-items-center p-6 text-center text-sm text-muted-foreground"
       >
-        Gagal memuat pratinjau dokumen. Gunakan tautan "Buka gambar asli" di bawah.
+        {ui.modalError}
       </p>
     </div>
 
@@ -281,7 +267,7 @@ function getAvifDimensions(publicPath: string): {
         <button
           type="button"
           id="cert-modal-prev"
-          aria-label="Sertifikat sebelumnya"
+          aria-label={ui.modalPrevAria}
           class="inline-flex size-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:opacity-40"
         >
           <Icon name="chevron-left" class="size-4.5" />
@@ -294,7 +280,7 @@ function getAvifDimensions(publicPath: string): {
         <button
           type="button"
           id="cert-modal-next"
-          aria-label="Sertifikat berikutnya"
+          aria-label={ui.modalNextAria}
           class="inline-flex size-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:opacity-40"
         >
           <Icon name="chevron-right" class="size-4.5" />
@@ -308,16 +294,23 @@ function getAvifDimensions(publicPath: string): {
         rel="noopener noreferrer"
         class="inline-flex min-h-11 items-center gap-1 px-2 text-xs font-medium text-primary transition-colors hover:text-primary/80"
       >
-        Buka gambar asli
+        {ui.modalOpenOriginal}
         <Icon name="external-link" class="size-3.5" />
       </a>
     </div>
   </figure>
 </div>
 
-<script is:inline define:vars={{ initialVisible: INITIAL_VISIBLE }}>
+<script
+  is:inline
+  define:vars={{
+    initialVisible: INITIAL_VISIBLE,
+    showAllPrefix: ui.showAllPrefix,
+    showLessText: ui.showLess,
+    fullDocAlt: ui.modalFullDocAlt,
+  }}
+>
   (() => {
-    /* Filter kategori + tampilan ringkas 6 kartu awal di tab Semua */
     const cards = Array.from(document.querySelectorAll("[data-category]"));
     const filterButtons = Array.from(
       document.querySelectorAll("[data-filter]")
@@ -355,15 +348,13 @@ function getAvifDimensions(publicPath: string): {
         toggleWrap.hidden = !shouldShowToggle;
         toggleBtn.setAttribute("aria-expanded", String(showAll));
         toggleLabel.textContent = showAll
-          ? "Tampilkan lebih sedikit"
-          : `Tampilkan semua (${matching.length})`;
+          ? showLessText
+          : `${showAllPrefix} (${matching.length})`;
         if (toggleIcon) {
           toggleIcon.style.transform = showAll ? "rotate(180deg)" : "";
         }
       }
     };
-
-    /* Status ringkas awal sudah dirender via SSR agar nol mutasi DOM saat First Paint */
 
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -382,7 +373,7 @@ function getAvifDimensions(publicPath: string): {
       });
     }
 
-    /* Lightbox pratinjau sertifikat + navigasi Prev/Next */
+    /* Lightbox bersama untuk pratinjau di Disclosures maupun Certifications */
     const modal = document.getElementById("cert-modal");
     if (!modal) return;
 
@@ -401,13 +392,22 @@ function getAvifDimensions(publicPath: string): {
     let gallery = [];
     let currentIdx = 0;
 
-    const getMatchingTriggers = () =>
-      cards
-        .filter(
-          (c) => activeCategory === "Semua" || c.dataset.category === activeCategory
-        )
-        .map((c) => c.querySelector("[data-preview]"))
-        .filter((el) => el !== null);
+    const getGalleryForTrigger = (btn) => {
+      const group = btn.closest("[data-lightbox-group]");
+      if (group && group.dataset.lightboxGroup === "certifications") {
+        return cards
+          .filter(
+            (c) =>
+              activeCategory === "Semua" || c.dataset.category === activeCategory
+          )
+          .map((c) => c.querySelector("[data-preview]"))
+          .filter((el) => el !== null);
+      }
+      if (group) {
+        return Array.from(group.querySelectorAll("[data-preview]"));
+      }
+      return [btn];
+    };
 
     const renderSlide = (idx) => {
       if (!gallery.length) return;
@@ -418,8 +418,8 @@ function getAvifDimensions(publicPath: string): {
       issuerEl.textContent = btn.dataset.issuer || "";
       openLink.href = btn.dataset.preview || "#";
       img.alt = btn.dataset.title
-        ? `Dokumen lengkap: ${btn.dataset.title}`
-        : "Dokumen sertifikat";
+        ? `${fullDocAlt}: ${btn.dataset.title}`
+        : fullDocAlt;
 
       if (counterEl) {
         counterEl.textContent = `${currentIdx + 1} / ${gallery.length}`;
@@ -447,7 +447,7 @@ function getAvifDimensions(publicPath: string): {
 
     const openModal = (btn) => {
       lastTrigger = btn;
-      gallery = getMatchingTriggers();
+      gallery = getGalleryForTrigger(btn);
       const idx = gallery.indexOf(btn);
       renderSlide(idx >= 0 ? idx : 0);
 

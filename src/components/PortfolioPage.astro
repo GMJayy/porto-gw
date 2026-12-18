@@ -1,0 +1,35 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Hero from "@/components/Hero.astro";
+import About from "@/components/About.astro";
+import Disclosures from "@/components/Disclosures.astro";
+import Certifications from "@/components/Certifications.astro";
+import Skills from "@/components/Skills.astro";
+import Writeups from "@/components/Writeups.astro";
+import Contact from "@/components/Contact.astro";
+import Footer from "@/components/Footer.astro";
+import type { Locale } from "@/data/portfolio";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<Layout locale={locale}>
+  <div class="flex min-h-screen flex-col">
+    <Navbar locale={locale} />
+    <main id="main-content" class="flex-1">
+      <Hero locale={locale} />
+      <About locale={locale} />
+      <Disclosures locale={locale} />
+      <Certifications locale={locale} />
+      <Skills locale={locale} />
+      <Writeups locale={locale} />
+      <Contact locale={locale} />
+    </main>
+    <Footer locale={locale} />
+  </div>
+</Layout>

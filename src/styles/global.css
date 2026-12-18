@@ -221,7 +221,7 @@ a[data-nav][data-active="true"] {
    mendekati tinggi aktual agar scroll tidak melompat.
    ============================================================ */
 #certifications,
-#hall-of-fame {
+#disclosures {
   content-visibility: auto;
 }
 
@@ -235,7 +235,7 @@ a[data-nav][data-active="true"] {
   #certifications {
     contain-intrinsic-size: auto 1950px;
   }
-  #hall-of-fame {
+  #disclosures {
     contain-intrinsic-size: auto 2550px;
   }
   #writeups {
@@ -256,7 +256,7 @@ a[data-nav][data-active="true"] {
   #certifications {
     contain-intrinsic-size: auto 980px;
   }
-  #hall-of-fame {
+  #disclosures {
     contain-intrinsic-size: auto 1450px;
   }
   #writeups {

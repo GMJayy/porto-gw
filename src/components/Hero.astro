@@ -1,26 +1,33 @@
 ---
 import Icon from "./Icon.astro";
-import { certifications, getStats, hallOfFame, profile } from "@/data/portfolio";
+import { getPortfolioData, type Locale } from "@/data/portfolio";
 
-/* Statistik dihitung saat build tanpa JS klien. */
-const stats = getStats();
+interface Props {
+  locale?: Locale;
+}
 
-/* Kartu pengakuan: fakta asli dari data hall of fame & sertifikat. */
-const vu = hallOfFame.find((e) => e.featured)!;
-const who = hallOfFame.find((e) => e.org === "WHO")!;
-const uu = hallOfFame.find((e) => e.org === "Utrecht University")!;
-const govCount = certifications.filter(
-  (c) => c.category === "VDP" && /Jombang|Jakarta|Balikpapan/.test(c.issuer)
-).length;
+const { locale = "id" } = Astro.props;
+const { profile, stats, ui } = getPortfolioData(locale);
 
-const recognitions = [
-  { icon: "trophy", org: vu.org, detail: "Hall of Fame Coordinated VD" },
-  { icon: "globe-2", org: who.org, detail: "Vulnerability Hall of Fame (PBB)" },
-  { icon: "award", org: uu.org, detail: "Hall of Fame Responsible Disclosure (UU.nl)" },
+const highlights = [
+  { icon: "trophy", org: "VU Amsterdam", detail: "Hall of Fame Coordinated VD" },
+  {
+    icon: "globe-2",
+    org: "WHO",
+    detail:
+      locale === "en"
+        ? "Vulnerability Hall of Fame (UN)"
+        : "Vulnerability Hall of Fame (PBB)",
+  },
+  {
+    icon: "award",
+    org: "Utrecht University",
+    detail: "Hall of Fame Responsible Disclosure (UU.nl)",
+  },
   {
     icon: "landmark",
-    org: "Pemerintah RI",
-    detail: `${govCount} apresiasi VDP pemerintah daerah`,
+    org: locale === "en" ? "Indonesian Gov. & UiO-CERT" : "Pemerintah RI & UiO-CERT",
+    detail: ui.heroGovDetail,
   },
 ];
 ---
@@ -46,7 +53,7 @@ const recognitions = [
           class="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 font-mono text-xs text-muted-foreground"
         >
           <Icon name="map-pin" class="size-3.5 text-primary" />
-          {profile.location} · open to collab
+          {ui.heroBadge}
         </p>
 
         <h1
@@ -65,46 +72,46 @@ const recognitions = [
 
         <div class="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
           <a
-            href="#certifications"
+            href="#disclosures"
             class="inline-flex min-h-11 items-center rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:px-6"
           >
-            Lihat Sertifikasi
+            {ui.heroPrimaryCta}
           </a>
           <a
             href="#writeups"
             class="inline-flex min-h-11 items-center rounded-md border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary sm:px-6"
           >
-            Baca Writeups
+            {ui.heroSecondaryCta}
           </a>
           <a
             href={profile.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Lihat CV di tab baru"
+            aria-label={ui.heroCvAria}
             class="inline-flex min-h-11 items-center gap-2 rounded-md border border-primary/30 bg-primary/10 px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary/20 sm:px-6"
           >
             <Icon name="eye" class="size-4" />
-            Lihat CV
+            {ui.heroCvCta}
           </a>
         </div>
       </div>
 
-      <!-- Kanan: kartu pengakuan nyata -->
+      <!-- Kanan: ringkasan singkat menuju Verified Disclosures -->
       <div class="w-full max-w-md flex-1 lg:max-w-md">
         <div class="rounded-xl border border-border bg-card">
           <div
             class="flex items-center justify-between border-b border-border px-5 py-3.5"
           >
-            <p class="text-sm font-semibold">Pengakuan &amp; Apresiasi</p>
+            <p class="text-sm font-semibold">{ui.heroCardTitle}</p>
             <span
               class="rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground"
             >
-              TERVERIFIKASI
+              {ui.heroCardBadge}
             </span>
           </div>
           <ul class="divide-y divide-border">
             {
-              recognitions.map((r) => (
+              highlights.map((r) => (
                 <li class="flex items-center gap-3 px-5 py-3.5">
                   <span class="flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
                     <Icon name={r.icon} class="size-4.5" />
@@ -120,10 +127,10 @@ const recognitions = [
             }
           </ul>
           <a
-            href="#hall-of-fame"
+            href="#disclosures"
             class="group flex min-h-11 items-center justify-between border-t border-border px-5 py-3.5 text-xs text-primary transition-colors hover:text-primary/80"
           >
-            Lihat semua pengakuan
+            {ui.heroCardLink}
             <Icon
               name="arrow-down"
               class="size-3.5 transition-transform group-hover:translate-y-0.5"

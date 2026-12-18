@@ -1,7 +1,13 @@
 ---
 import Icon from "./Icon.astro";
-import { navLinks, profile, socials } from "@/data/portfolio";
+import { getPortfolioData, type Locale } from "@/data/portfolio";
 
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "id" } = Astro.props;
+const { navLinks, profile, socials, ui } = getPortfolioData(locale);
 const year = new Date().getFullYear();
 ---
 
@@ -16,8 +22,7 @@ const year = new Date().getFullYear();
         {profile.handle}<span class="text-primary">.</span>
       </div>
 
-      <!-- Navigasi footer -->
-      <nav aria-label="Navigasi footer">
+      <nav aria-label={ui.footerNavLabel}>
         <ul class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           {
             navLinks.map((link) => (
@@ -34,13 +39,11 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
 
-      <!-- Hak cipta -->
       <p class="text-xs text-muted-foreground">© {year} {profile.name}</p>
     </div>
 
-    <!-- Sosial media -->
     <ul
-      aria-label="Media sosial"
+      aria-label={ui.socialMediaLabel}
       class="mt-6 flex flex-wrap items-center justify-center gap-3 border-t border-border pt-6"
     >
       {

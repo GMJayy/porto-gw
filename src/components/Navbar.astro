@@ -1,6 +1,14 @@
 ---
 import Icon from "./Icon.astro";
-import { navLinks, profile } from "@/data/portfolio";
+import { getPortfolioData, type Locale } from "@/data/portfolio";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "id" } = Astro.props;
+const { navLinks, profile, ui } = getPortfolioData(locale);
+const isEn = locale === "en";
 ---
 
 <header
@@ -11,10 +19,10 @@ import { navLinks, profile } from "@/data/portfolio";
     href="#main-content"
     class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
   >
-    Lewati ke konten utama
+    {ui.skipToContent}
   </a>
 
-  <!-- Progress bar baca tipis di tepi atas navbar (tanpa CSS transition agar 60/120fps) -->
+  <!-- Progress bar baca tipis di tepi atas navbar -->
   <div
     id="scroll-progress"
     aria-hidden="true"
@@ -23,19 +31,19 @@ import { navLinks, profile } from "@/data/portfolio";
   </div>
 
   <nav
-    aria-label="Navigasi utama"
-    class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
+    aria-label={ui.mainNavLabel}
+    class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6"
   >
     <a
       href="#home"
       class="inline-flex min-h-11 items-center text-xl font-bold tracking-tight text-foreground transition-colors hover:text-foreground/80 sm:text-2xl"
-      aria-label="Kembali ke beranda"
+      aria-label={ui.backToHome}
     >
       {profile.handle}<span class="text-primary">.</span>
     </a>
 
-    <!-- Tautan desktop (aktif mulai lg 1024px agar tablet tidak berdesakan) -->
-    <ul class="hidden items-center gap-1 lg:flex">
+    <!-- Tautan desktop (aktif mulai lg 1024px) -->
+    <ul class="hidden items-center gap-0.5 lg:flex">
       {
         navLinks.map((link) => (
           <li>
@@ -57,39 +65,75 @@ import { navLinks, profile } from "@/data/portfolio";
         <a
           href={profile.cvUrl}
           download={profile.cvFileName}
-          aria-label="Unduh CV"
-          title="Unduh CV"
+          aria-label={ui.downloadCv}
+          title={ui.downloadCv}
           class="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
         >
           <Icon name="download" class="size-4" />
-          <span>Unduh</span>
+          <span>{ui.downloadShort}</span>
         </a>
       </li>
       <li class="ml-1.5">
         <a
           href={`mailto:${profile.email}`}
-          class="rounded-md border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
+          class="rounded-md border border-primary/30 bg-primary/10 px-3.5 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
         >
-          Kontak Saya
+          {ui.contactMe}
         </a>
       </li>
     </ul>
 
-    <!-- Tombol menu mobile & tablet (44x44px tap target) -->
-    <button
-      id="menu-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="menu-panel"
-      aria-label="Buka menu"
-      class="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:hidden"
-    >
-      <Icon name="menu" class="size-5 icon-menu" />
-      <Icon name="x" class="hidden size-5 icon-close" />
-    </button>
+    <!-- Kanan: Switcher bahasa ID | EN (selalu tampil) + tombol menu mobile/tablet -->
+    <div class="flex items-center gap-2">
+      <div
+        role="group"
+        aria-label={ui.langSwitchLabel}
+        class="inline-flex items-center rounded-md border border-border bg-card/80 p-0.5 font-mono text-xs"
+      >
+        <a
+          href="/?lang=id"
+          data-lang-switch="id"
+          aria-current={!isEn ? "page" : undefined}
+          class={`inline-flex min-h-9 items-center rounded px-2.5 transition-colors ${
+            !isEn
+              ? "bg-primary/15 font-semibold text-primary"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          ID
+        </a>
+        <span aria-hidden="true" class="text-border">|</span>
+        <a
+          href="/en/"
+          data-lang-switch="en"
+          aria-current={isEn ? "page" : undefined}
+          class={`inline-flex min-h-9 items-center rounded px-2.5 transition-colors ${
+            isEn
+              ? "bg-primary/15 font-semibold text-primary"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          EN
+        </a>
+      </div>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu-panel"
+        aria-label={ui.openMenu}
+        data-label-open={ui.openMenu}
+        data-label-close={ui.closeMenu}
+        class="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:hidden"
+      >
+        <Icon name="menu" class="size-5 icon-menu" />
+        <Icon name="x" class="hidden size-5 icon-close" />
+      </button>
+    </div>
   </nav>
 
-  <!-- Panel menu mobile & tablet (latar solid tanpa backdrop-blur agar bebas jank) -->
+  <!-- Panel menu mobile & tablet -->
   <div
     id="menu-panel"
     inert
@@ -117,7 +161,7 @@ import { navLinks, profile } from "@/data/portfolio";
             class="flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary/30 bg-primary/10 px-3 py-2.5 text-center text-sm font-medium text-primary transition-colors hover:bg-primary/20"
           >
             <Icon name="download" class="size-4" />
-            Unduh CV
+            {ui.downloadCv}
           </a>
         </li>
         <li>
@@ -125,7 +169,7 @@ import { navLinks, profile } from "@/data/portfolio";
             href={`mailto:${profile.email}`}
             class="flex min-h-11 items-center justify-center rounded-md border border-primary/30 bg-primary/10 px-3 py-2.5 text-center text-sm font-medium text-primary transition-colors hover:bg-primary/20"
           >
-            Kontak Saya
+            {ui.contactMe}
           </a>
         </li>
       </ul>
@@ -140,6 +184,16 @@ import { navLinks, profile } from "@/data/portfolio";
     const toggle = document.getElementById("menu-toggle");
     const panel = document.getElementById("menu-panel");
     if (!header || !progress || !toggle || !panel) return;
+
+    /* Simpan pilihan bahasa manual ke cookie agar rule geo-redirect Cloudflare tidak menimpa pilihan user */
+    document.querySelectorAll("[data-lang-switch]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const lang = el.getAttribute("data-lang-switch");
+        if (lang) {
+          document.cookie = `lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
+        }
+      });
+    });
 
     /* Cache maxScroll sekali setelah frame pertama agar 0 forced reflow saat jari mulai scroll */
     let maxScroll = 0;
@@ -171,11 +225,13 @@ import { navLinks, profile } from "@/data/portfolio";
     window.addEventListener("scroll", onScroll, { passive: true });
 
     /* Menu mobile & tablet */
+    const openLabel = toggle.dataset.labelOpen || "Buka menu";
+    const closeLabel = toggle.dataset.labelClose || "Tutup menu";
     const setMenu = (open, restoreFocus = false) => {
       panel.classList.toggle("open", open);
       panel.inert = !open;
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+      toggle.setAttribute("aria-label", open ? closeLabel : openLabel);
       toggle.querySelector(".icon-menu")?.classList.toggle("hidden", open);
       toggle.querySelector(".icon-close")?.classList.toggle("hidden", !open);
       if (!open && restoreFocus) toggle.focus();
@@ -191,6 +247,7 @@ import { navLinks, profile } from "@/data/portfolio";
         setMenu(false, true);
       }
     });
+
     let resizeTimer = 0;
     window.addEventListener(
       "resize",
@@ -204,9 +261,8 @@ import { navLinks, profile } from "@/data/portfolio";
       { passive: true }
     );
 
-    /* Tunda observer section aktif ke idle frame agar tidak menghambat First Paint mobile */
-    const setupNavObserver = () => {
-      if (!("IntersectionObserver" in window)) return;
+    /* Penanda section aktif saat navigasi */
+    if ("IntersectionObserver" in window) {
       const linkItems = Array.from(document.querySelectorAll("a[data-nav]")).map(
         (link) => ({
           link,
@@ -239,9 +295,7 @@ import { navLinks, profile } from "@/data/portfolio";
         { rootMargin: "-20% 0px -70% 0px", threshold: 0 }
       );
       sections.forEach((s) => observer.observe(s));
-    };
-
-    setupNavObserver();
+    }
   };
 
   if (document.readyState === "loading") {
