@@ -1,0 +1,517 @@
+---
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import Icon from "./Icon.astro";
+import SectionHeader from "./SectionHeader.astro";
+import {
+  certCategories,
+  certifications,
+  type CertCategory,
+} from "@/data/portfolio";
+
+const categoryIcon: Record<CertCategory, string> = {
+  VDP: "radar",
+  Sertifikasi: "award",
+  Kompetisi: "trophy",
+  Course: "graduation-cap",
+};
+
+const countFor = (cat: string) =>
+  cat === "Semua"
+    ? certifications.length
+    : certifications.filter((c) => c.category === cat).length;
+
+const INITIAL_VISIBLE = 6;
+const thumbOf = (url: string) => url.replace("/certs/", "/certs/thumbs/");
+
+/** Baca dimensi asli AVIF (box ISOBMFF `ispe`) saat build agar setiap <img> punya width & height eksplisit. */
+function getAvifDimensions(publicPath: string): {
+  width: number;
+  height: number;
+} {
+  try {
+    const filePath = path.resolve("public", publicPath.replace(/^\//, ""));
+    const buf = readFileSync(filePath);
+    const idx = buf.indexOf(Buffer.from("ispe"));
+    if (idx !== -1 && idx + 16 <= buf.length) {
+      return {
+        width: buf.readUInt32BE(idx + 8),
+        height: buf.readUInt32BE(idx + 12),
+      };
+    }
+  } catch {
+    // Fallback ke dimensi standar kartu 480x340
+  }
+  return { width: 480, height: 340 };
+}
+---
+
+<section id="certifications" class="scroll-mt-20 bg-card/40 py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeader
+      eyebrow="sertifikat_apresiasi"
+      title="Sertifikat & apresiasi yang sudah saya kumpulkan."
+      description="Apresiasi resmi program Vulnerability Disclosure dari pemerintah daerah dan universitas, sertifikasi keamanan, kompetisi CTF nasional, serta course terstruktur."
+    />
+
+    <!-- Filter kategori -->
+    <div class="reveal mb-8">
+      <div
+        role="group"
+        aria-label="Filter sertifikat berdasarkan kategori"
+        class="flex flex-wrap gap-2"
+      >
+        {
+          certCategories.map((cat) => (
+            <button
+              type="button"
+              data-filter={cat}
+              aria-pressed={cat === "Semua" ? "true" : "false"}
+              class="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 font-mono text-xs text-muted-foreground transition-colors duration-200 hover:border-primary/30 hover:text-foreground"
+            >
+              {cat}
+              <span class="ml-1.5 text-[10px]">{countFor(cat)}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Grid kartu sertifikat -->
+    <div id="cert-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        certifications.map((cert, i) => {
+          const hasVerifyLink = cert.verified && cert.verifyUrl !== "#";
+          const thumbUrl = cert.imageUrl ? thumbOf(cert.imageUrl) : "";
+          const thumbDims = cert.imageUrl
+            ? getAvifDimensions(thumbUrl)
+            : { width: 480, height: 340 };
+          return (
+            <article
+              class="reveal group relative flex h-full flex-col rounded-xl border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/35"
+              data-category={cert.category}
+              data-index={i}
+              hidden={i >= INITIAL_VISIBLE}
+              style={`transition-delay:${(i % 3) * 90}ms`}
+            >
+              <div class="mb-4 flex items-start justify-between gap-3">
+                <span class="flex size-11 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                  <Icon name={categoryIcon[cert.category]} />
+                </span>
+                {
+                  cert.verified && (
+                    <span class="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                      <Icon name="badge-check" class="size-3.5 text-primary" />
+                      Resmi
+                    </span>
+                  )
+                }
+              </div>
+
+              <h3 class="text-pretty text-lg font-bold leading-snug tracking-tight">
+                {cert.name}
+              </h3>
+              <p class="mt-0.5 text-sm text-muted-foreground">
+                {cert.issuer} · {cert.year}
+              </p>
+
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {cert.description}
+              </p>
+
+              {cert.imageUrl && (
+                <button
+                  type="button"
+                  class="cert-preview group/prev mt-4 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-secondary/30 text-left transition-colors duration-200 hover:border-primary/35"
+                  data-preview={cert.imageUrl}
+                  data-title={cert.name}
+                  data-issuer={`${cert.issuer} · ${cert.year}`}
+                  aria-label={`Perbesar dokumen ${cert.name}`}
+                >
+                  <img
+                    src={thumbUrl}
+                    width={thumbDims.width}
+                    height={thumbDims.height}
+                    alt={`Pratinjau dokumen ${cert.name}`}
+                    class="h-44 w-full object-cover object-top sm:h-48"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="flex items-center justify-center gap-1.5 border-t border-border py-2 font-mono text-[11px] text-muted-foreground transition-colors duration-200 group-hover/prev:text-primary">
+                    <Icon name="eye" class="size-3.5" />
+                    Klik untuk perbesar
+                  </span>
+                </button>
+              )}
+
+              <div class="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
+                <code class="truncate font-mono text-[11px] text-muted-foreground">
+                  {cert.credentialId !== "-"
+                    ? `ID: ${cert.credentialId}`
+                    : cert.issuer}
+                </code>
+                {hasVerifyLink && (
+                  <a
+                    href={cert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-11 shrink-0 items-center gap-1 px-1 text-xs font-medium text-primary transition-colors hover:text-primary/80"
+                    aria-label={`Verifikasi kredensial ${cert.name}`}
+                  >
+                    Verifikasi
+                    <Icon name="external-link" class="size-3.5" />
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Tombol tampilkan semua / ringkas pada tab Semua (menjaga scroll mobile tetap ringkas) -->
+    {
+      certifications.length > INITIAL_VISIBLE && (
+        <div id="cert-toggle-wrap" class="mt-8 flex justify-center">
+          <button
+            type="button"
+            id="cert-toggle-all"
+            aria-expanded="false"
+            aria-controls="cert-grid"
+            class="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-card px-5 py-2.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          >
+            <span id="cert-toggle-label">
+              Tampilkan semua ({certifications.length})
+            </span>
+            <Icon name="arrow-down" class="size-3.5 transition-transform" />
+          </button>
+        </div>
+      )
+    }
+
+    <!-- Empty state saat filter tidak memiliki hasil -->
+    <p
+      id="cert-empty-state"
+      hidden
+      class="mt-6 rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground"
+    >
+      Belum ada sertifikat pada kategori ini.
+    </p>
+  </div>
+</section>
+<noscript>
+  <style>
+    #cert-grid [data-category][hidden] { display: flex !important; }
+    #cert-toggle-wrap { display: none !important; }
+  </style>
+</noscript>
+
+<!-- Lightbox pratinjau dengan navigasi Sebelumnya/Berikutnya -->
+<div
+  id="cert-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cert-modal-title"
+  class="cert-modal fixed inset-0 z-100 grid place-items-center p-4 sm:p-8"
+  hidden
+>
+  <div class="cert-modal-backdrop absolute inset-0 bg-black/75" data-cert-close>
+  </div>
+
+  <figure
+    class="cert-modal-panel relative flex max-h-full w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
+  >
+    <figcaption
+      class="flex items-center justify-between gap-3 border-b border-border px-5 py-3"
+    >
+      <div class="min-w-0">
+        <p id="cert-modal-title" class="truncate text-sm font-semibold"></p>
+        <p
+          id="cert-modal-issuer"
+          class="truncate font-mono text-[11px] text-muted-foreground"
+        >
+        </p>
+      </div>
+      <button
+        type="button"
+        id="cert-modal-close"
+        data-cert-close
+        aria-label="Tutup pratinjau"
+        class="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+      >
+        <Icon name="x" class="size-4.5" />
+      </button>
+    </figcaption>
+
+    <div
+      id="cert-modal-body"
+      class="relative min-h-[40vh] overflow-y-auto bg-secondary/20 p-4 sm:p-6"
+    >
+      <img
+        id="cert-modal-img"
+        width="960"
+        height="680"
+        alt=""
+        class="mx-auto h-auto max-h-[65dvh] w-auto max-w-full rounded-md opacity-0 transition-opacity duration-300"
+        decoding="async"
+      />
+      <span
+        id="cert-modal-spinner"
+        aria-label="Memuat gambar dokumen"
+        class="absolute inset-0 grid place-items-center"
+      >
+        <span
+          class="size-7 animate-spin rounded-full border-2 border-border border-t-primary"
+        >
+        </span>
+      </span>
+      <p
+        id="cert-modal-error"
+        hidden
+        class="absolute inset-0 grid place-items-center p-6 text-center text-sm text-muted-foreground"
+      >
+        Gagal memuat pratinjau dokumen. Gunakan tautan "Buka gambar asli" di bawah.
+      </p>
+    </div>
+
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-2.5 sm:px-5"
+    >
+      <div class="flex items-center gap-1.5">
+        <button
+          type="button"
+          id="cert-modal-prev"
+          aria-label="Sertifikat sebelumnya"
+          class="inline-flex size-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:opacity-40"
+        >
+          <Icon name="chevron-left" class="size-4.5" />
+        </button>
+        <span
+          id="cert-modal-counter"
+          class="min-w-14 text-center font-mono text-xs text-muted-foreground"
+        >
+        </span>
+        <button
+          type="button"
+          id="cert-modal-next"
+          aria-label="Sertifikat berikutnya"
+          class="inline-flex size-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:opacity-40"
+        >
+          <Icon name="chevron-right" class="size-4.5" />
+        </button>
+      </div>
+
+      <a
+        id="cert-modal-open"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center gap-1 px-2 text-xs font-medium text-primary transition-colors hover:text-primary/80"
+      >
+        Buka gambar asli
+        <Icon name="external-link" class="size-3.5" />
+      </a>
+    </div>
+  </figure>
+</div>
+
+<script is:inline define:vars={{ initialVisible: INITIAL_VISIBLE }}>
+  (() => {
+    /* Filter kategori + tampilan ringkas 6 kartu awal di tab Semua */
+    const cards = Array.from(document.querySelectorAll("[data-category]"));
+    const filterButtons = Array.from(
+      document.querySelectorAll("[data-filter]")
+    );
+    const emptyState = document.getElementById("cert-empty-state");
+    const toggleWrap = document.getElementById("cert-toggle-wrap");
+    const toggleBtn = document.getElementById("cert-toggle-all");
+    const toggleLabel = document.getElementById("cert-toggle-label");
+    const toggleIcon = toggleBtn?.querySelector("svg");
+
+    let activeCategory = "Semua";
+    let showAll = false;
+
+    const applyFilter = (markVisible = false) => {
+      const matching = cards.filter(
+        (c) => activeCategory === "Semua" || c.dataset.category === activeCategory
+      );
+      const limit =
+        activeCategory === "Semua" && !showAll ? initialVisible : matching.length;
+      const visibleSet = new Set(matching.slice(0, limit));
+
+      cards.forEach((card) => {
+        const isVisible = visibleSet.has(card);
+        card.hidden = !isVisible;
+        if (isVisible && markVisible) {
+          card.setAttribute("data-visible", "true");
+        }
+      });
+
+      if (emptyState) emptyState.hidden = matching.length > 0;
+
+      if (toggleWrap && toggleBtn && toggleLabel) {
+        const shouldShowToggle =
+          activeCategory === "Semua" && matching.length > initialVisible;
+        toggleWrap.hidden = !shouldShowToggle;
+        toggleBtn.setAttribute("aria-expanded", String(showAll));
+        toggleLabel.textContent = showAll
+          ? "Tampilkan lebih sedikit"
+          : `Tampilkan semua (${matching.length})`;
+        if (toggleIcon) {
+          toggleIcon.style.transform = showAll ? "rotate(180deg)" : "";
+        }
+      }
+    };
+
+    /* Status ringkas awal sudah dirender via SSR agar nol mutasi DOM saat First Paint */
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.filter ?? "Semua";
+        filterButtons.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === btn))
+        );
+        applyFilter(true);
+      });
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        showAll = !showAll;
+        applyFilter(true);
+      });
+    }
+
+    /* Lightbox pratinjau sertifikat + navigasi Prev/Next */
+    const modal = document.getElementById("cert-modal");
+    if (!modal) return;
+
+    const img = modal.querySelector("#cert-modal-img");
+    const spinner = modal.querySelector("#cert-modal-spinner");
+    const errorEl = modal.querySelector("#cert-modal-error");
+    const titleEl = modal.querySelector("#cert-modal-title");
+    const issuerEl = modal.querySelector("#cert-modal-issuer");
+    const openLink = modal.querySelector("#cert-modal-open");
+    const closeBtn = modal.querySelector("#cert-modal-close");
+    const prevBtn = modal.querySelector("#cert-modal-prev");
+    const nextBtn = modal.querySelector("#cert-modal-next");
+    const counterEl = modal.querySelector("#cert-modal-counter");
+
+    let lastTrigger = null;
+    let gallery = [];
+    let currentIdx = 0;
+
+    const getMatchingTriggers = () =>
+      cards
+        .filter(
+          (c) => activeCategory === "Semua" || c.dataset.category === activeCategory
+        )
+        .map((c) => c.querySelector("[data-preview]"))
+        .filter((el) => el !== null);
+
+    const renderSlide = (idx) => {
+      if (!gallery.length) return;
+      currentIdx = (idx + gallery.length) % gallery.length;
+      const btn = gallery[currentIdx];
+
+      titleEl.textContent = btn.dataset.title || "";
+      issuerEl.textContent = btn.dataset.issuer || "";
+      openLink.href = btn.dataset.preview || "#";
+      img.alt = btn.dataset.title
+        ? `Dokumen lengkap: ${btn.dataset.title}`
+        : "Dokumen sertifikat";
+
+      if (counterEl) {
+        counterEl.textContent = `${currentIdx + 1} / ${gallery.length}`;
+      }
+      const single = gallery.length <= 1;
+      if (prevBtn) prevBtn.disabled = single;
+      if (nextBtn) nextBtn.disabled = single;
+
+      img.classList.add("opacity-0");
+      spinner.hidden = false;
+      errorEl.hidden = true;
+
+      img.onload = () => {
+        spinner.hidden = true;
+        errorEl.hidden = true;
+        img.classList.remove("opacity-0");
+      };
+      img.onerror = () => {
+        img.onerror = null;
+        spinner.hidden = true;
+        errorEl.hidden = false;
+      };
+      img.src = btn.dataset.preview || "";
+    };
+
+    const openModal = (btn) => {
+      lastTrigger = btn;
+      gallery = getMatchingTriggers();
+      const idx = gallery.indexOf(btn);
+      renderSlide(idx >= 0 ? idx : 0);
+
+      modal.hidden = false;
+      document.documentElement.classList.add("modal-open");
+      closeBtn.focus();
+    };
+
+    const closeModal = () => {
+      modal.hidden = true;
+      img.onload = null;
+      img.onerror = null;
+      img.removeAttribute("src");
+      spinner.hidden = true;
+      errorEl.hidden = true;
+      document.documentElement.classList.remove("modal-open");
+      if (lastTrigger && !lastTrigger.closest("[hidden]")) {
+        lastTrigger.focus();
+      }
+    };
+
+    document.querySelectorAll("[data-preview]").forEach((btn) => {
+      btn.addEventListener("click", () => openModal(btn));
+    });
+    modal.querySelectorAll("[data-cert-close]").forEach((el) => {
+      el.addEventListener("click", closeModal);
+    });
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => renderSlide(currentIdx - 1));
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => renderSlide(currentIdx + 1));
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (modal.hidden) return;
+      if (e.key === "Escape") {
+        closeModal();
+        return;
+      }
+      if (e.key === "ArrowLeft" && gallery.length > 1) {
+        e.preventDefault();
+        renderSlide(currentIdx - 1);
+        return;
+      }
+      if (e.key === "ArrowRight" && gallery.length > 1) {
+        e.preventDefault();
+        renderSlide(currentIdx + 1);
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = [closeBtn, prevBtn, nextBtn, openLink].filter(
+          (el) => el && !el.disabled && !el.hidden
+        );
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  })();
+</script>

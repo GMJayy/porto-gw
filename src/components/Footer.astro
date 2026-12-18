@@ -1,0 +1,76 @@
+---
+import Icon from "./Icon.astro";
+import { navLinks, profile, socials } from "@/data/portfolio";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-border bg-background">
+  <div
+    class="mx-auto max-w-6xl px-4 pb-[max(2.5rem,env(safe-area-inset-bottom))] py-10 sm:px-6"
+  >
+    <div
+      class="flex flex-col items-center justify-between gap-6 md:flex-row"
+    >
+      <div class="text-base font-bold tracking-tight text-foreground">
+        {profile.handle}<span class="text-primary">.</span>
+      </div>
+
+      <!-- Navigasi footer -->
+      <nav aria-label="Navigasi footer">
+        <ul class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          {
+            navLinks.map((link) => (
+              <li>
+                <a
+                  href={`#${link.id}`}
+                  class="inline-flex min-h-11 items-center text-xs text-muted-foreground transition-colors hover:text-primary"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <!-- Hak cipta -->
+      <p class="text-xs text-muted-foreground">© {year} {profile.name}</p>
+    </div>
+
+    <!-- Sosial media -->
+    <ul
+      aria-label="Media sosial"
+      class="mt-6 flex flex-wrap items-center justify-center gap-3 border-t border-border pt-6"
+    >
+      {
+        socials.map((social) => {
+          const isExternal = !social.url.startsWith("mailto:");
+          return (
+            <li>
+              <a
+                href={social.url}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                aria-label={`${social.label}: ${social.handle}`}
+                class="group flex size-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              >
+                {social.icon === "svg" && social.svgPath ? (
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="size-4 fill-current"
+                    aria-hidden="true"
+                  >
+                    <path d={social.svgPath} />
+                  </svg>
+                ) : (
+                  <Icon name="mail" class="size-4" />
+                )}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</footer>

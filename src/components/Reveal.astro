@@ -1,0 +1,21 @@
+---
+/**
+ * Reveal: pembungkus animasi scroll-reveal.
+ * Elemen dimulai tersembunyi hanya bila JS aktif (kelas .js pada <html>);
+ * tanpa JS semua konten langsung terlihat.
+ */
+interface Props {
+  class?: string;
+  /** Jeda animasi dalam ms (untuk stagger effect) */
+  delay?: number;
+}
+
+const { class: className = "", delay = 0 } = Astro.props;
+---
+
+<div
+  class={`reveal ${className}`.trim()}
+  style={delay ? `transition-delay:${delay}ms` : undefined}
+>
+  <slot />
+</div>

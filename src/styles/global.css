@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ============================================================
+   TEMA DARK: near-neutral biru-slate dengan SATU aksen azure.
+   Aturan penggunaan aksen (konsisten di seluruh situs):
+   - teks aksen     : text-primary
+   - border aksen   : border-primary/25
+   - background tint: bg-primary/10
+   Catatan: tag "Easy" pada writeup tetap hijau (warna fungsional
+   tingkat kesulitan konvensi HTB/THM, bukan aksen).
+   ============================================================ */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.145 0.008 255);
+  --foreground: oklch(0.93 0.004 255);
+  --card: oklch(0.185 0.01 255);
+  --card-foreground: oklch(0.93 0.004 255);
+  --primary: oklch(0.72 0.13 255);
+  --primary-foreground: oklch(0.14 0.02 255);
+  --secondary: oklch(0.225 0.012 255);
+  --secondary-foreground: oklch(0.9 0.005 255);
+  --muted: oklch(0.225 0.012 255);
+  --muted-foreground: oklch(0.66 0.014 255);
+  --accent: oklch(0.26 0.014 255);
+  --accent-foreground: oklch(0.9 0.005 255);
+  --destructive: oklch(0.62 0.19 25);
+  --border: oklch(0.93 0.005 255 / 9%);
+  --input: oklch(0.93 0.005 255 / 12%);
+  --ring: oklch(0.72 0.13 255 / 40%);
+}
+
+/* font-display: optional mencegah swap layout shift di tengah halaman. */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: optional;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+  /* Affordance dasar: semua kontrol interaktif aktif memakai pointer. */
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label:has(input:not(:disabled)) {
+    cursor: pointer;
+  }
+  button:disabled,
+  [role="button"]:disabled {
+    cursor: not-allowed;
+  }
+  /* Fokus keyboard yang selalu terlihat */
+  :focus-visible {
+    outline: 2px solid oklch(0.72 0.13 255);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: oklch(0.72 0.13 255 / 25%);
+    color: oklch(0.95 0.01 255);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.32 0.014 255);
+    border-radius: 8px;
+    border: 2px solid oklch(0.145 0.008 255);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.42 0.025 255);
+  }
+}
+
+/* ============================================================
+   UTILITAS CUSTOM
+   ============================================================ */
+
+/* Grid latar halus ala blueprint, aktif di tablet/desktop saja agar First Paint mobile instan */
+@media (min-width: 768px) {
+  .bg-grid {
+    background-image:
+      linear-gradient(oklch(0.72 0.13 255 / 4%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.72 0.13 255 / 4%) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+/* Garis bawah navigasi aktif */
+.nav-underline {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav-underline[data-active="true"] {
+  transform: scaleX(1);
+}
+
+/* Scroll-reveal satu kali per elemen (tanpa opacity fade agar kontras selalu >= 4.5:1) */
+.js .reveal {
+  transform: translateY(14px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .reveal[data-visible="true"] {
+  transform: translateY(0);
+}
+.js .reveal.reveal-instant {
+  transition: none;
+}
+
+/* Di mobile/perangkat sentuh: gerak lebih ringkas tanpa delay stagger agar scroll cepat tidak terasa lambat */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .js .reveal {
+    transform: translateY(8px);
+    transition: transform 0.25s ease-out;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Panel menu mobile/tablet dengan transisi ringan */
+.menu-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.22s ease-out,
+    opacity 0.2s ease-out;
+}
+.menu-panel.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.menu-panel > div {
+  overflow: hidden;
+}
+
+/* Navbar: transparan di atas, blur hanya saat scroll di desktop */
+#site-header {
+  border-bottom: 1px solid transparent;
+}
+#site-header.is-scrolled {
+  background-color: oklch(0.145 0.008 255 / 88%);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--border);
+  box-shadow: 0 1px 20px oklch(0 0 0 / 22%);
+}
+
+/* Perangkat sentuh / mobile / tablet: hindari backdrop-filter agar scroll tetap 60/120fps */
+@media (hover: none) and (pointer: coarse), (max-width: 1023px) {
+  #site-header.is-scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: oklch(0.145 0.008 255 / 97%);
+    box-shadow: 0 1px 8px oklch(0 0 0 / 20%);
+  }
+}
+
+/* Penanda section aktif pada tautan navigasi */
+a[data-nav][data-active="true"] {
+  color: oklch(0.72 0.13 255);
+}
+
+/* Filter kategori yang sedang dipilih */
+[data-filter][aria-pressed="true"] {
+  border-color: oklch(0.72 0.13 255 / 55%);
+  background-color: oklch(0.72 0.13 255 / 12%);
+  color: oklch(0.75 0.11 255);
+}
+
+/* ============================================================
+   CONTENT-VISIBILITY
+   Menunda layout+paint section bawah lipatan dengan estimasi tinggi
+   mendekati tinggi aktual agar scroll tidak melompat.
+   ============================================================ */
+#about,
+#skills,
+#certifications,
+#hall-of-fame,
+#writeups,
+#contact {
+  content-visibility: auto;
+}
+
+@media (max-width: 767px) {
+  #about {
+    contain-intrinsic-size: auto 920px;
+  }
+  #skills {
+    contain-intrinsic-size: auto 1150px;
+  }
+  #certifications {
+    contain-intrinsic-size: auto 1950px;
+  }
+  #hall-of-fame {
+    contain-intrinsic-size: auto 2550px;
+  }
+  #writeups {
+    contain-intrinsic-size: auto 840px;
+  }
+  #contact {
+    contain-intrinsic-size: auto 1220px;
+  }
+}
+
+@media (min-width: 768px) {
+  #about {
+    contain-intrinsic-size: auto 620px;
+  }
+  #skills {
+    contain-intrinsic-size: auto 740px;
+  }
+  #certifications {
+    contain-intrinsic-size: auto 980px;
+  }
+  #hall-of-fame {
+    contain-intrinsic-size: auto 1450px;
+  }
+  #writeups {
+    contain-intrinsic-size: auto 620px;
+  }
+  #contact {
+    contain-intrinsic-size: auto 680px;
+  }
+}
+
+/* Lightbox pratinjau sertifikat: kunci scroll halaman saat modal buka */
+html.modal-open {
+  overflow: hidden;
+}
+.cert-modal-panel {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.cert-modal[hidden] .cert-modal-panel {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.cert-modal:not([hidden]) .cert-modal-panel {
+  opacity: 1;
+  transform: scale(1);
+}
+.cert-modal-backdrop {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cert-modal:not([hidden]) .cert-modal-backdrop {
+  opacity: 1;
+}
+
+/* Hormati preferensi reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal,
+  .nav-underline,
+  .menu-panel,
+  .cert-modal-panel,
+  .cert-modal-backdrop {
+    transition: none;
+    animation: none;
+  }
+  .js .reveal {
+    transform: none;
+  }
+  .animate-bounce,
+  .animate-spin {
+    animation: none;
+  }
+}

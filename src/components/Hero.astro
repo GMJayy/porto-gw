@@ -1,0 +1,152 @@
+---
+import Icon from "./Icon.astro";
+import { certifications, getStats, hallOfFame, profile } from "@/data/portfolio";
+
+/* Statistik dihitung saat build tanpa JS klien. */
+const stats = getStats();
+
+/* Kartu pengakuan: fakta asli dari data hall of fame & sertifikat. */
+const vu = hallOfFame.find((e) => e.featured)!;
+const who = hallOfFame.find((e) => e.org === "WHO")!;
+const uu = hallOfFame.find((e) => e.org === "Utrecht University")!;
+const govCount = certifications.filter(
+  (c) => c.category === "VDP" && /Jombang|Jakarta|Balikpapan/.test(c.issuer)
+).length;
+
+const recognitions = [
+  { icon: "trophy", org: vu.org, detail: "Hall of Fame Coordinated VD" },
+  { icon: "globe-2", org: who.org, detail: "Vulnerability Hall of Fame (PBB)" },
+  { icon: "award", org: uu.org, detail: "Hall of Fame Responsible Disclosure (UU.nl)" },
+  {
+    icon: "landmark",
+    org: "Pemerintah RI",
+    detail: `${govCount} apresiasi VDP pemerintah daerah`,
+  },
+];
+---
+
+<section
+  id="home"
+  class="bg-grid relative flex min-h-[100svh] items-center overflow-x-clip pt-16"
+>
+  <!-- Glow radial halus hanya di tablet/desktop agar First Paint mobile bebas layer gradien penuh -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 hidden md:block bg-[radial-gradient(ellipse_55%_45%_at_50%_-10%,oklch(0.72_0.13_255/0.08),transparent_70%)]"
+  >
+  </div>
+
+  <div class="relative mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
+    <div
+      class="flex flex-col items-start gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12"
+    >
+      <!-- Kiri: perkenalan -->
+      <div class="max-w-2xl flex-1">
+        <p
+          class="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 font-mono text-xs text-muted-foreground"
+        >
+          <Icon name="map-pin" class="size-3.5 text-primary" />
+          {profile.location} · open to collab
+        </p>
+
+        <h1
+          class="text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+        >
+          {profile.name}<span class="text-primary">.</span>
+        </h1>
+
+        <p class="mt-3 font-mono text-sm text-primary sm:text-base">
+          {profile.role}
+        </p>
+
+        <p class="mt-5 max-w-xl text-pretty leading-relaxed text-muted-foreground sm:mt-6">
+          {profile.tagline}
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+          <a
+            href="#certifications"
+            class="inline-flex min-h-11 items-center rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:px-6"
+          >
+            Lihat Sertifikasi
+          </a>
+          <a
+            href="#writeups"
+            class="inline-flex min-h-11 items-center rounded-md border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary sm:px-6"
+          >
+            Baca Writeups
+          </a>
+          <a
+            href={profile.cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Lihat CV di tab baru"
+            class="inline-flex min-h-11 items-center gap-2 rounded-md border border-primary/30 bg-primary/10 px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary/20 sm:px-6"
+          >
+            <Icon name="eye" class="size-4" />
+            Lihat CV
+          </a>
+        </div>
+      </div>
+
+      <!-- Kanan: kartu pengakuan nyata -->
+      <div class="w-full max-w-md flex-1 lg:max-w-md">
+        <div class="rounded-xl border border-border bg-card">
+          <div
+            class="flex items-center justify-between border-b border-border px-5 py-3.5"
+          >
+            <p class="text-sm font-semibold">Pengakuan &amp; Apresiasi</p>
+            <span
+              class="rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+            >
+              TERVERIFIKASI
+            </span>
+          </div>
+          <ul class="divide-y divide-border">
+            {
+              recognitions.map((r) => (
+                <li class="flex items-center gap-3 px-5 py-3.5">
+                  <span class="flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                    <Icon name={r.icon} class="size-4.5" />
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-medium">{r.org}</p>
+                    <p class="truncate text-xs text-muted-foreground">
+                      {r.detail}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <a
+            href="#hall-of-fame"
+            class="group flex min-h-11 items-center justify-between border-t border-border px-5 py-3.5 text-xs text-primary transition-colors hover:text-primary/80"
+          >
+            Lihat semua pengakuan
+            <Icon
+              name="arrow-down"
+              class="size-3.5 transition-transform group-hover:translate-y-0.5"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistik -->
+    <dl class="mt-12 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-4 md:grid-cols-4">
+      {
+        stats.map((s) => (
+          <div class="rounded-lg border border-border bg-card p-4 text-center transition-colors hover:border-primary/30">
+            <dd class="font-mono text-2xl font-bold text-primary sm:text-3xl">
+              {s.value}
+            </dd>
+            <dt class="mt-1 text-xs text-muted-foreground sm:text-sm">
+              {s.label}
+            </dt>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
