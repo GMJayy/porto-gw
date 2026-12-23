@@ -53,6 +53,7 @@ const canonicalUrl = locale === "en" ? `${SITE_URL}/en/` : `${SITE_URL}/`;
     <link rel="alternate" hreflang="id" href={`${SITE_URL}/`} />
     <link rel="alternate" hreflang="en" href={`${SITE_URL}/en/`} />
     <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
+    <link rel="prefetch" href={locale === "en" ? "/?lang=id" : "/en/"} />
     <meta name="theme-color" content="#0d1017" />
     <meta name="color-scheme" content="dark" />
     <meta name="generator" content={Astro.generator} />
@@ -105,6 +106,13 @@ const canonicalUrl = locale === "en" ? `${SITE_URL}/en/` : `${SITE_URL}/`;
       if ("IntersectionObserver" in window) {
         document.documentElement.classList.add("js");
       }
+      try {
+        const savedY = sessionStorage.getItem("langScrollY");
+        if (savedY !== null) {
+          sessionStorage.removeItem("langScrollY");
+          document.documentElement.dataset.langRestored = savedY;
+        }
+      } catch {}
     </script>
   </head>
   <body class="bg-background font-sans text-foreground antialiased">
@@ -128,7 +136,11 @@ const canonicalUrl = locale === "en" ? `${SITE_URL}/en/` : `${SITE_URL}/`;
 
       const isMobileOrCoarse =
         window.matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)").matches;
-      if (isMobileOrCoarse) {
+      const restoredY = document.documentElement.dataset.langRestored;
+      if (restoredY !== undefined) {
+        showAllInstant();
+        window.scrollTo({ top: Number(restoredY) || 0, behavior: "instant" });
+      } else if (isMobileOrCoarse) {
         els.forEach(show);
       } else {
         try {

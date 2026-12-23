@@ -11,8 +11,7 @@ interface Props {
 const { locale = "id" } = Astro.props;
 const { disclosures, ui } = getPortfolioData(locale);
 
-const featured = disclosures.find((e) => e.featured);
-const hofRest = disclosures.filter((e) => !e.featured && e.kind === "hall-of-fame");
+const hofEntries = disclosures.filter((e) => e.kind === "hall-of-fame");
 const vdpCerts = disclosures.filter((e) => e.kind === "vdp-certificate");
 ---
 
@@ -24,61 +23,27 @@ const vdpCerts = disclosures.filter((e) => e.kind === "vdp-certificate");
       description={ui.disclosuresDesc}
     />
 
-    <!-- Tier 1: Hall of Fame Internasional (asimetris 6 + 3 + 3) -->
-    <div class="mb-12 grid grid-cols-1 gap-5 md:grid-cols-12">
+    <!-- Tier 1: Hall of Fame Internasional (3 kartu simetris) -->
+    <div class="mb-12 grid grid-cols-1 gap-5 md:grid-cols-3">
       {
-        featured && (
-          <Reveal class="md:col-span-6">
+        hofEntries.map((entry) => (
+          <Reveal>
             <article class="flex h-full flex-col justify-between rounded-[2px] border border-border bg-card p-6 transition-colors hover:border-primary/40">
               <div>
                 <div class="mb-4 flex items-center justify-between gap-2">
-                  <span class="text-xs font-medium text-primary">{featured.badge}</span>
-                  <span class="font-mono text-xs text-muted-foreground">
-                    {featured.country} · {featured.year}
+                  <span class="font-mono text-[11px] font-medium text-primary">
+                    {entry.badge}
                   </span>
-                </div>
-                <h3 class="text-xl font-semibold text-foreground">{featured.org}</h3>
-                <p class="mt-1 text-sm text-muted-foreground">{featured.detail}</p>
-                <p class="mt-4 text-sm leading-relaxed text-foreground/90">
-                  {featured.description}
-                </p>
-                {featured.quote && (
-                  <blockquote class="mt-4 border-l-2 border-primary/60 pl-3.5 text-xs italic leading-relaxed text-muted-foreground">
-                    &ldquo;{featured.quote.text}&rdquo;
-                    <span class="mt-1 block not-italic text-foreground/80">
-                      {featured.quote.source}
-                    </span>
-                  </blockquote>
-                )}
-              </div>
-              <div class="mt-6 border-t border-border pt-4">
-                <a
-                  href={featured.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex min-h-9 items-center text-sm font-medium text-primary underline-offset-4 hover:underline"
-                >
-                  {ui.viewOfficialPage}
-                </a>
-              </div>
-            </article>
-          </Reveal>
-        )
-      }
-
-      {
-        hofRest.map((entry) => (
-          <Reveal class="md:col-span-3">
-            <article class="flex h-full flex-col justify-between rounded-[2px] border border-border bg-card p-6 transition-colors hover:border-primary/40">
-              <div>
-                <div class="mb-4 flex items-center justify-between gap-2">
-                  <span class="text-xs font-medium text-primary">{entry.badge}</span>
                   <span class="font-mono text-xs text-muted-foreground">
                     {entry.country} · {entry.year}
                   </span>
                 </div>
-                <h3 class="text-lg font-semibold text-foreground">{entry.org}</h3>
-                <p class="mt-1 text-xs text-muted-foreground">{entry.detail}</p>
+                <h3 class="text-lg font-semibold tracking-tight text-foreground">
+                  {entry.org}
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  {entry.detail}
+                </p>
                 <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
                   {entry.description}
                 </p>
@@ -89,9 +54,9 @@ const vdpCerts = disclosures.filter((e) => e.kind === "vdp-certificate");
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${ui.openRecognitionAria} ${entry.org}`}
-                  class="inline-flex min-h-9 items-center text-sm text-primary underline-offset-4 hover:underline"
+                  class="inline-flex min-h-9 items-center text-sm font-medium text-primary underline-offset-4 hover:underline"
                 >
-                  {ui.openLink}
+                  {ui.viewOfficialPage}
                 </a>
               </div>
             </article>

@@ -174,10 +174,6 @@ export function getPortfolioData(locale: Locale) {
         ? "Listed on VU Amsterdam's official Hall of Fame as a vulnerability discoverer for Coordinated Vulnerability Disclosure contributions."
         : "Nama saya tercantum dalam Hall of Fame resmi VU Amsterdam sebagai vulnerability discoverer atas kontribusi Coordinated Vulnerability Disclosure.",
       featured: true,
-      quote: {
-        text: "If you wish, we will mention your name as a vulnerability discoverer in our hall of fame.",
-        source: "VU Amsterdam, CVD Policy",
-      },
     },
     {
       org: "WHO",

@@ -187,11 +187,18 @@ const isEn = locale === "en";
 
     /* Simpan pilihan bahasa manual ke cookie agar rule geo-redirect Cloudflare tidak menimpa pilihan user */
     document.querySelectorAll("[data-lang-switch]").forEach((el) => {
-      el.addEventListener("click", () => {
+      el.addEventListener("click", (e) => {
+        if (el.getAttribute("aria-current") === "page") {
+          e.preventDefault();
+          return;
+        }
         const lang = el.getAttribute("data-lang-switch");
         if (lang) {
           document.cookie = `lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
         }
+        try {
+          sessionStorage.setItem("langScrollY", String(window.scrollY));
+        } catch {}
       });
     });
 
