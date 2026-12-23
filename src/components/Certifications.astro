@@ -30,7 +30,7 @@ const countFor = (cat: string) =>
 const INITIAL_VISIBLE = 6;
 ---
 
-<section id="certifications" class="scroll-mt-20 py-16 sm:py-24">
+<section id="certifications" class="scroll-mt-20 border-t border-border py-16 sm:py-20">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHeader
       eyebrow={ui.certsEyebrow}
@@ -51,7 +51,7 @@ const INITIAL_VISIBLE = 6;
               type="button"
               data-filter={cat}
               aria-pressed={cat === "Semua" ? "true" : "false"}
-              class="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 font-mono text-xs text-muted-foreground transition-colors duration-200 hover:border-primary/30 hover:text-foreground"
+              class="inline-flex min-h-11 items-center rounded-[2px] border border-border bg-card px-4 font-mono text-xs text-muted-foreground transition-colors duration-200 hover:border-primary/30 hover:text-foreground"
             >
               {categoryLabels[cat]}
               <span class="ml-1.5 text-[10px]">{countFor(cat)}</span>
@@ -76,24 +76,19 @@ const INITIAL_VISIBLE = 6;
             : { width: 480, height: 340 };
           return (
             <article
-              class="reveal group relative flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors duration-300 hover:border-primary/35"
+              class="reveal group relative flex h-full flex-col rounded-[2px] border border-border bg-card p-5 transition-colors duration-300 hover:border-primary/35"
               data-category={cert.category}
               data-index={i}
               hidden={i >= INITIAL_VISIBLE}
               style={`transition-delay:${(i % 3) * 80}ms`}
             >
-              <div class="mb-3 flex items-start justify-between gap-3">
-                <span class="flex size-10 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-                  <Icon name={categoryIcon[cert.category]} class="size-4.5" />
+              <div class="mb-2.5 flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wide text-primary">
+                  {categoryLabels[cert.category]}
                 </span>
-                {
-                  cert.verified && (
-                    <span class="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                      <Icon name="badge-check" class="size-3.5 text-primary" />
-                      {ui.verifiedLabel}
-                    </span>
-                  )
-                }
+                <span class="font-mono text-[11px] text-muted-foreground">
+                  {cert.year}
+                </span>
               </div>
 
               <h3 class="text-pretty text-base font-bold leading-snug tracking-tight">
@@ -110,7 +105,7 @@ const INITIAL_VISIBLE = 6;
               {cert.imageUrl && (
                 <button
                   type="button"
-                  class="cert-preview group/prev mt-3.5 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-secondary/30 text-left transition-colors duration-200 hover:border-primary/35"
+                  class="cert-preview group/prev mt-3.5 block w-full cursor-zoom-in overflow-hidden rounded-[2px] border border-border bg-secondary/30 text-left transition-colors duration-200 hover:border-primary/35"
                   data-preview={cert.imageUrl}
                   data-title={cert.name}
                   data-issuer={`${cert.issuer} · ${cert.year}`}
@@ -165,7 +160,7 @@ const INITIAL_VISIBLE = 6;
             id="cert-toggle-all"
             aria-expanded="false"
             aria-controls="cert-grid"
-            class="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-card px-5 py-2.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+            class="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-border bg-card px-5 py-2.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
           >
             <span id="cert-toggle-label">
               {ui.showAllPrefix} ({certifications.length})
@@ -179,7 +174,7 @@ const INITIAL_VISIBLE = 6;
     <p
       id="cert-empty-state"
       hidden
-      class="mt-6 rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground"
+      class="mt-6 rounded-[2px] border border-border bg-card p-6 text-center text-sm text-muted-foreground"
     >
       {ui.emptyCerts}
     </p>
@@ -205,7 +200,7 @@ const INITIAL_VISIBLE = 6;
   </div>
 
   <figure
-    class="cert-modal-panel relative flex max-h-full w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
+    class="cert-modal-panel relative flex max-h-full w-full max-w-3xl flex-col overflow-hidden rounded-[2px] border border-border bg-card shadow-2xl"
   >
     <figcaption
       class="flex items-center justify-between gap-3 border-b border-border px-5 py-3"
@@ -223,7 +218,7 @@ const INITIAL_VISIBLE = 6;
         id="cert-modal-close"
         data-cert-close
         aria-label={ui.modalCloseAria}
-        class="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+        class="inline-flex size-11 shrink-0 items-center justify-center rounded-[2px] border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
       >
         <Icon name="x" class="size-4.5" />
       </button>
@@ -238,7 +233,7 @@ const INITIAL_VISIBLE = 6;
         width="960"
         height="680"
         alt=""
-        class="mx-auto h-auto max-h-[65dvh] w-auto max-w-full rounded-md opacity-0 transition-opacity duration-300"
+        class="mx-auto h-auto max-h-[65dvh] w-auto max-w-full rounded-[2px] opacity-0 transition-opacity duration-300"
         decoding="async"
       />
       <span
@@ -268,7 +263,7 @@ const INITIAL_VISIBLE = 6;
           type="button"
           id="cert-modal-prev"
           aria-label={ui.modalPrevAria}
-          class="inline-flex size-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:opacity-40"
+          class="inline-flex size-11 items-center justify-center rounded-[2px] border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:opacity-40"
         >
           <Icon name="chevron-left" class="size-4.5" />
         </button>
@@ -281,7 +276,7 @@ const INITIAL_VISIBLE = 6;
           type="button"
           id="cert-modal-next"
           aria-label={ui.modalNextAria}
-          class="inline-flex size-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:opacity-40"
+          class="inline-flex size-11 items-center justify-center rounded-[2px] border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:opacity-40"
         >
           <Icon name="chevron-right" class="size-4.5" />
         </button>

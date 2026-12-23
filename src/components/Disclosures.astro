@@ -1,5 +1,4 @@
 ---
-import Icon from "./Icon.astro";
 import Reveal from "./Reveal.astro";
 import SectionHeader from "./SectionHeader.astro";
 import { getPortfolioData, type Locale } from "@/data/portfolio";
@@ -17,7 +16,7 @@ const hofRest = disclosures.filter((e) => !e.featured && e.kind === "hall-of-fam
 const vdpCerts = disclosures.filter((e) => e.kind === "vdp-certificate");
 ---
 
-<section id="disclosures" class="scroll-mt-20 bg-card/40 py-16 sm:py-24">
+<section id="disclosures" class="scroll-mt-20 border-t border-border py-16 sm:py-20">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHeader
       eyebrow={ui.disclosuresEyebrow}
@@ -25,102 +24,74 @@ const vdpCerts = disclosures.filter((e) => e.kind === "vdp-certificate");
       description={ui.disclosuresDesc}
     />
 
-    <!-- Blok 1: Hall of Fame Internasional (2x2 seimbang: 1 featured + 2 kartu kanan) -->
-    <div class="grid gap-5 md:grid-cols-2">
+    <!-- Tier 1: Hall of Fame Internasional (asimetris 6 + 3 + 3) -->
+    <div class="mb-12 grid grid-cols-1 gap-5 md:grid-cols-12">
       {
         featured && (
-          <Reveal class="md:row-span-2">
-            <a
-              href={featured.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-primary/25 bg-card p-7 transition-colors duration-300 hover:border-primary/45 sm:p-8"
-            >
-              <div class="mb-6 flex items-center justify-between gap-3">
-                <span class="inline-flex size-14 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
-                  <Icon name="trophy" class="size-7" />
-                </span>
-                <span class="rounded-full border border-primary/30 px-3 py-1 font-mono text-[11px] text-primary">
-                  {featured.badge}
-                </span>
-              </div>
-
-              <h3 class="text-2xl font-bold tracking-tight">{featured.org}</h3>
-              <p class="mt-1 font-mono text-xs text-primary">
-                {featured.detail}
-              </p>
-
-              <p class="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {featured.description}
-              </p>
-
-              {featured.quote && (
-                <blockquote class="my-6 rounded-lg border-l-2 border-primary/50 bg-secondary/40 p-4 font-mono text-xs italic leading-relaxed text-muted-foreground">
-                  &ldquo;{featured.quote.text}&rdquo;
-                  <span class="mt-2 block not-italic text-primary">
-                    {featured.quote.source}
+          <Reveal class="md:col-span-6">
+            <article class="flex h-full flex-col justify-between rounded-[2px] border border-border bg-card p-6 transition-colors hover:border-primary/40">
+              <div>
+                <div class="mb-4 flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-primary">{featured.badge}</span>
+                  <span class="font-mono text-xs text-muted-foreground">
+                    {featured.country} · {featured.year}
                   </span>
-                </blockquote>
-              )}
-
-              <div class="flex items-center justify-between border-t border-border pt-4">
-                <span class="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <Icon name="globe-2" class="size-3.5" />
-                  {featured.country} · {featured.year}
-                </span>
-                <span class="inline-flex items-center gap-1 font-mono text-xs text-primary">
-                  {ui.viewOfficialPage}
-                  <Icon name="external-link" class="size-3.5" />
-                </span>
+                </div>
+                <h3 class="text-xl font-semibold text-foreground">{featured.org}</h3>
+                <p class="mt-1 text-sm text-muted-foreground">{featured.detail}</p>
+                <p class="mt-4 text-sm leading-relaxed text-foreground/90">
+                  {featured.description}
+                </p>
+                {featured.quote && (
+                  <blockquote class="mt-4 border-l-2 border-primary/60 pl-3.5 text-xs italic leading-relaxed text-muted-foreground">
+                    &ldquo;{featured.quote.text}&rdquo;
+                    <span class="mt-1 block not-italic text-foreground/80">
+                      {featured.quote.source}
+                    </span>
+                  </blockquote>
+                )}
               </div>
-            </a>
+              <div class="mt-6 border-t border-border pt-4">
+                <a
+                  href={featured.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-9 items-center text-sm font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  {ui.viewOfficialPage}
+                </a>
+              </div>
+            </article>
           </Reveal>
         )
       }
 
       {
         hofRest.map((entry) => (
-          <Reveal>
-            <article class="group flex h-full flex-col rounded-xl border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/35">
-              <div class="mb-4 flex items-center justify-between gap-3">
-                <span class="flex size-11 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-                  <Icon name="globe-2" />
-                </span>
-                <span class="rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-                  {entry.badge}
-                </span>
+          <Reveal class="md:col-span-3">
+            <article class="flex h-full flex-col justify-between rounded-[2px] border border-border bg-card p-6 transition-colors hover:border-primary/40">
+              <div>
+                <div class="mb-4 flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-primary">{entry.badge}</span>
+                  <span class="font-mono text-xs text-muted-foreground">
+                    {entry.country} · {entry.year}
+                  </span>
+                </div>
+                <h3 class="text-lg font-semibold text-foreground">{entry.org}</h3>
+                <p class="mt-1 text-xs text-muted-foreground">{entry.detail}</p>
+                <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  {entry.description}
+                </p>
               </div>
-
-              <h3 class="text-lg font-bold tracking-tight">
+              <div class="mt-6 border-t border-border pt-4">
                 <a
                   href={entry.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="transition-colors hover:text-primary"
-                >
-                  {entry.org}
-                </a>
-              </h3>
-              <p class="mt-0.5 text-sm text-muted-foreground">{entry.detail}</p>
-
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {entry.description}
-              </p>
-
-              <div class="mt-5 flex items-center justify-between border-t border-border pt-4">
-                <span class="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <Icon name="globe-2" class="size-3.5" />
-                  {entry.country} · {entry.year}
-                </span>
-                <a
-                  href={entry.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex min-h-11 items-center gap-1 px-1 font-mono text-xs text-primary transition-colors hover:text-primary/80"
                   aria-label={`${ui.openRecognitionAria} ${entry.org}`}
+                  class="inline-flex min-h-9 items-center text-sm text-primary underline-offset-4 hover:underline"
                 >
                   {ui.openLink}
-                  <Icon name="external-link" class="size-3.5" />
                 </a>
               </div>
             </article>
@@ -129,12 +100,16 @@ const vdpCerts = disclosures.filter((e) => e.kind === "vdp-certificate");
       }
     </div>
 
-    <!-- Blok 2: Sertifikat Apresiasi VDP Resmi (UiO-CERT + 3 Pemda RI dalam grid 2x2 seimbang) -->
-    <div class="mt-10">
-      <p class="mb-4 font-mono text-xs uppercase tracking-wider text-muted-foreground">
-        {ui.disclosuresSubheading}
-      </p>
-      <div class="grid gap-5 md:grid-cols-2" data-lightbox-group="disclosures">
+    <!-- Tier 2: Sertifikat Apresiasi VDP Resmi (2x2 horizontal) -->
+    <div class="pt-4">
+      <div class="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-4">
+        <h3 class="text-base font-semibold text-foreground">
+          {ui.disclosuresSubheading}
+        </h3>
+        <span class="font-mono text-xs text-muted-foreground">{vdpCerts.length}</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2" data-lightbox-group="disclosures">
         {
           vdpCerts.map((entry) => {
             const thumbUrl = entry.imageUrl ? thumbOf(entry.imageUrl) : "";
@@ -143,30 +118,26 @@ const vdpCerts = disclosures.filter((e) => e.kind === "vdp-certificate");
               : { width: 480, height: 340 };
             return (
               <Reveal>
-                <article class="group flex h-full flex-col rounded-xl border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/35">
-                  <div class="mb-4 flex items-center justify-between gap-3">
-                    <span class="flex size-10 items-center justify-center rounded-lg border border-border bg-secondary/60 text-primary">
-                      <Icon name="radar" class="size-4.5" />
-                    </span>
-                    <span class="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-                      <Icon name="badge-check" class="size-3 text-primary" />
-                      {entry.badge}
-                    </span>
+                <article class="flex h-full items-start justify-between gap-4 rounded-[2px] border border-border bg-card p-5 transition-colors hover:border-primary/40">
+                  <div class="min-w-0">
+                    <span class="font-mono text-[11px] text-primary">{entry.badge}</span>
+                    <h4 class="mt-1 text-base font-semibold text-foreground">{entry.org}</h4>
+                    <p class="mt-0.5 text-xs text-muted-foreground">
+                      {entry.detail} · {entry.country} · {entry.year}
+                    </p>
+                    <p class="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                      {entry.description}
+                    </p>
+                    {entry.credentialId && entry.credentialId !== "-" && (
+                      <p class="mt-3 truncate font-mono text-[11px] text-foreground/80">
+                        ID: {entry.credentialId}
+                      </p>
+                    )}
                   </div>
-
-                  <h3 class="text-lg font-bold tracking-tight">{entry.org}</h3>
-                  <p class="mt-0.5 text-sm text-muted-foreground">
-                    {entry.detail} · {entry.country} · {entry.year}
-                  </p>
-
-                  <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {entry.description}
-                  </p>
-
                   {entry.imageUrl && (
                     <button
                       type="button"
-                      class="cert-preview group/prev mt-4 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-secondary/30 text-left transition-colors duration-200 hover:border-primary/35"
+                      class="cert-preview h-20 w-24 shrink-0 cursor-zoom-in overflow-hidden rounded-[2px] border border-border bg-secondary/30 transition-colors hover:border-primary/60 sm:h-24 sm:w-28"
                       data-preview={entry.imageUrl}
                       data-title={entry.org}
                       data-issuer={`${entry.detail} · ${entry.year}`}
@@ -177,23 +148,11 @@ const vdpCerts = disclosures.filter((e) => e.kind === "vdp-certificate");
                         width={thumbDims.width}
                         height={thumbDims.height}
                         alt={`${ui.previewAlt} ${entry.org}`}
-                        class="h-44 w-full object-cover object-top sm:h-48"
+                        class="h-full w-full object-cover object-top"
                         loading="lazy"
                         decoding="async"
                       />
-                      <span class="flex items-center justify-center gap-1.5 border-t border-border py-2 font-mono text-[11px] text-muted-foreground transition-colors duration-200 group-hover/prev:text-primary">
-                        <Icon name="eye" class="size-3.5" />
-                        {ui.clickToZoom}
-                      </span>
                     </button>
-                  )}
-
-                  {entry.credentialId && entry.credentialId !== "-" && (
-                    <div class="mt-4 border-t border-border pt-3">
-                      <code class="block truncate font-mono text-[11px] text-muted-foreground">
-                        ID: {entry.credentialId}
-                      </code>
-                    </div>
                   )}
                 </article>
               </Reveal>

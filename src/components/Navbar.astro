@@ -17,7 +17,7 @@ const isEn = locale === "en";
 >
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
   >
     {ui.skipToContent}
   </a>
@@ -50,7 +50,7 @@ const isEn = locale === "en";
             <a
               href={`#${link.id}`}
               data-nav={link.id}
-              class="group relative rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              class="group relative rounded-[2px] px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
               <span
@@ -67,7 +67,7 @@ const isEn = locale === "en";
           download={profile.cvFileName}
           aria-label={ui.downloadCv}
           title={ui.downloadCv}
-          class="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          class="inline-flex items-center gap-1.5 rounded-[2px] border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
         >
           <Icon name="download" class="size-4" />
           <span>{ui.downloadShort}</span>
@@ -76,7 +76,7 @@ const isEn = locale === "en";
       <li class="ml-1.5">
         <a
           href={`mailto:${profile.email}`}
-          class="rounded-md border border-primary/30 bg-primary/10 px-3.5 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
+          class="rounded-[2px] border border-primary/30 bg-primary/10 px-3.5 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
         >
           {ui.contactMe}
         </a>
@@ -88,7 +88,7 @@ const isEn = locale === "en";
       <div
         role="group"
         aria-label={ui.langSwitchLabel}
-        class="inline-flex items-center rounded-md border border-border bg-card/80 p-0.5 font-mono text-xs"
+        class="inline-flex items-center rounded-[2px] border border-border bg-card/80 p-0.5 font-mono text-xs"
       >
         <a
           href="/?lang=id"
@@ -125,7 +125,7 @@ const isEn = locale === "en";
         aria-label={ui.openMenu}
         data-label-open={ui.openMenu}
         data-label-close={ui.closeMenu}
-        class="inline-flex size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:hidden"
+        class="inline-flex size-11 items-center justify-center rounded-[2px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:hidden"
       >
         <Icon name="menu" class="size-5 icon-menu" />
         <Icon name="x" class="hidden size-5 icon-close" />
@@ -147,7 +147,7 @@ const isEn = locale === "en";
               <a
                 href={`#${link.id}`}
                 data-nav={link.id}
-                class="flex min-h-11 w-full items-center rounded-md px-3 py-2.5 text-left text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                class="flex min-h-11 w-full items-center rounded-[2px] px-3 py-2.5 text-left text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
                 {link.label}
               </a>
@@ -158,7 +158,7 @@ const isEn = locale === "en";
           <a
             href={profile.cvUrl}
             download={profile.cvFileName}
-            class="flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary/30 bg-primary/10 px-3 py-2.5 text-center text-sm font-medium text-primary transition-colors hover:bg-primary/20"
+            class="flex min-h-11 items-center justify-center gap-2 rounded-[2px] border border-primary/30 bg-primary/10 px-3 py-2.5 text-center text-sm font-medium text-primary transition-colors hover:bg-primary/20"
           >
             <Icon name="download" class="size-4" />
             {ui.downloadCv}
@@ -167,7 +167,7 @@ const isEn = locale === "en";
         <li>
           <a
             href={`mailto:${profile.email}`}
-            class="flex min-h-11 items-center justify-center rounded-md border border-primary/30 bg-primary/10 px-3 py-2.5 text-center text-sm font-medium text-primary transition-colors hover:bg-primary/20"
+            class="flex min-h-11 items-center justify-center rounded-[2px] border border-primary/30 bg-primary/10 px-3 py-2.5 text-center text-sm font-medium text-primary transition-colors hover:bg-primary/20"
           >
             {ui.contactMe}
           </a>

@@ -1,6 +1,5 @@
 ---
 import Reveal from "./Reveal.astro";
-import SectionHeader from "./SectionHeader.astro";
 import { getPortfolioData, type Locale } from "@/data/portfolio";
 
 interface Props {
@@ -26,40 +25,42 @@ function splitBio(paragraph: string) {
 }
 ---
 
-<section id="about" class="scroll-mt-20 py-16 sm:py-24">
+<section id="about" class="scroll-mt-20 border-t border-border py-16 sm:py-20">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <SectionHeader
-      eyebrow={ui.aboutEyebrow}
-      title={ui.aboutTitle}
-      description={ui.aboutDesc}
-    />
-
     <Reveal>
-      <div
-        class="space-y-4 rounded-xl border border-border bg-card p-6 leading-relaxed text-muted-foreground sm:p-8"
-      >
-        {
-          profile.bio.map((paragraph, i) => (
-            <p>
-              {i === 0 ? (
-                <span class="float-left mr-3 mt-1 font-mono text-5xl font-bold leading-none text-primary">
-                  {paragraph.charAt(0)}
-                </span>
-              ) : null}
-              {i === 0
-                ? paragraph.slice(1)
-                : splitBio(paragraph).map((part) =>
-                    part.highlight ? (
-                      <strong class="font-bold text-foreground">
-                        {part.text}
-                      </strong>
-                    ) : (
-                      part.text
-                    ),
-                  )}
-            </p>
-          ))
-        }
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-4">
+          <p class="mb-3 text-xs font-medium tracking-wide text-primary">
+            {ui.aboutEyebrow}
+          </p>
+          <h2 class="text-balance text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
+            {ui.aboutTitle}
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+            {ui.aboutDesc}
+          </p>
+        </div>
+
+        <div class="max-w-[65ch] space-y-5 text-base leading-relaxed text-muted-foreground lg:col-span-8">
+          {
+            profile.bio.map((paragraph) => (
+              <p>
+                {splitBio(paragraph).map((part) =>
+                  part.highlight ? (
+                    <strong class="font-semibold text-foreground">
+                      {part.text}
+                    </strong>
+                  ) : (
+                    part.text
+                  ),
+                )}
+              </p>
+            ))
+          }
+          <div class="flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-4 font-mono text-xs text-foreground">
+            {profile.bioHighlights.map((org) => <span>{org}</span>)}
+          </div>
+        </div>
       </div>
     </Reveal>
   </div>

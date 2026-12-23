@@ -500,7 +500,7 @@ export function getPortfolioData(locale: Locale) {
     },
     {
       value: String(writeups.length),
-      label: isEn ? "Public Writeups" : "Writeup Publik",
+      label: isEn ? (writeups.length === 1 ? "Public Writeup" : "Public Writeups") : "Writeup Publik",
     },
     {
       value: String(profile.age),
@@ -544,11 +544,11 @@ export function getPortfolioData(locale: Locale) {
         heroCardBadge: "VERIFIED",
         heroCardLink: "Explore all disclosures",
         heroGovDetail: "3 regional gov. VDP awards + UiO-CERT",
-        aboutEyebrow: "about_me",
-        aboutTitle: "Security is not a product, it is a process.",
+        aboutEyebrow: "About Me",
+        aboutTitle: "Research grounded in real targets, reported responsibly.",
         aboutDesc:
           "My journey, research workflow, and core principles as an independent security researcher.",
-        disclosuresEyebrow: "verified_disclosures",
+        disclosuresEyebrow: "Verified Disclosures",
         disclosuresTitle: "Verified Disclosures & Impact.",
         disclosuresDesc:
           "All official Vulnerability Disclosure recognitions in one place: international Hall of Fame listings (VU Amsterdam, WHO, Utrecht University) alongside official VDP certificates from UiO-CERT and Indonesian government agencies.",
@@ -556,7 +556,7 @@ export function getPortfolioData(locale: Locale) {
         viewOfficialPage: "View official page",
         openLink: "Open",
         openRecognitionAria: "Open recognition page for",
-        certsEyebrow: "certifications_courses",
+        certsEyebrow: "Certifications & Courses",
         certsTitle: "Certifications, competitions & courses.",
         certsDesc:
           "Structured technical foundations from industry credentials, national CTF competitions, and hands-on cybersecurity courses.",
@@ -578,11 +578,11 @@ export function getPortfolioData(locale: Locale) {
         modalNextAria: "Next document",
         modalOpenOriginal: "Open original image",
         modalFullDocAlt: "Full document",
-        skillsEyebrow: "skills",
+        skillsEyebrow: "Skills",
         skillsTitle: "Field-tested technical stack.",
         skillsDesc:
           "Built through structured training and proven on live targets across government and international Vulnerability Disclosure Programs.",
-        writeupsEyebrow: "medium_writeups",
+        writeupsEyebrow: "Medium Writeups",
         writeupsTitle: "Security research writeups on Medium.",
         writeupsDesc:
           "VDP and vulnerability research writeups, including public CVE reproductions against VDP targets, focused on root cause, impact, and remediation.",
@@ -591,7 +591,7 @@ export function getPortfolioData(locale: Locale) {
         mediumFollowText:
           "More writeups are in progress. Follow my Medium profile for upcoming security research.",
         mediumProfileAria: "Open all articles on Medium profile",
-        contactEyebrow: "contact",
+        contactEyebrow: "Contact",
         contactTitle: "Want to discuss, collaborate, or say hello?",
         contactDesc:
           "I am open to security discussions, research collaborations, or responsible disclosure coordination. Feel free to reach out.",
@@ -622,11 +622,11 @@ export function getPortfolioData(locale: Locale) {
         heroCardBadge: "TERVERIFIKASI",
         heroCardLink: "Lihat semua disclosure",
         heroGovDetail: "3 apresiasi VDP pemda RI + UiO-CERT",
-        aboutEyebrow: "tentang_saya",
-        aboutTitle: "Keamanan bukan produk, melainkan proses.",
+        aboutEyebrow: "Tentang Saya",
+        aboutTitle: "Riset berbasis target nyata, dilaporkan secara bertanggung jawab.",
         aboutDesc:
           "Perjalanan, filosofi kerja, dan nilai yang saya pegang sebagai security researcher.",
-        disclosuresEyebrow: "verified_disclosures",
+        disclosuresEyebrow: "Disclosure Resmi",
         disclosuresTitle: "Verified Disclosures & Impact.",
         disclosuresDesc:
           "Seluruh pengakuan resmi Vulnerability Disclosure dalam satu tempat: daftar Hall of Fame internasional (VU Amsterdam, WHO, Utrecht University) beserta sertifikat apresiasi VDP resmi dari UiO-CERT dan instansi pemerintah RI.",
@@ -634,7 +634,7 @@ export function getPortfolioData(locale: Locale) {
         viewOfficialPage: "Lihat halaman resmi",
         openLink: "Buka",
         openRecognitionAria: "Buka halaman pengakuan",
-        certsEyebrow: "sertifikasi_kursus",
+        certsEyebrow: "Sertifikasi & Kursus",
         certsTitle: "Sertifikasi, kompetisi & kursus.",
         certsDesc:
           "Fondasi teknis terstruktur dari sertifikasi keamanan, kompetisi CTF nasional, serta course praktik cybersecurity.",
@@ -656,11 +656,11 @@ export function getPortfolioData(locale: Locale) {
         modalNextAria: "Dokumen berikutnya",
         modalOpenOriginal: "Buka gambar asli",
         modalFullDocAlt: "Dokumen lengkap",
-        skillsEyebrow: "keahlian",
+        skillsEyebrow: "Keahlian",
         skillsTitle: "Arsenal teknis yang teruji di lapangan.",
         skillsDesc:
           "Dibangun lewat kursus & sertifikasi terstruktur, lalu diuji langsung di lapangan: praktik nyata menguji target program Vulnerability Disclosure (VDP) pemerintah dan internasional.",
-        writeupsEyebrow: "medium_writeups",
+        writeupsEyebrow: "Writeup Medium",
         writeupsTitle: "Dokumentasi pengujian di Medium.",
         writeupsDesc:
           "Writeup VDP & pengujian keamanan, termasuk reproduksi CVE publik terhadap target VDP, ditulis agar pembaca memahami proses, dampak, dan mitigasinya.",
@@ -669,7 +669,7 @@ export function getPortfolioData(locale: Locale) {
         mediumFollowText:
           "Writeup berikutnya sedang disiapkan. Ikuti profil Medium saya untuk riset keamanan selanjutnya.",
         mediumProfileAria: "Buka seluruh artikel di profil Medium",
-        contactEyebrow: "kontak",
+        contactEyebrow: "Kontak",
         contactTitle: "Mau diskusi, kolaborasi, atau sekadar menyapa?",
         contactDesc:
           "Saya terbuka untuk berdiskusi, berkolaborasi, atau belajar dari siapa saja di bidang keamanan siber. Jangan ragu untuk terhubung!",

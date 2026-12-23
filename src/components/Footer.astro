@@ -56,7 +56,7 @@ const year = new Date().getFullYear();
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noopener noreferrer" : undefined}
                 aria-label={`${social.label}: ${social.handle}`}
-                class="group flex size-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                class="group flex size-11 items-center justify-center rounded-[2px] border border-border bg-card text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
               >
                 {social.icon === "svg" && social.svgPath ? (
                   <svg

@@ -1,5 +1,4 @@
 ---
-import Icon from "./Icon.astro";
 import Reveal from "./Reveal.astro";
 import SectionHeader from "./SectionHeader.astro";
 import { getPortfolioData, type Locale } from "@/data/portfolio";
@@ -10,11 +9,9 @@ interface Props {
 
 const { locale = "id" } = Astro.props;
 const { skillGroups, ui } = getPortfolioData(locale);
-
-const groupIcons = ["globe", "wrench", "network", "radar"];
 ---
 
-<section id="skills" class="scroll-mt-20 bg-card/40 py-16 sm:py-24">
+<section id="skills" class="scroll-mt-20 border-t border-border py-16 sm:py-20">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHeader
       eyebrow={ui.skillsEyebrow}
@@ -23,28 +20,20 @@ const groupIcons = ["globe", "wrench", "network", "radar"];
     />
 
     <Reveal>
-      <div class="rounded-xl border border-border bg-card">
+      <div class="divide-y divide-border border-b border-t border-border">
         {
           skillGroups.map((group, i) => (
-            <div
-              class={`flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:gap-8 ${
-                i > 0 ? "border-t border-border" : ""
-              }`}
-            >
-              <div class="flex w-full shrink-0 items-center gap-3 sm:w-64">
-                <span class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-                  <Icon name={groupIcons[i % groupIcons.length]} />
-                </span>
-                <h3 class="font-semibold">{group.title}</h3>
-              </div>
-
-              <ul class="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <li class="rounded-md border border-border bg-secondary/50 px-2.5 py-1 font-mono text-xs text-muted-foreground">
-                    {skill}
-                  </li>
-                ))}
-              </ul>
+            <div class="grid grid-cols-1 gap-3 py-6 md:grid-cols-12 md:gap-8">
+              <h3 class="text-sm font-semibold text-foreground md:col-span-4">
+                {group.title}
+              </h3>
+              <p
+                class={`text-sm leading-relaxed text-muted-foreground sm:text-base md:col-span-8 ${
+                  i === 1 ? "font-mono" : ""
+                }`}
+              >
+                {group.skills.join(" · ")}
+              </p>
             </div>
           ))
         }
