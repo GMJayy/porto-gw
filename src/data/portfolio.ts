@@ -123,8 +123,10 @@ export function getPortfolioData(locale: Locale) {
     role: "Cybersecurity Researcher",
     location: "Indonesia",
     email: "researcher.jayy@gmail.com",
-    cvUrl: "/cv/cv.pdf",
-    cvFileName: "CV-Jayyid-Jiddan-As-Sidiq.pdf",
+    cvUrl: isEn ? "/cv/cv-en.pdf" : "/cv/cv.pdf",
+    cvFileName: isEn
+      ? "CV-Jayyid-Jiddan-As-Sidiq-EN.pdf"
+      : "CV-Jayyid-Jiddan-As-Sidiq.pdf",
     tagline: isEn
       ? "At 15, I conduct independent security research across government and international Vulnerability Disclosure Programs, helping close security gaps before they are exploited."
       : "Berusia 15 tahun, saya melakukan riset independen pada program Vulnerability Disclosure pemerintah dan internasional, membantu menutup celah keamanan sebelum dieksploitasi oleh pihak yang tidak bertanggung jawab.",
