@@ -26,3 +26,19 @@
 
 /og-image.png
   Cache-Control: public, max-age=604800
+
+/internal-vault/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/admin-backup/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/wp-login.php
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/phpinfo.php
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store

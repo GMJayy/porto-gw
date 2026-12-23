@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /internal-vault/
+Disallow: /admin-backup/
+Disallow: /wp-login.php
+Disallow: /phpinfo.php
 
 Sitemap: https://jayy.my.id/sitemap.xml

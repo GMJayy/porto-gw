@@ -1,0 +1,5 @@
+# Honeypot decoy rewrites untuk Cloudflare Pages (status 200 tanpa redirect).
+/admin-backup /internal-vault/index.html 200
+/admin-backup/* /internal-vault/index.html 200
+/wp-login.php /internal-vault/index.html 200
+/phpinfo.php /internal-vault/index.html 200
