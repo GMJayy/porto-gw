@@ -27,7 +27,27 @@
 /og-image.png
   Cache-Control: public, max-age=604800
 
+/internal-vault
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src https://api.ipify.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/internal-vault/
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src https://api.ipify.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
 /internal-vault/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/internal-vault/backup_db.sql
+  Content-Type: text/plain; charset=utf-8
+  Content-Disposition: attachment; filename="backup_db.sql"
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/admin-backup
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: no-store
 
@@ -40,5 +60,57 @@
   Cache-Control: no-store
 
 /phpinfo.php
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/.env
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/.git/config
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/wp-admin
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/wp-admin/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/phpmyadmin
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/phpmyadmin/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/config.php
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/shell.php
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/actuator/env
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/xmlrpc.php
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/debug
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/api/keys
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/backup_db.sql
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: no-store

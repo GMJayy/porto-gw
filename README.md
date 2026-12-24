@@ -98,7 +98,8 @@ public/
 ├── robots.txt, sitemap.xml   # SEO statis
 ├── fonts/                    # Geist & Geist Mono (self-host, preloaded)
 ├── cv/cv.pdf                 # CV terbaru (unduhan)
-└── certs/ (+ thumbs/)        # dokumen sertifikat
+├── certs/ (+ thumbs/)        # dokumen sertifikat
+└── internal-vault/           # honeypot: index.html, bait.avif, backup_db.sql
 ```
 
 ## Variabel Lingkungan (opsional)
@@ -109,6 +110,14 @@ Slot verifikasi Search Console / Bing — kosong berarti tanpa meta:
 PUBLIC_GOOGLE_SITE_VERIFICATION=...
 PUBLIC_BING_VERIFICATION=...
 ```
+
+## Honeypot (`/internal-vault/`)
+
+Jebakan dekoratif untuk scanner: meme `bait.avif` (12 KB), telemetri klien **lokal** (tanpa CDN pihak ketiga, tanpa pengiriman data selain pengecekan IP publik lewat ipify), klasifikasi scanner + threat score, auth gate & tombol `backup_db.sql` yang menghindari kursor, JWT palsu, dan stream log teapot.
+
+- `_redirects` + `robots.txt` mengarahkan path decoy (`/.env`, `/wp-admin/`, `/wp-login.php`, `/phpmyadmin/`, `/actuator/env`, dll.) ke halaman ini dengan **status 200** (rewrite) agar terlihat seperti aset benar-benar terbuka bagi scanner — tanpa Pages Functions, jadi tidak memakai kuota 100.000 request/hari Workers.
+- `_headers` memasang `noindex`, `Cache-Control: no-store`, dan CSP ketat pada seluruh path honeypot.
+- `public/internal-vault/backup_db.sql` adalah file umpan berisi lelucon, nol kredensial asli.
 
 ## Deploy
 

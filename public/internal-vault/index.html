@@ -4,7 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>418 // APASIH NGABS</title>
+  <meta name="referrer" content="no-referrer" />
+  <title>200 // ACCESS GRANTED?</title>
+  <link rel="preload" as="image" href="/internal-vault/bait.avif" type="image/avif" />
   <style>
     :root {
       --bg: #08080a;
@@ -83,7 +85,7 @@
 
     .card {
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       background: #111116;
       border: 4px solid var(--acid);
       box-shadow: 10px 10px 0 var(--pink), -6px -6px 0 var(--cyan);
@@ -92,9 +94,7 @@
       transition: transform 0.2s ease;
     }
 
-    .card:hover {
-      transform: rotate(0deg);
-    }
+    .card:hover { transform: rotate(0deg); }
 
     .badge-row {
       display: flex;
@@ -127,9 +127,7 @@
       animation: blink 0.7s steps(2, start) infinite;
     }
 
-    @keyframes blink {
-      to { visibility: hidden; }
-    }
+    @keyframes blink { to { visibility: hidden; } }
 
     .code-tag {
       font-size: 12px;
@@ -139,14 +137,57 @@
       padding: 3px 8px;
     }
 
+    .hero-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
     h1 {
-      margin: 0 0 16px;
+      margin: 0;
       font-size: clamp(24px, 5vw, 34px);
       line-height: 1.05;
       text-transform: uppercase;
       color: var(--acid);
       text-shadow: 3px 3px 0 var(--pink);
       letter-spacing: -0.02em;
+      position: relative;
+    }
+
+    h1::before, h1::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    h1::before { color: var(--cyan); animation: glitch-a 4s steps(1, end) infinite; }
+    h1::after { color: var(--pink); animation: glitch-b 4s steps(1, end) infinite; }
+
+    @keyframes glitch-a {
+      0%, 92%, 100% { opacity: 0; transform: none; }
+      93% { opacity: 0.8; transform: translate(-3px, -1px); clip-path: inset(0 0 62% 0); }
+      95% { opacity: 0.8; transform: translate(3px, 1px); clip-path: inset(58% 0 0 0); }
+      97% { opacity: 0; }
+    }
+
+    @keyframes glitch-b {
+      0%, 92%, 100% { opacity: 0; transform: none; }
+      94% { opacity: 0.8; transform: translate(3px, 1px); clip-path: inset(35% 0 35% 0); }
+      96% { opacity: 0.8; transform: translate(-2px, -1px); clip-path: inset(75% 0 0 0); }
+      98% { opacity: 0; }
+    }
+
+    .teapot {
+      margin: 0;
+      font-size: 9px;
+      line-height: 1.05;
+      color: var(--cyan);
+      white-space: pre;
+      user-select: none;
     }
 
     .meme-frame {
@@ -186,6 +227,62 @@
       text-transform: uppercase;
     }
 
+    .stamp-alt {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: var(--pink);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border: 2px solid var(--ink);
+      transform: rotate(-4deg);
+      text-transform: uppercase;
+    }
+
+    .threat {
+      border: 2px solid var(--pink);
+      background: #050507;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .threat-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pink);
+      margin-bottom: 8px;
+    }
+
+    .threat-head span:last-child { color: var(--acid); }
+
+    .meter {
+      height: 10px;
+      background: #1b1b22;
+      border: 1px solid var(--cyan);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 12%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--pink),
+        var(--pink) 8px,
+        var(--acid) 8px,
+        var(--acid) 16px
+      );
+      transition: width 0.6s ease;
+    }
+
     .term {
       background: #050507;
       border: 2px dashed var(--cyan);
@@ -193,7 +290,7 @@
       font-size: 12px;
       line-height: 1.65;
       color: var(--cyan);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       word-break: break-word;
     }
 
@@ -210,6 +307,93 @@
     .term .k { color: var(--acid); font-weight: 700; }
     .term .v { color: #ffffff; }
     .term .warn { color: var(--pink); font-weight: 700; }
+
+    .console {
+      background: #050507;
+      border: 2px solid #262630;
+      padding: 10px 12px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #8f8fa3;
+      margin-bottom: 14px;
+      min-height: 84px;
+    }
+
+    .console-head {
+      color: var(--cyan);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .console-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .console-line::before { content: "> "; color: var(--acid); }
+
+    .gate {
+      border: 2px solid var(--acid);
+      background: #0c0c10;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .gate-label {
+      color: var(--acid);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .gate-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gate input {
+      flex: 1 1 180px;
+      min-width: 0;
+      background: #050507;
+      border: 2px solid var(--cyan);
+      color: #ffffff;
+      font: inherit;
+      font-size: 12px;
+      padding: 8px 10px;
+      outline: none;
+    }
+
+    .gate input::placeholder { color: #6b6b7d; }
+    .gate input:focus { border-color: var(--pink); }
+
+    .gate-status {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--pink);
+      font-weight: 800;
+      min-height: 16px;
+    }
+
+    .jwt-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 11px;
+    }
+
+    .jwt-box code {
+      flex: 1 1 220px;
+      background: #050507;
+      border: 1px dashed var(--cyan);
+      color: var(--cyan);
+      padding: 6px 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
     .actions {
       display: flex;
@@ -238,14 +422,44 @@
       box-shadow: 4px 4px 0 #ffffff;
     }
 
-    .btn-primary:hover {
-      transform: translate(-2px, -2px);
-    }
+    .btn-primary:hover { transform: translate(-2px, -2px); }
 
     .btn-bait {
       background: var(--pink);
       color: #ffffff;
       box-shadow: 4px 4px 0 var(--cyan);
+    }
+
+    .btn-ghost {
+      background: var(--cyan);
+      color: var(--ink);
+      box-shadow: 4px 4px 0 var(--pink);
+    }
+
+    .progress-wrap {
+      display: none;
+      margin-top: 12px;
+      border: 2px solid var(--cyan);
+      background: #050507;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    .progress-wrap.on { display: block; }
+
+    .progress-bar {
+      height: 8px;
+      background: #1b1b22;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .progress-bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--pink);
     }
 
     #troll-msg {
@@ -259,8 +473,41 @@
       border: 2px solid #ffffff;
     }
 
+    #troll-msg.on { display: block; }
+    #troll-msg a { color: var(--acid); }
+
+    .disclosure {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #8f8fa3;
+      line-height: 1.6;
+    }
+
+    .disclosure a { color: var(--cyan); }
+
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 10;
+      animation: confetti-fall 1.1s ease-out forwards;
+    }
+
+    @keyframes confetti-fall {
+      to { transform: translate(var(--dx), 100vh) rotate(540deg); opacity: 0; }
+    }
+
+    @media (max-width: 520px) {
+      .hero-row { grid-template-columns: 1fr; }
+      .teapot { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .tape-inner, .dot { animation: none; }
+      .tape-inner, .dot, h1::before, h1::after, .confetti { animation: none; }
+      .card, .meme-frame img, .btn, .meter-fill { transition: none; }
       .card { transform: none; }
     }
   </style>
@@ -268,7 +515,7 @@
 <body>
   <div class="tape" aria-hidden="true">
     <span class="tape-inner">
-      HTTP 418 HONEYPOT // NGAPAIN SCAN DI SINI NGABS // ZERO CREDENTIALS HERE // KENA GOCEK // HTTP 418 HONEYPOT // NGAPAIN SCAN DI SINI NGABS // ZERO CREDENTIALS HERE // KENA GOCEK //
+      HTTP 200 HONEYPOT // NGAPAIN SCAN DI SINI NGABS // ZERO CREDENTIALS HERE // KENA GOCEK // HTTP 200 HONEYPOT // NGAPAIN SCAN DI SINI NGABS // ZERO CREDENTIALS HERE // KENA GOCEK //
     </span>
   </div>
 
@@ -276,14 +523,31 @@
     <section class="card">
       <div class="badge-row">
         <span class="badge"><span class="dot"></span> Scanner Detected</span>
-        <span class="code-tag">HTTP 418 // TEAPOT</span>
+        <span class="code-tag">HTTP 200 // ACCESS GRANTED?</span>
       </div>
 
-      <h1>Cie Nyari Apa Tuh?</h1>
+      <div class="hero-row">
+        <h1 data-text="Cie Nyari Apa Tuh?">Cie Nyari Apa Tuh?</h1>
+        <pre class="teapot" aria-hidden="true">      ( ( 
+       ) )
+    ........
+    |      |]
+    \      /
+     `----'</pre>
+      </div>
 
       <div class="meme-frame">
-        <img src="/internal-vault/bait.jpg" alt="Apasih ngabs" />
+        <img src="/internal-vault/bait.avif" width="637" height="591" alt="Apasih ngabs" fetchpriority="high" decoding="async" />
         <span class="stamp">Kena Gocek</span>
+        <span class="stamp-alt">AVIF · 12 KB · 100% FAKE</span>
+      </div>
+
+      <div class="threat">
+        <div class="threat-head">
+          <span>Threat Classification</span>
+          <span id="hit-score-label">SCORE 0/100</span>
+        </div>
+        <div class="meter"><div class="meter-fill" id="hit-meter"></div></div>
       </div>
 
       <div class="term">
@@ -291,6 +555,7 @@
         <div><span class="k">&gt; target_path :</span> <span class="v" id="hit-path">/internal-vault/</span></div>
         <div><span class="k">&gt; client_ip   :</span> <span class="warn" id="hit-ip">resolving...</span></div>
         <div><span class="k">&gt; thumbmark   :</span> <span class="warn" id="hit-fp">computing...</span></div>
+        <div><span class="k">&gt; scan_class  :</span> <span class="warn" id="hit-class">-</span></div>
         <div><span class="k">&gt; os_platform :</span> <span class="v" id="hit-os">-</span></div>
         <div><span class="k">&gt; gpu_webgl   :</span> <span class="v" id="hit-gpu">-</span></div>
         <div><span class="k">&gt; cpu_memory  :</span> <span class="v" id="hit-hw">-</span></div>
@@ -299,8 +564,30 @@
         <div><span class="k">&gt; network     :</span> <span class="v" id="hit-net">-</span></div>
         <div><span class="k">&gt; battery     :</span> <span class="v" id="hit-bat">-</span></div>
         <div><span class="k">&gt; automation  :</span> <span class="v" id="hit-bot">-</span></div>
+        <div><span class="k">&gt; referrer    :</span> <span class="v" id="hit-ref">-</span></div>
+        <div><span class="k">&gt; session_id  :</span> <span class="v" id="hit-sid">-</span></div>
+        <div><span class="k">&gt; decoy_hits  :</span> <span class="v" id="hit-hits">0</span></div>
         <div><span class="k">&gt; user_agent  :</span> <span class="v" id="hit-ua">-</span></div>
         <div><span class="k">&gt; timestamp   :</span> <span class="v" id="hit-time">-</span></div>
+      </div>
+
+      <div class="console">
+        <div class="console-head">[ TEAPOT EVENT STREAM ]</div>
+        <div id="live-log"></div>
+      </div>
+
+      <form class="gate" id="vault-form" autocomplete="off">
+        <div class="gate-label">[ VAULT AUTH // ENTER MASTER KEY ]</div>
+        <div class="gate-row">
+          <input id="vault-pass" type="password" placeholder="root / admin / password123" aria-label="Vault password" />
+          <button class="btn btn-ghost" type="submit">Unlock</button>
+        </div>
+        <div class="gate-status" id="gate-status" role="status"></div>
+      </form>
+
+      <div class="jwt-box">
+        <code id="fake-jwt">eyJhbGciOiJHT0NFayIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbmdhYnMiLCJyb2xlIjoidGVhcG90In0.gokek</code>
+        <button class="btn btn-ghost" id="copy-jwt" type="button">Copy Token</button>
       </div>
 
       <div class="actions">
@@ -308,8 +595,19 @@
         <button class="btn btn-bait" id="bait-btn" type="button">Download backup_db.sql</button>
       </div>
 
+      <div class="progress-wrap" id="progress-wrap">
+        <div id="progress-text">EXFILTRATING BACKUP...</div>
+        <div class="progress-bar"><span id="progress-fill"></span></div>
+      </div>
+
       <div id="troll-msg" role="status">
-        Beneran diklik dong. Santai ngabs, ini cuma static site di Cloudflare Pages.
+        Beneran diklik dong. Santai ngabs, ini cuma static site di Cloudflare Pages — nol kredensial, cuma teapot dan AVIF.
+        <a href="/internal-vault/backup_db.sql" download>Silakan ambil backup_db.sql palsunya</a> kalau penasaran.
+      </div>
+
+      <div class="disclosure">
+        Temuan keamanan beneran? Kirim ke <a href="mailto:researcher.jayy@gmail.com">researcher.jayy@gmail.com</a>.
+        Kalau cuma nyari dark web di portofolio, selamat: kamu baru saja kena gocek.
       </div>
     </section>
   </main>
@@ -320,22 +618,32 @@
     </span>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@thumbmarkjs/thumbmarkjs/dist/thumbmark.umd.js"></script>
   <script>
     (function () {
       var byId = function (id) { return document.getElementById(id); };
+      var set = function (id, val) { byId(id).textContent = val; };
+      var decoyHits = 0;
+      var hitsEl = byId("hit-hits");
+
+      function hit() {
+        decoyHits += 1;
+        hitsEl.textContent = String(decoyHits);
+      }
 
       var pathname = window.location.pathname;
-      byId("hit-path").textContent = (pathname && pathname !== "srcdoc" && pathname !== "/") ? pathname : "/internal-vault/";
-      byId("hit-ua").textContent = (navigator.userAgent || "unknown").slice(0, 120);
-      byId("hit-time").textContent = new Date().toISOString();
+      set("hit-path", (pathname && pathname !== "srcdoc" && pathname !== "/") ? pathname : "/internal-vault/");
+      set("hit-ua", (navigator.userAgent || "unknown").slice(0, 120));
+      set("hit-time", new Date().toISOString());
+      set("hit-ref", document.referrer || "direct / hidden");
 
-      // OS & Platform
+      var session = "";
+      for (var s = 0; s < 8; s++) session += Math.floor(Math.random() * 16).toString(16);
+      set("hit-sid", "teapot-" + session);
+
       var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "unknown";
       var mobileFlag = (navigator.userAgentData && navigator.userAgentData.mobile) ? " (Mobile)" : "";
-      byId("hit-os").textContent = platform + mobileFlag;
+      set("hit-os", platform + mobileFlag);
 
-      // WebGL GPU Renderer
       function getGpuInfo() {
         try {
           var canvas = document.createElement("canvas");
@@ -351,116 +659,237 @@
           return "masked";
         }
       }
-      byId("hit-gpu").textContent = getGpuInfo();
+      set("hit-gpu", getGpuInfo());
 
-      // CPU & RAM
       var cores = navigator.hardwareConcurrency ? (navigator.hardwareConcurrency + " cores") : "unknown cores";
       var ram = navigator.deviceMemory ? ("~" + navigator.deviceMemory + " GB RAM") : "RAM masked";
-      byId("hit-hw").textContent = cores + " | " + ram;
+      set("hit-hw", cores + " | " + ram);
 
-      // Screen & Display
       var dpr = window.devicePixelRatio ? (window.devicePixelRatio + "x") : "1x";
-      byId("hit-screen").textContent =
+      set("hit-screen",
         (screen.width || 0) + "x" + (screen.height || 0) +
         " (viewport " + window.innerWidth + "x" + window.innerHeight + ") | " +
-        (screen.colorDepth || 24) + "-bit | DPR " + dpr;
+        (screen.colorDepth || 24) + "-bit | DPR " + dpr);
 
-      // Timezone & Languages
       var tz = "unknown";
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown"; } catch (_) {}
       var langs = (navigator.languages && navigator.languages.length) ? navigator.languages.slice(0, 3).join(", ") : (navigator.language || "unknown");
-      byId("hit-tz").textContent = tz + " | lang: " + langs;
+      set("hit-tz", tz + " | lang: " + langs);
 
-      // Network
       var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
       if (conn) {
         var parts = [];
         if (conn.effectiveType) parts.push(conn.effectiveType.toUpperCase());
         if (typeof conn.downlink === "number") parts.push(conn.downlink + " Mbps");
         if (typeof conn.rtt === "number") parts.push("RTT " + conn.rtt + "ms");
-        byId("hit-net").textContent = parts.length ? parts.join(" | ") : "online";
+        set("hit-net", parts.length ? parts.join(" | ") : "online");
       } else {
-        byId("hit-net").textContent = navigator.onLine ? "online (details masked)" : "offline";
+        set("hit-net", navigator.onLine ? "online (details masked)" : "offline");
       }
 
-      // Battery
       if (navigator.getBattery) {
         navigator.getBattery().then(function (bat) {
-          var pct = Math.round(bat.level * 100) + "%";
-          byId("hit-bat").textContent = pct + (bat.charging ? " (charging)" : " (discharging)");
+          set("hit-bat", Math.round(bat.level * 100) + "%" + (bat.charging ? " (charging)" : " (discharging)"));
         }).catch(function () {
-          byId("hit-bat").textContent = "masked";
+          set("hit-bat", "masked");
         });
       } else {
-        byId("hit-bat").textContent = "not exposed";
+        set("hit-bat", "not exposed");
       }
 
-      // Automation / Bot signals
-      byId("hit-bot").textContent =
+      set("hit-bot",
         "webdriver=" + Boolean(navigator.webdriver) +
         " | cookies=" + (navigator.cookieEnabled ? "on" : "off") +
-        " | touch=" + (navigator.maxTouchPoints || 0);
+        " | touch=" + (navigator.maxTouchPoints || 0));
 
-      // ThumbmarkJS fingerprint with local fallback
-      function fallbackFp() {
-        var raw = [
-          navigator.userAgent || "",
-          platform,
-          getGpuInfo(),
-          cores,
-          tz,
-          (screen.width || 0) + "x" + (screen.height || 0)
-        ].join("|");
+      function fnv1a(raw) {
         var h = 0x811c9dc5;
         for (var i = 0; i < raw.length; i++) {
           h ^= raw.charCodeAt(i);
           h = Math.imul(h, 0x01000193);
         }
-        byId("hit-fp").textContent = "fallback:" + ("00000000" + (h >>> 0).toString(16)).slice(-8);
+        return ("00000000" + (h >>> 0).toString(16)).slice(-8);
       }
 
-      if (window.ThumbmarkJS && window.ThumbmarkJS.Thumbmark) {
+      function canvasFingerprint() {
         try {
-          var tm = new window.ThumbmarkJS.Thumbmark({ logging: false });
-          tm.get().then(function (res) {
-            byId("hit-fp").textContent = (res && res.thumbmark) ? res.thumbmark : "unavailable";
-            if (res && res.components && res.components.system && res.components.system.platform) {
-              byId("hit-os").textContent = res.components.system.platform + mobileFlag;
-            }
-          }).catch(fallbackFp);
+          var c = document.createElement("canvas");
+          c.width = 240;
+          c.height = 40;
+          var ctx = c.getContext("2d");
+          ctx.textBaseline = "top";
+          ctx.font = "14px monospace";
+          ctx.fillStyle = "#d9ff00";
+          ctx.fillRect(0, 0, 120, 20);
+          ctx.fillStyle = "#ff2a85";
+          ctx.fillText("teapot:200", 4, 4);
+          return c.toDataURL();
         } catch (_) {
-          fallbackFp();
+          return "canvas-blocked";
         }
-      } else {
-        fallbackFp();
       }
 
-      // Public IP
+      var rawFp = [
+        navigator.userAgent || "",
+        platform,
+        getGpuInfo(),
+        cores,
+        tz,
+        langs,
+        (screen.width || 0) + "x" + (screen.height || 0),
+        canvasFingerprint()
+      ].join("|");
+      set("hit-fp", "local:" + fnv1a(rawFp));
+
+      var ua = (navigator.userAgent || "").toLowerCase();
+      var signatures = [
+        ["sqlmap", "SQLMAP / AUTOMATED EXPLOIT", 100],
+        ["nikto", "NIKTO / WEB SCANNER", 96],
+        ["acunetix", "ACUNETIX / WEB SCANNER", 95],
+        ["nessus", "NESSUS / VULN SCANNER", 95],
+        ["ffuf", "FFUF / FUZZER", 92],
+        ["gobuster", "GOBUSTER / FUZZER", 90],
+        ["dirsearch", "DIRSEARCH / FUZZER", 90],
+        ["wpscan", "WPSCAN / WP ENUM", 88],
+        ["hydra", "HYDRA / BRUTE FORCER", 94],
+        ["masscan", "MASSCAN / PORT SWEEPER", 86],
+        ["nmap", "NMAP / RECON", 84],
+        ["burp", "BURP SUITE / PROXY", 82],
+        ["zgrab", "ZGRAB / BANNER GRAB", 80],
+        ["python-requests", "PYTHON REQUESTS / SCRIPT", 72],
+        ["go-http-client", "GO HTTP / SCRIPT", 70],
+        ["curl", "CURL / CLIENT", 64],
+        ["wget", "WGET / CLIENT", 62],
+        ["headlesschrome", "HEADLESS BROWSER", 76],
+        ["phantomjs", "HEADLESS BROWSER", 78]
+      ];
+      var classification = ["BROWSER / KURANG SABAR", 25];
+      for (var i = 0; i < signatures.length; i++) {
+        if (ua.indexOf(signatures[i][0]) !== -1) {
+          classification = [signatures[i][1], signatures[i][2]];
+          break;
+        }
+      }
+      if (navigator.webdriver) classification = ["AUTOMATION / WEBDRIVER", 88];
+      set("hit-class", classification[0]);
+      set("hit-score-label", "SCORE " + classification[1] + "/100");
+      byId("hit-meter").style.width = classification[1] + "%";
+
       fetch("https://api.ipify.org?format=json", { cache: "no-store" })
         .then(function (res) { return res.ok ? res.json() : Promise.reject(); })
         .then(function (data) {
-          byId("hit-ip").textContent = data && data.ip ? data.ip : "unavailable";
+          set("hit-ip", data && data.ip ? data.ip : "unavailable");
         })
         .catch(function () {
-          byId("hit-ip").textContent = "hidden / blocked by client";
+          set("hit-ip", "hidden / blocked by client");
         });
 
-      // Dodging bait button
+      var logLines = [
+        "probe masuk ke vault, status 200 dikirim dengan penuh kasih sayang",
+        "backup_db.sql: 0 baris, 100% ilusi",
+        "meme AVIF 12 KB berhasil menguras bandwidth scanner",
+        "tidak ada kredensial di sini, hanya kopi dan dusta",
+        "vault encryption key: 'ngabs' (tidak valid, tapi lucu)",
+        "telemetri ini hanya tampil di browser kamu, tidak dikirim ke mana-mana"
+      ];
+      var logBox = byId("live-log");
+      function pushLog(text) {
+        var line = document.createElement("div");
+        line.className = "console-line";
+        line.textContent = "[" + new Date().toTimeString().slice(0, 8) + "] " + text;
+        logBox.appendChild(line);
+        while (logBox.children.length > 5) logBox.removeChild(logBox.firstChild);
+      }
+      pushLog("teapot boot OK // hay scanner, selamat datang di jebakan");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var logIdx = 0;
+        setInterval(function () {
+          pushLog(logLines[logIdx % logLines.length]);
+          logIdx += 1;
+        }, 2200);
+      }
+
+      function confetti() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var colors = ["#d9ff00", "#ff2a85", "#00f0ff", "#ffffff"];
+        for (var c = 0; c < 18; c++) {
+          var bit = document.createElement("i");
+          bit.className = "confetti";
+          bit.style.background = colors[c % colors.length];
+          bit.style.left = (10 + Math.random() * 80) + "vw";
+          bit.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
+          document.body.appendChild(bit);
+          setTimeout(function (node) {
+            return function () { node.remove(); };
+          }(bit), 1150);
+        }
+      }
+
+      var gateForm = byId("vault-form");
+      var gatePass = byId("vault-pass");
+      var gateStatus = byId("gate-status");
+      var gateReplies = [
+        "ACCESS DENIED // password-nya salah, tapi rasa penasaran kamu terdeteksi",
+        "ACCESS DENIED // coba 'ngabs'? serius? ini teapot kok",
+        "ACCESS DENIED // kunci vault-nya memang tidak ada, ngabs",
+        "ACCESS DENIED // selamat, kamu resmi kena gocek " + decoyHits + "x"
+      ];
+      gateForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        hit();
+        gateStatus.textContent = gateReplies[(decoyHits - 1) % gateReplies.length];
+        gatePass.value = "";
+        confetti();
+      });
+
+      var jwtBtn = byId("copy-jwt");
+      jwtBtn.addEventListener("click", function () {
+        hit();
+        var token = byId("fake-jwt").textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(token).catch(function () {});
+        }
+        jwtBtn.textContent = "Copied (Palsu!)";
+        setTimeout(function () { jwtBtn.textContent = "Copy Token"; }, 1800);
+      });
+
       var baitBtn = byId("bait-btn");
       var trollMsg = byId("troll-msg");
+      var progressWrap = byId("progress-wrap");
+      var progressFill = byId("progress-fill");
+      var progressText = byId("progress-text");
       var dodges = 0;
 
-      baitBtn.addEventListener("mouseenter", function () {
+      function dodge() {
         if (dodges < 3) {
           dodges += 1;
-          var dx = (dodges % 2 === 0 ? -1 : 1) * 28;
+          hit();
+          var dx = (dodges % 2 === 0 ? -1 : 1) * (28 + dodges * 10);
           baitBtn.style.transform = "translate(" + dx + "px, -6px)";
         }
-      });
+      }
+      baitBtn.addEventListener("mouseenter", dodge);
+      baitBtn.addEventListener("touchstart", dodge, { passive: true });
 
       baitBtn.addEventListener("click", function () {
         baitBtn.style.transform = "none";
-        trollMsg.style.display = "block";
+        baitBtn.disabled = true;
+        hit();
+        progressWrap.classList.add("on");
+        var pct = 0;
+        var timer = setInterval(function () {
+          pct += 7;
+          if (pct >= 100) {
+            pct = 100;
+            clearInterval(timer);
+            progressText.textContent = "EXFILTRATION COMPLETE // 0 BYTES OF REAL DATA";
+            trollMsg.classList.add("on");
+            confetti();
+          } else {
+            progressText.textContent = "EXFILTRATING BACKUP... " + pct + "%";
+          }
+          progressFill.style.width = pct + "%";
+        }, 90);
       });
     })();
   </script>

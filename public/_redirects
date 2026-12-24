@@ -3,3 +3,16 @@
 /admin-backup/* /internal-vault/index.html 200
 /wp-login.php /internal-vault/index.html 200
 /phpinfo.php /internal-vault/index.html 200
+/.env /internal-vault/index.html 200
+/.git/config /internal-vault/index.html 200
+/wp-admin /internal-vault/index.html 200
+/wp-admin/* /internal-vault/index.html 200
+/phpmyadmin /internal-vault/index.html 200
+/phpmyadmin/* /internal-vault/index.html 200
+/config.php /internal-vault/index.html 200
+/shell.php /internal-vault/index.html 200
+/actuator/env /internal-vault/index.html 200
+/xmlrpc.php /internal-vault/index.html 200
+/debug /internal-vault/index.html 200
+/api/keys /internal-vault/index.html 200
+/backup_db.sql /internal-vault/index.html 200

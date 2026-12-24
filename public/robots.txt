@@ -4,5 +4,16 @@ Disallow: /internal-vault/
 Disallow: /admin-backup/
 Disallow: /wp-login.php
 Disallow: /phpinfo.php
+Disallow: /.env
+Disallow: /.git/config
+Disallow: /wp-admin/
+Disallow: /phpmyadmin/
+Disallow: /config.php
+Disallow: /shell.php
+Disallow: /actuator/env
+Disallow: /xmlrpc.php
+Disallow: /debug
+Disallow: /api/keys
+Disallow: /backup_db.sql
 
 Sitemap: https://jayy.my.id/sitemap.xml
